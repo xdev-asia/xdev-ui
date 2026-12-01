@@ -1,5 +1,5 @@
 import { useEffect, useRef, type JSX, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
-import { MAX_ZOOM, MIN_ZOOM, stepZoom, wheelFactor, zoomAt, zoomKey, type PanZoomState } from "../../panZoom";
+import { MAX_ZOOM, MIN_ZOOM, pinchAt, stepZoom, wheelFactor, zoomAt, zoomKey, type PanZoomState, type Point } from "../../panZoom";
 
 export interface PanZoomProps {
   /** Scale of the content. */
@@ -25,6 +25,9 @@ export interface PanZoomProps {
 /** A viewport that scales and moves its children. The caller owns the state. */
 export function PanZoom({ zoom, x, y, onZoom, onPan, onReset, label, min = MIN_ZOOM, max = MAX_ZOOM, children }: PanZoomProps): JSX.Element {
   const drag = useRef<{ px: number; py: number; x: number; y: number } | null>(null);
+  /** Pointers on the viewport, by id: two of them pinch. */
+  const pointers = useRef(new Map<number, Point>());
+  const pinch = useRef<{ a: Point; b: Point; state: PanZoomState } | null>(null);
   const root = useRef<HTMLDivElement>(null);
   // A React `onWheel` is passive, so its `preventDefault()` is ignored and the page zooms too.
   useEffect(() => {
@@ -51,19 +54,37 @@ export function PanZoom({ zoom, x, y, onZoom, onPan, onReset, label, min = MIN_Z
   };
   const onPointerDown = (e: PointerEvent<HTMLDivElement>): void => {
     if (e.button !== 0) return;
-    drag.current = { px: e.clientX, py: e.clientY, x, y };
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     // will-change only while dragging (CSS reads it): a permanent layer would blur the content after a zoom.
     e.currentTarget.setAttribute("data-panning", "");
     e.currentTarget.setPointerCapture?.(e.pointerId);
+    const [a, b] = [...pointers.current.values()];
+    if (a && b) {
+      drag.current = null;
+      pinch.current = { a, b, state: { zoom, x, y } };
+    } else drag.current = { px: e.clientX, py: e.clientY, x, y };
   };
   const onPointerMove = (e: PointerEvent<HTMLDivElement>): void => {
+    if (pointers.current.has(e.pointerId)) pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const p = pinch.current;
+    const [a, b] = [...pointers.current.values()];
+    if (p && a && b) {
+      const r = e.currentTarget.getBoundingClientRect();
+      const local = (q: Point): Point => ({ x: q.x - r.left, y: q.y - r.top });
+      onZoom(pinchAt(p.state, [local(p.a), local(p.b)], [local(a), local(b)], min, max));
+      return;
+    }
     const d = drag.current;
     if (d) onPan(d.x + e.clientX - d.px, d.y + e.clientY - d.py);
   };
   const onPointerUp = (e: PointerEvent<HTMLDivElement>): void => {
-    drag.current = null;
-    e.currentTarget.removeAttribute("data-panning");
+    pointers.current.delete(e.pointerId);
     e.currentTarget.releasePointerCapture?.(e.pointerId);
+    const [rest] = [...pointers.current.values()];
+    pinch.current = null;
+    // One finger left after a pinch pans on from where it is, so the content does not jump.
+    drag.current = rest ? { px: rest.x, py: rest.y, x, y } : null;
+    if (!rest) e.currentTarget.removeAttribute("data-panning");
   };
   return (
     <div

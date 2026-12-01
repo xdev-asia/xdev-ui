@@ -67,3 +67,18 @@ export function zoomKey(key: string): "in" | "out" | "reset" | null {
 export function wheelFactor(deltaY: number): number {
   return Math.exp(-Math.max(-100, Math.min(100, deltaY)) * 0.0025);
 }
+
+/**
+ * The view during a two-finger pinch that started on `state` with the fingers at `from` (viewport coordinates) and
+ * has them at `to` now: the zoom follows the distance between the fingers (clamped to `min`..`max`) and the content
+ * under their midpoint follows the midpoint, so a pinch also pans.
+ */
+export function pinchAt(state: PanZoomState, from: [Point, Point], to: [Point, Point], min = MIN_ZOOM, max = MAX_ZOOM): PanZoomState {
+  const dist = ([a, b]: [Point, Point]): number => Math.hypot(a.x - b.x, a.y - b.y);
+  const mid = ([a, b]: [Point, Point]): Point => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+  const d0 = dist(from);
+  const m0 = mid(from);
+  const m1 = mid(to);
+  const z = zoomAt(state, m0, d0 > 0 ? dist(to) / d0 : 1, min, max);
+  return { zoom: z.zoom, x: z.x + m1.x - m0.x, y: z.y + m1.y - m0.y };
+}
