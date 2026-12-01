@@ -135,4 +135,23 @@ describe("PanZoom", () => {
     p.onPointerMove({ clientX: 200, clientY: 200 });
     expect(onPan).toHaveBeenCalledTimes(1);
   });
+
+  it("pinches with two pointers, then pans on with the one left", () => {
+    const onZoom = vi.fn();
+    const onPan = vi.fn();
+    const p = props({ onZoom, onPan, zoom: 1, x: 0, y: 0 });
+    const ev = (pointerId: number, clientX: number, clientY: number) => ({ button: 0, pointerId, clientX, clientY, currentTarget: el });
+    p.onPointerDown(ev(1, 90, 50));
+    p.onPointerDown(ev(2, 110, 50));
+    p.onPointerMove(ev(2, 130, 50));
+    expect(onPan).not.toHaveBeenCalled();
+    const next = onZoom.mock.lastCall![0];
+    expect(next.zoom).toBe(2);
+    p.onPointerUp(ev(2, 130, 50));
+    expect(attrs.has("data-panning")).toBe(true);
+    p.onPointerMove(ev(1, 100, 60));
+    expect(onPan).toHaveBeenCalledWith(10, 10);
+    p.onPointerUp(ev(1, 100, 60));
+    expect(attrs.has("data-panning")).toBe(false);
+  });
 });
