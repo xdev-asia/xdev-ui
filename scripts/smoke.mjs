@@ -101,6 +101,10 @@ const cases = {
   BulkBar: [{ count: 2, onClear() {} }, "Delete"],
   SortableList: [{ items: ["a", "b"], getKey: (k) => k, renderItem: (k, _i, handle) => h("span", null, handle, k) }],
   Pagination: [{ page: 2, pageSize: 20, total: 57, onPageChange() {}, pageSizeOptions: [10, 20, 50], onPageSizeChange() {} }],
+  ConfirmDialog: [{ title: "Delete Ward 4?", message: "Its documents go too.", confirmLabel: "Delete", requireText: "ward-4", onCancel() {}, onConfirm() {} }],
+  CopyButton: [{ value: "sk-123" }],
+  DownloadButton: [{ filename: "a.json", build: () => "{}" }, "Download"],
+  Table: [{ caption: "Runs" }, h(X.Tbody, null, h(X.Tr, { selected: true }, h(X.Th, { scope: "row" }, "r1"), h(X.Td, { align: "end", colSpan: 2 }, "1,284")))],
 };
 let fail = 0;
 for (const [name, [props, child]] of Object.entries(cases)) {
