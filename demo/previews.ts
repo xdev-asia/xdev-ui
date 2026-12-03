@@ -850,6 +850,10 @@ export const previews: Record<string, { style: React.CSSProperties; render: (X: 
       rows: [{ id: "1", name: "Ada Lovelace", email: "ada@example.com" }, { id: "2", name: "Grace Hopper", email: "grace@example.com" }],
       columns: [{ key: "name", header: "Name", sortable: true, cell: (r) => r.name }, { key: "email", header: "Email", mono: true, hideNarrow: true, cell: (r) => r.email }] }),
   },
+  "Table": {
+    style: {"display": "flex", "flexDirection": "column", "gap": "16px", "padding": "16px", "width": "560px", "maxWidth": "100%"},
+    render: (X, h) => h(TableDemo, { X: X }),
+  },
   "FacetFilter": {
     style: {"padding": "16px", "minHeight": "300px", "width": "420px", "maxWidth": "100%"},
     render: (X, h) => h("div", { style: { display: "flex", gap: "8px" } },
@@ -882,6 +886,34 @@ function ConfirmDialogDemo({ X }) {
     h(X.ConfirmDialog, { modal: false, title: "Delete workspace Ward 4?", message: "Every app, knowledge base and member goes with it.", requireText: "ward-4", confirmLabel: "Delete workspace", onCancel: function () {}, onConfirm: function () {} }),
     h(X.ConfirmDialog, { modal: false, title: "Sign out of every other device?", message: "They need your password again.", confirmIcon: "sign-out", confirmLabel: "Sign out other devices", onCancel: function () {}, onConfirm: function () { return new Promise(function () {}); } }),
     h(X.ConfirmDialog, { modal: false, tone: "default", title: "Duplicate app Triage bot?", message: "The copy starts as a draft with the same prompt and tools.", confirmLabel: "Duplicate", onCancel: function () {}, onConfirm: function () {} }));
+}
+
+// Hand-written rows: Details opens a colSpan detail row under its run (selected tint); the second table is bare in a Card with an empty row.
+function TableDemo({ X }) {
+  const h = React.createElement;
+  const [open, setOpen] = React.useState("run_8f2c");
+  const runs = [
+    { id: "run_8f2c", app: "Triage bot", status: "failed", tokens: "1,284", detail: "Tool search_records timed out after 30 s." },
+    { id: "run_77ab", app: "Discharge notes", status: "ok", tokens: "932", detail: "4 steps, 2 tool calls." },
+  ];
+  return h(React.Fragment, null,
+    h(X.Table, { caption: "Recent runs" },
+      h(X.Thead, null, h(X.Tr, null, h(X.Th, null, "Run"), h(X.Th, null, "App"), h(X.Th, null, "Status"), h(X.Th, { align: "end" }, "Tokens"), h(X.Th, { width: "min" }, h("span", { className: "x-sr-only" }, "Actions")))),
+      h(X.Tbody, null, runs.flatMap(function (r) {
+        const isOpen = open === r.id;
+        return [
+          h(X.Tr, { key: r.id, selected: isOpen },
+            h(X.Td, { mono: true }, r.id), h(X.Td, null, r.app),
+            h(X.Td, null, h(X.Badge, { tone: r.status === "ok" ? "ok" : "danger" }, r.status)),
+            h(X.Td, { align: "end" }, r.tokens),
+            h(X.Td, { width: "min" }, h(X.Button, { size: "sm", variant: "ghost", "aria-expanded": isOpen, onClick: function () { setOpen(isOpen ? null : r.id); } }, isOpen ? "Hide" : "Details"))),
+          isOpen ? h(X.Tr, { key: r.id + "-detail" }, h(X.Td, { colSpan: 5 }, r.detail)) : null,
+        ];
+      }))),
+    h(X.Card, { title: "API keys" },
+      h(X.Table, { caption: "API keys", bare: true },
+        h(X.Thead, null, h(X.Tr, null, h(X.Th, null, "Name"), h(X.Th, null, "Created"))),
+        h(X.Tbody, null, h(X.Tr, null, h(X.Td, { colSpan: 2 }, h(X.EmptyState, { title: "No API keys yet", hint: "Create one to call this app from your code." })))))));
 }
 
 function SortableListDemo({ X }) {

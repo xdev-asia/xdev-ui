@@ -104,7 +104,7 @@ Media queries cannot read `var()`, so the CSS writes 639.98px and 767.98px; `tes
 
 ## Data and forms
 
-- **Lists.** A `DataTable` has a `caption`, sortable columns, optional row selection and a `labels` object for each language. Pair it with `SearchInput`, `FilterChip` (with counts) and `Pagination`; reset to page 1 when a filter changes. Put filtering, sorting and paging in pure functions (`sortTableRows`, `paginateRows`) and test them. A facet with many values (status, role, tag) is a `FacetFilter`; actions on the selected rows go in a `BulkBar` that appears while rows are selected. `reorderable` adds drag handles for lists with a manual order; it is off while a sort is active.
+- **Lists.** A `DataTable` has a `caption`, sortable columns, optional row selection and a `labels` object for each language. Pair it with `SearchInput`, `FilterChip` (with counts) and `Pagination`; reset to page 1 when a filter changes. Put filtering, sorting and paging in pure functions (`sortTableRows`, `paginateRows`) and test them. A facet with many values (status, role, tag) is a `FacetFilter`; actions on the selected rows go in a `BulkBar` that appears while rows are selected. `reorderable` adds drag handles for lists with a manual order; it is off while a sort is active. Rows that are not one record per line (a `colSpan` detail row, row headers, a totals row) use the `Table` parts on the same frame.
 - **Summaries.** `StatTile` shows one number with an optional delta; the caller decides whether up is good (`deltaTone`). Use `Meter` for a share of a limit and `DescriptionList` for the facts of one record.
 - **Forms.** Validate in a pure function and show the message through `Field` `error`, which replaces the hint. Save stays disabled until the form changes and is `busy` while it saves; Cancel is secondary and comes first. A `Switch` applies at once and does not belong in a form with Save.
 - **Destructive actions.** A `ConfirmDialog` (or a modal `Dialog` with `alert`) names the thing removed and has the primary confirm button last; it stays open with the error when the action fails, and `requireText` asks the user to type the name before a bulk or workspace delete.
@@ -151,7 +151,7 @@ The library targets WCAG 2.2 level AA on macOS, Windows and Linux. The `xdev-ui-
 | Overlays | Menu, Dialog, ConfirmDialog, CommandPalette, PaletteTrigger, Popover, Tooltip, Coachmark, MenuButton, FormDialog, Drawer, AttentionInbox |
 | Brand | BrandMark, Icon, FileIcon |
 | Layout | AppShell, ShellTitle, SiteShell, AuthShell, PageHeader, FormSection, ThemeEditor, Board, BoardColumn, BoardCard, SaveBar, Container, Stack, Grid, SessionBar, ApprovalBar, Composer, LaunchCard, SettingsShell |
-| Data | DescriptionList, StatTile, DataTable, Pagination, FacetFilter, BulkBar, SortableList |
+| Data | DescriptionList, StatTile, DataTable, Table, Pagination, FacetFilter, BulkBar, SortableList |
 | Image (`@xdev-asia/ui/image`, peer `react-easy-crop`) | ImageCropper, ImageField |
 
 Each component folder has its rules in `README.md`; props are the exported `*Props` types.

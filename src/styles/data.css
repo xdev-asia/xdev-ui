@@ -49,6 +49,12 @@
 .x-table tbody tr:has(.x-table-empty):hover { background: transparent; }
 @container (max-width: 480px) { .x-table [data-hide-narrow] { display: none; } }
 
+/* Table (hand-written rows on the same frame): row headers in the body, and `bare` inside a Card or a Dialog */
+.x-table tbody th { background: transparent; }
+.x-table tbody tr:last-child th { border-bottom: 0; }
+.x-table-wrap[data-bare] { border: 0; border-radius: 0; background: transparent; }
+.x-table-wrap[data-bare] .x-table th { background: transparent; }
+
 /* Pagination (.x-pagination) */
 .x-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--x-space-3); margin-top: var(--x-space-3); font: var(--type-status); color: var(--text-2); }
 .x-pagination-range { font-variant-numeric: tabular-nums; }
