@@ -161,6 +161,71 @@ describe("Combobox", () => {
     input.props.onKeyDown(ev("Enter"));
     expect(multi).toHaveBeenLastCalledWith(["dn"]);
   });
+  it("hint and error render a FieldMessage under the box, linked after the caller's ids", () => {
+    const hinted = renderToStaticMarkup(<Combobox label="Workspaces" multiple options={options} value={[]} onChange={() => {}} hint="Leave empty for all." aria-describedby="extra" />);
+    expect(hinted).toContain('aria-describedby="extra x-combobox-id-note"');
+    expect(hinted).toContain('<p class="x-field-msg x-combobox-note" data-tone="info" id="x-combobox-id-note">Leave empty for all.</p>');
+    expect(hinted).not.toContain("aria-invalid");
+    const failed = renderToStaticMarkup(<Combobox label="Workspaces" multiple options={options} value={[]} onChange={() => {}} hint="Leave empty for all." error="Pick at least one." />);
+    expect(failed).toContain('aria-describedby="x-combobox-id-note"');
+    expect(failed).toContain('data-tone="error" id="x-combobox-id-note" role="alert">Pick at least one.</p>');
+    expect(failed).not.toContain("Leave empty for all.");
+    expect(failed).toContain('aria-invalid="true"');
+    expect(failed).toContain("data-invalid");
+  });
+  it("opens the list under the box, not under the hint", () => {
+    const html = renderToStaticMarkup(<Combobox label="City" options={options} value={null} onChange={() => {}} hint="h" />);
+    expect(html).toMatch(/<div class="x-combobox-field"><div class="x-combobox-box">.*<\/div><div id="x-combobox-id-list"/);
+    expect(html.indexOf("x-combobox-list")).toBeLessThan(html.indexOf("x-combobox-note"));
+  });
+  it("readOnly shows the chips but nothing can change", () => {
+    const onChange = vi.fn();
+    const html = renderToStaticMarkup(<Combobox label="Cities" multiple readOnly options={options} value={["hn", "dn"]} onChange={onChange} defaultOpen />);
+    expect(html).toMatch(/<input[^>]*readOnly=""/);
+    expect(html).toContain("data-readonly");
+    expect(html).toContain('aria-expanded="false"');
+    expect(html).not.toContain('aria-label="Remove');
+    expect(html).not.toContain('aria-label="Clear"');
+    h.states.length = 0;
+    const input = findAll(Combobox({ label: "Cities", multiple: true, readOnly: true, options, value: ["hn", "dn"], onChange }), (e) => e.props.role === "combobox")[0]!;
+    const ev = { key: "Backspace", preventDefault: vi.fn(), stopPropagation: vi.fn() };
+    input.props.onKeyDown(ev);
+    input.props.onKeyDown({ ...ev, key: "ArrowDown" });
+    input.props.onClick();
+    expect(onChange).not.toHaveBeenCalled();
+    expect(ev.preventDefault).not.toHaveBeenCalled();
+    expect(h.states[0]!.set).not.toHaveBeenCalled();
+  });
+  it("loading shows a spinner and the loading line, sets aria-busy and holds the value", () => {
+    const html = renderToStaticMarkup(<Combobox label="Cities" multiple loading options={[]} value={["hn"]} onChange={() => {}} defaultOpen labels={{ loading: "Đang tải…" }} />);
+    expect(html).toContain('aria-busy="true"');
+    expect(html).toContain('class="x-spinner x-combobox-spinner"');
+    expect(html).toContain('<div class="x-combobox-status" aria-live="polite">Đang tải…</div>');
+    expect(html).toContain('aria-expanded="false"');
+    expect(html).not.toContain('aria-label="Remove');
+    expect(html).toMatch(/<input[^>]*readOnly=""/);
+    expect(renderToStaticMarkup(<Combobox label="x" options={[]} value={null} onChange={() => {}} loading />)).toContain(">Loading…</div>");
+  });
+  it("minSelected keeps the last values: no remove, chosen options disabled, Backspace and Clear hold", () => {
+    const onChange = vi.fn();
+    const props = { label: "Operations", multiple: true as const, minSelected: 1, options, value: ["hn"], onChange, defaultOpen: true };
+    const html = renderToStaticMarkup(<Combobox {...props} />);
+    expect(html).not.toContain('aria-label="Remove Hà Nội"');
+    expect(html).not.toContain('aria-label="Clear"');
+    expect(html).toMatch(/id="x-combobox-id-opt-0"[^>]*aria-disabled="true"/);
+    const tree = Combobox(props);
+    findAll(tree, (e) => e.props.role === "option")[0]!.props.onClick();
+    const input = findAll(tree, (e) => e.props.role === "combobox")[0]!;
+    input.props.onKeyDown({ key: "Backspace", preventDefault: vi.fn(), stopPropagation: vi.fn() });
+    expect(onChange).not.toHaveBeenCalled();
+    // Above the minimum every chip can go again, but Clear (which would empty it) stays hidden.
+    const two = Combobox({ ...props, value: ["hn", "dn"] });
+    const tags = findAll(two, (e) => e.type === Tag);
+    expect(tags.every((t) => typeof t.props.onRemove === "function")).toBe(true);
+    tags[0]!.props.onRemove();
+    expect(onChange).toHaveBeenCalledWith(["dn"]);
+    expect(renderToStaticMarkup(<Combobox {...props} value={["hn", "dn"]} />)).not.toContain('aria-label="Clear"');
+  });
   it("has English defaults that labels override", () => {
     const html = renderToStaticMarkup(<Combobox label="x" multiple options={options} value={["hn"]} onChange={() => {}} />);
     expect(html).toContain('aria-label="Clear"');

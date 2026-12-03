@@ -738,7 +738,13 @@ export const previews: Record<string, { style: React.CSSProperties; render: (X: 
   },
   "Combobox": {
     style: {"padding": "16px", "width": "360px", "minHeight": "220px"},
-    render: (X, h) => h(X.Combobox, { label: "Cities", multiple: true, defaultOpen: true, placeholder: "Add cities", value: ["hn"], onChange: () => {}, options: [{ value: "hn", label: "Hà Nội", meta: "Capital" }, { value: "dn", label: "Đà Nẵng" }, { value: "hp", label: "Hải Phòng", disabled: true }, { value: "ct", label: "Cần Thơ" }] }),
+    render: (X, h) => h(React.Fragment, null,
+      h(X.Combobox, { label: "Cities", multiple: true, defaultOpen: true, placeholder: "Add cities", value: ["hn"], onChange: () => {}, options: [{ value: "hn", label: "Hà Nội", meta: "Capital" }, { value: "dn", label: "Đà Nẵng" }, { value: "hp", label: "Hải Phòng", disabled: true }, { value: "ct", label: "Cần Thơ" }] }),
+      h("div", { style: { display: "grid", gap: "16px", marginTop: "200px" } },
+        h(ComboboxMinDemo, { X: X }),
+        h(X.Combobox, { label: "Workspaces", multiple: true, value: [], onChange: () => {}, options: [{ value: "w4", label: "Ward 4" }], error: "Pick at least one workspace." }),
+        h(X.Combobox, { label: "Departments", multiple: true, readOnly: true, value: ["icu", "er"], onChange: () => {}, options: [{ value: "icu", label: "ICU" }, { value: "er", label: "Emergency" }], hint: "Only an owner can change this." }),
+        h(X.Combobox, { label: "Model", loading: true, value: null, onChange: () => {}, options: [], placeholder: "Pick a model" }))),
   },
   "DatePicker": {
     style: {"padding": "16px", "width": "280px", "minHeight": "400px"},
@@ -919,6 +925,13 @@ function TableDemo({ X }) {
       h(X.Table, { caption: "API keys", bare: true },
         h(X.Thead, null, h(X.Tr, null, h(X.Th, null, "Name"), h(X.Th, null, "Created"))),
         h(X.Tbody, null, h(X.Tr, null, h(X.Td, { colSpan: 2 }, h(X.EmptyState, { title: "No API keys yet", hint: "Create one to call this app from your code." })))))));
+}
+
+// minSelected 1: the last operation keeps no remove button; add one and both can go again.
+function ComboboxMinDemo({ X }) {
+  const [value, setValue] = React.useState(["search"]);
+  return React.createElement(X.Combobox, { label: "Operations", multiple: true, minSelected: 1, value: value, onChange: setValue, hint: "Keep at least one operation.",
+    options: [{ value: "search", label: "search_records" }, { value: "read", label: "read_record" }, { value: "write", label: "write_note" }] });
 }
 
 function SortableListDemo({ X }) {

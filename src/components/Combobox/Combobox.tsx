@@ -1,6 +1,7 @@
-import { useId, useState, type JSX, type KeyboardEvent } from "react";
+import { useId, useState, type JSX, type KeyboardEvent, type ReactNode } from "react";
 import { cx } from "../../internal/cx";
 import { rovingIndex } from "../../internal/keys";
+import { FieldMessage } from "../FieldMessage/FieldMessage";
 import { Icon } from "../Icon/Icon";
 import { IconButton } from "../IconButton/IconButton";
 import { Tag } from "../Tag/Tag";
@@ -24,6 +25,8 @@ export interface ComboboxLabels {
   remove: (label: string) => string;
   /** aria-label of the clear button. */
   clear: string;
+  /** Line under the box while `loading`. */
+  loading: string;
 }
 
 const DEFAULT_LABELS: ComboboxLabels = {
@@ -31,6 +34,7 @@ const DEFAULT_LABELS: ComboboxLabels = {
   create: (text) => `Create “${text}”`,
   remove: (label) => `Remove ${label}`,
   clear: "Clear",
+  loading: "Loading…",
 };
 
 export interface ComboboxBaseProps<T extends string> {
@@ -41,8 +45,17 @@ export interface ComboboxBaseProps<T extends string> {
   options: ComboboxOption<T>[];
   placeholder?: string;
   disabled?: boolean;
-  /** Draws the box as invalid and sets aria-invalid; pair it with a FieldMessage in `aria-describedby`. */
+  /** The value is shown and focusable but cannot change: the list does not open, chips have no remove button, there is no clear button. */
+  readOnly?: boolean;
+  /** The options are still loading: a spinner in the box, `labels.loading` under it, `aria-busy`, and the value cannot change until it ends. */
+  loading?: boolean;
+  /** One line under the box (a `FieldMessage`), linked with aria-describedby. `error` replaces it. */
+  hint?: ReactNode;
+  /** Error line under the box, announced when it appears; marks the box invalid and replaces `hint`. */
+  error?: ReactNode;
+  /** Draws the box as invalid and sets aria-invalid, for an error shown elsewhere; prefer `error`. */
   invalid?: boolean;
+  /** Ids of more descriptions; the `hint` or `error` line is added to them. */
   "aria-describedby"?: string;
   /** Adds a "Create “text”" option when the text matches no option exactly. */
   onCreate?: (text: string) => void;
@@ -65,6 +78,8 @@ export interface ComboboxMultipleProps<T extends string = string> extends Combob
   multiple: true;
   value: T[];
   onChange: (value: T[]) => void;
+  /** At most this few values left, none can be removed: chips lose their remove button, chosen options are disabled, Backspace and the clear button do nothing. Default 0. */
+  minSelected?: number;
 }
 
 export type ComboboxProps<T extends string = string> = ComboboxSingleProps<T> | ComboboxMultipleProps<T>;
@@ -162,27 +177,38 @@ export function comboboxKey(s: ComboboxKeyState, key: string): ComboboxKeyResult
 }
 
 export function Combobox<T extends string = string>(props: ComboboxProps<T>): JSX.Element {
-  const { label, hideLabel, options, placeholder, disabled, invalid, onCreate, filter, defaultOpen, labels, className } = props;
-  const describedBy = props["aria-describedby"];
+  const { label, hideLabel, options, placeholder, disabled, readOnly, loading, hint, error, onCreate, filter, defaultOpen, labels, className } = props;
+  const invalid = props.invalid || Boolean(error);
   const l = { ...DEFAULT_LABELS, ...labels };
   const base = `x-combobox-${useId()}`;
   const inputId = `${base}-input`;
   const listId = `${base}-list`;
-  const [open, setOpen] = useState(Boolean(defaultOpen) && !disabled);
+  const noteId = `${base}-note`;
+  const note = error ?? hint;
+  const describedBy = [props["aria-describedby"], note ? noteId : null].filter(Boolean).join(" ") || undefined;
+  // Locked: the value cannot change (disabled, read-only, or options still loading).
+  const locked = Boolean(disabled || readOnly || loading);
+  const [open, setOpen] = useState(Boolean(defaultOpen) && !locked);
   // null: not editing, so a single box shows the chosen label.
   const [query, setQuery] = useState<string | null>(null);
   const [chosen, setChosen] = useState<string | null>(null);
 
   const selected: T[] = props.multiple ? props.value : props.value === null ? [] : [props.value];
+  // At the minimum, no chosen value may go: chips, chosen options, Backspace and Clear all hold.
+  const atMin = props.multiple ? selected.length <= (props.minSelected ?? 0) : false;
   const labelOf = (v: T): string => options.find((o) => o.value === v)?.label ?? v;
   const text = query ?? (props.multiple || props.value === null ? "" : labelOf(props.value));
-  const rows = comboboxRows(options, query ?? "", { filter, canCreate: Boolean(onCreate) });
+  const rows = comboboxRows(options, query ?? "", { filter, canCreate: Boolean(onCreate) }).map((r) =>
+    atMin && r.kind === "option" && selected.includes(r.id) ? { ...r, disabled: true } : r,
+  );
   const firstEnabled = rows.find((r) => !r.disabled)?.id ?? null;
   const active = rows.some((r) => r.id === chosen && !r.disabled) ? chosen : (rows.find((r) => !r.disabled && selected.includes(r.id as T))?.id ?? firstEnabled);
   const rowIndex = (id: string): number => rows.findIndex((r) => r.id === id);
   const optionId = (id: string): string => `${base}-opt-${rowIndex(id)}`;
-  const expanded = open && !disabled;
+  const expanded = open && !locked;
   const showList = expanded && rows.length > 0;
+  const removable = !locked && !atMin;
+  const clearable = selected.length > 0 && !locked && (!props.multiple || !props.minSelected);
 
   const setValues = (next: T[]): void => {
     if (props.multiple) props.onChange(next);
@@ -204,6 +230,7 @@ export function Combobox<T extends string = string>(props: ComboboxProps<T>): JS
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>): void => {
+    if (locked) return;
     const r = comboboxKey({ rows, active, open: expanded, text, multiple: Boolean(props.multiple), hasValue: selected.length > 0 }, e.key);
     if (r.handled) e.preventDefault();
     if (r.stop) e.stopPropagation();
@@ -214,99 +241,121 @@ export function Combobox<T extends string = string>(props: ComboboxProps<T>): JS
       setQuery("");
       if (!props.multiple) props.onChange(null);
     }
-    if (r.removeLast) setValues(selected.slice(0, -1));
+    if (r.removeLast && !atMin) setValues(selected.slice(0, -1));
   };
 
   return (
-    <div className={cx("x-combobox", className)} data-invalid={invalid ? "" : undefined} data-disabled={disabled ? "" : undefined}>
+    <div
+      className={cx("x-combobox", className)}
+      data-invalid={invalid ? "" : undefined}
+      data-disabled={disabled ? "" : undefined}
+      data-readonly={readOnly ? "" : undefined}
+      aria-busy={loading ? true : undefined}
+    >
       {hideLabel ? null : (
         <label className="x-combobox-label" htmlFor={inputId}>
           {label}
         </label>
       )}
-      <div className="x-combobox-box">
-        {props.multiple
-          ? selected.map((v) => (
-              <Tag key={v} onRemove={disabled ? undefined : () => setValues(selected.filter((x) => x !== v))} removeLabel={l.remove(labelOf(v))}>
-                {labelOf(v)}
-              </Tag>
-            ))
-          : null}
-        <input
-          id={inputId}
-          className="x-combobox-input"
-          type="text"
-          role="combobox"
-          autoComplete="off"
-          aria-label={hideLabel ? label : undefined}
-          aria-expanded={showList}
-          aria-controls={listId}
-          aria-autocomplete="list"
-          aria-activedescendant={showList && active !== null ? optionId(active) : undefined}
-          aria-invalid={invalid ? true : undefined}
-          aria-describedby={describedBy}
-          placeholder={props.multiple && selected.length > 0 ? undefined : placeholder}
-          disabled={disabled}
-          value={text}
-          onChange={(e) => {
-            setQuery(e.target.value);
-            setOpen(true);
-          }}
-          onClick={() => setOpen(true)}
-          onKeyDown={onKeyDown}
-          onBlur={() => {
-            setOpen(false);
-            setQuery(props.multiple ? "" : null);
-          }}
-        />
-        {selected.length > 0 && !disabled ? (
-          <IconButton
-            icon="close"
-            label={l.clear}
-            className="x-combobox-clear"
-            tabIndex={-1}
-            onMouseDown={(e) => e.preventDefault()}
+      {/* The anchor of the popup list, so it opens under the box and not under the hint. */}
+      <div className="x-combobox-field">
+        <div className="x-combobox-box">
+          {props.multiple
+            ? selected.map((v) => (
+                <Tag key={v} onRemove={removable ? () => setValues(selected.filter((x) => x !== v)) : undefined} removeLabel={l.remove(labelOf(v))}>
+                  {labelOf(v)}
+                </Tag>
+              ))
+            : null}
+          <input
+            id={inputId}
+            className="x-combobox-input"
+            type="text"
+            role="combobox"
+            autoComplete="off"
+            aria-label={hideLabel ? label : undefined}
+            aria-expanded={showList}
+            aria-controls={listId}
+            aria-autocomplete="list"
+            aria-activedescendant={showList && active !== null ? optionId(active) : undefined}
+            aria-invalid={invalid ? true : undefined}
+            aria-describedby={describedBy}
+            placeholder={props.multiple && selected.length > 0 ? undefined : placeholder}
+            disabled={disabled}
+            readOnly={readOnly || loading || undefined}
+            value={text}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setOpen(true);
+            }}
             onClick={() => {
-              setValues([]);
+              if (!locked) setOpen(true);
+            }}
+            onKeyDown={onKeyDown}
+            onBlur={() => {
+              setOpen(false);
               setQuery(props.multiple ? "" : null);
             }}
           />
-        ) : null}
-      </div>
-      <div id={listId} className="x-combobox-list" role="listbox" aria-label={label} aria-multiselectable={props.multiple ? true : undefined} hidden={!showList}>
-        {rows.map((row, i) => {
-          const isActive = row.id === active;
-          const isChosen = row.kind === "option" && selected.includes(row.id);
-          return (
-            <div
-              key={row.kind === "create" ? COMBOBOX_CREATE : row.id}
-              id={`${base}-opt-${i}`}
-              className="x-list-row x-combobox-option"
-              role="option"
-              aria-selected={props.multiple ? isChosen : isActive}
-              aria-disabled={row.disabled ? true : undefined}
-              data-selected={isActive ? "" : undefined}
-              data-checked={isChosen ? "" : undefined}
-              data-disabled={row.disabled ? "" : undefined}
-              data-create={row.kind === "create" ? "" : undefined}
+          {loading ? (
+            <span className="x-spinner x-combobox-spinner" data-size="sm" aria-hidden="true">
+              <span className="x-spinner-ring" />
+            </span>
+          ) : null}
+          {clearable ? (
+            <IconButton
+              icon="close"
+              label={l.clear}
+              className="x-combobox-clear"
+              tabIndex={-1}
               onMouseDown={(e) => e.preventDefault()}
-              onMouseMove={() => (row.disabled ? undefined : setChosen(row.id))}
-              onClick={() => pick(row.id)}
-            >
-              <span className="x-list-row-main">
-                <span className="x-list-row-lead x-combobox-check">{row.kind === "create" ? <Icon name="plus" /> : isChosen ? <Icon name="check" /> : null}</span>
-                <span className="x-list-row-text">
-                  <span className="x-list-row-title">{row.kind === "create" ? l.create(row.text) : row.option.label}</span>
-                  {row.kind === "option" && row.option.meta ? <span className="x-list-row-meta">{row.option.meta}</span> : null}
+              onClick={() => {
+                setValues([]);
+                setQuery(props.multiple ? "" : null);
+              }}
+            />
+          ) : null}
+        </div>
+        <div id={listId} className="x-combobox-list" role="listbox" aria-label={label} aria-multiselectable={props.multiple ? true : undefined} hidden={!showList}>
+          {rows.map((row, i) => {
+            const isActive = row.id === active;
+            const isChosen = row.kind === "option" && selected.includes(row.id);
+            return (
+              <div
+                key={row.kind === "create" ? COMBOBOX_CREATE : row.id}
+                id={`${base}-opt-${i}`}
+                className="x-list-row x-combobox-option"
+                role="option"
+                aria-selected={props.multiple ? isChosen : isActive}
+                aria-disabled={row.disabled ? true : undefined}
+                data-selected={isActive ? "" : undefined}
+                data-checked={isChosen ? "" : undefined}
+                data-disabled={row.disabled ? "" : undefined}
+                data-create={row.kind === "create" ? "" : undefined}
+                onMouseDown={(e) => e.preventDefault()}
+                onMouseMove={() => (row.disabled ? undefined : setChosen(row.id))}
+                onClick={() => pick(row.id)}
+              >
+                <span className="x-list-row-main">
+                  <span className="x-list-row-lead x-combobox-check">{row.kind === "create" ? <Icon name="plus" /> : isChosen ? <Icon name="check" /> : null}</span>
+                  <span className="x-list-row-text">
+                    <span className="x-list-row-title">{row.kind === "create" ? l.create(row.text) : row.option.label}</span>
+                    {row.kind === "option" && row.option.meta ? <span className="x-list-row-meta">{row.option.meta}</span> : null}
+                  </span>
                 </span>
-              </span>
-            </div>
-          );
-        })}
+              </div>
+            );
+          })}
+        </div>
       </div>
       <div className="x-combobox-status" aria-live="polite">
-        {expanded && rows.length === 0 ? l.noResults : null}
+        {loading ? l.loading : expanded && rows.length === 0 ? l.noResults : null}
       </div>
+      {note ? (
+        <FieldMessage id={noteId} tone={error ? "error" : "info"} className="x-combobox-note">
+          {note}
+        </FieldMessage>
+      ) : null}
     </div>
   );
 }

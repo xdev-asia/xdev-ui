@@ -158,6 +158,9 @@ describe("labels override every default English string", () => {
     const empty = renderToStaticMarkup(h(Combobox, { label: S("l"), options: [], value: null, onChange() {}, defaultOpen: true, labels }));
     expect(empty).toContain(S("n"));
     expectNoEnglish(empty, ["No results"]);
+    const loading = renderToStaticMarkup(h(Combobox, { label: S("l"), options: [], value: null, onChange() {}, loading: true, labels: { ...labels, loading: S("ld") } }));
+    expect(loading).toContain(S("ld"));
+    expectNoEnglish(loading, ["Loading"]);
   });
 
   it("Breadcrumb", () => {
