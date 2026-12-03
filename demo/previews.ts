@@ -208,6 +208,10 @@ export const previews: Record<string, { style: React.CSSProperties; render: (X: 
     return el;
     },
   },
+  "ConfirmDialog": {
+    style: {"display": "grid", "gap": "12px", "padding": "16px", "width": "520px", "maxWidth": "100%"},
+    render: (X, h) => h(ConfirmDialogDemo, { X: X }),
+  },
   "Drawer": {
     style: {"padding": "0", "position": "relative", "height": "280px"},
     render: (X, h) => h(X.Drawer, { title: "Edit banner", description: "Shown at the top of the home page", modal: false, onClose: function () {},
@@ -841,6 +845,17 @@ export const previews: Record<string, { style: React.CSSProperties; render: (X: 
     render: (X, h) => h(X.Pagination, { page: 2, pageSize: 20, total: 57, onPageChange() {}, pageSizeOptions: [10, 20, 50], onPageSizeChange() {} }),
   },
 };
+
+// Each dialog is live: confirm on the first fails after a moment (busy, then the error); the second unlocks once "ward-4" is typed.
+function ConfirmDialogDemo({ X }) {
+  const h = React.createElement;
+  const fail = function () { return new Promise(function (_, reject) { setTimeout(function () { reject(new Error("You no longer manage this workspace.")); }, 900); }); };
+  return h(React.Fragment, null,
+    h(X.ConfirmDialog, { modal: false, title: "Delete knowledge base Ward 4?", message: "Its 12 documents and their embeddings are removed. This cannot be undone.", confirmLabel: "Delete knowledge base", onCancel: function () {}, onConfirm: fail }),
+    h(X.ConfirmDialog, { modal: false, title: "Delete workspace Ward 4?", message: "Every app, knowledge base and member goes with it.", requireText: "ward-4", confirmLabel: "Delete workspace", onCancel: function () {}, onConfirm: function () {} }),
+    h(X.ConfirmDialog, { modal: false, title: "Sign out of every other device?", message: "They need your password again.", confirmIcon: "sign-out", confirmLabel: "Sign out other devices", onCancel: function () {}, onConfirm: function () { return new Promise(function () {}); } }),
+    h(X.ConfirmDialog, { modal: false, tone: "default", title: "Duplicate app Triage bot?", message: "The copy starts as a draft with the same prompt and tools.", confirmLabel: "Duplicate", onCancel: function () {}, onConfirm: function () {} }));
+}
 
 function SortableListDemo({ X }) {
   const [items, setItems] = React.useState(["Install the app", "Create an account", "Pick a plan", "Invite the team"]);

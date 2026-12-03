@@ -44,6 +44,7 @@ export * from "./components/StatusBar/StatusBar";
 export * from "./components/Menu/Menu";
 export * from "./components/Menu/MenuButton";
 export * from "./components/Dialog/Dialog";
+export * from "./components/ConfirmDialog/ConfirmDialog";
 export * from "./components/FormDialog/FormDialog";
 export * from "./components/Drawer/Drawer";
 export * from "./components/PanZoom/PanZoom";

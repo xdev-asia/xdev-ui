@@ -11,6 +11,7 @@ import {
   CodeBlock,
   Combobox,
   CommandPalette,
+  ConfirmDialog,
   DataTable,
   DatePicker,
   DateRangePicker,
@@ -366,5 +367,12 @@ describe("labels override every default English string", () => {
     const html = renderToStaticMarkup(h(Label, { htmlFor: "x", required: true, labels: { required: S("r") } }, "L"));
     expect(html).toContain(S("r"));
     expectNoEnglish(html, ["required"]);
+  });
+
+  it("ConfirmDialog", () => {
+    const html = renderToStaticMarkup(h(ConfirmDialog, { title: "T", confirmLabel: "C", requireText: "w", onCancel() {}, onConfirm() {}, labels: { cancel: S("x"), error: S("e"), typeToConfirm: (t: string) => `${S("ty")}${t}` } }));
+    expect(html).toContain(S("x"));
+    expect(html).toContain(`${S("ty")}w`);
+    expectNoEnglish(html, ["Cancel", "Type", "confirm"]);
   });
 });
