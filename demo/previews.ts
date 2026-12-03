@@ -576,6 +576,14 @@ export const previews: Record<string, { style: React.CSSProperties; render: (X: 
     style: {"padding": "16px", "width": "420px"},
     render: (X, h) => h(X.CodeBlock, { language: "bash", code: "pnpm add @xdev-asia/ui" }),
   },
+  "CopyButton": {
+    style: {"display": "flex", "gap": "12px", "flexWrap": "wrap", "alignItems": "center", "padding": "16px"},
+    render: (X, h) => h(React.Fragment, null,
+      h(X.CopyButton, { value: "sk-live-8f2c0d1e" }),
+      h(X.CopyButton, { value: "https://chat.example.com/s/8f2c", labels: { copy: "Copy link", copied: "Link copied" } }),
+      h(X.CopyButton, { value: "RC-1 RC-2 RC-3", size: "sm", variant: "ghost" }),
+      h(X.CopyButton, { value: "x", disabled: true })),
+  },
   "CommitGraph": {
     style: {"padding": "16px"},
     render: (X, h) => h(X.CommitGraph, { row: X.graphRows([{ id: "a", parents: ["b", "c"] }])[0] }),

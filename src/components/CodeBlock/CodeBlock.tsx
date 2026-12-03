@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type JSX } from "react";
+import type { JSX } from "react";
+import { useCopy } from "../../internal/clipboard";
 import { cx } from "../../internal/cx";
 import { Icon } from "../Icon/Icon";
 
@@ -23,30 +24,9 @@ export interface CodeBlockProps {
   className?: string;
 }
 
-const COPIED_MS = 1500;
-
 export function CodeBlock({ code, language, onCopy, labels, className }: CodeBlockProps): JSX.Element {
   const l = { ...DEFAULT_LABELS, ...labels };
-  const [canCopy, setCanCopy] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-
-  useEffect(() => {
-    setCanCopy(typeof navigator !== "undefined" && typeof navigator.clipboard?.writeText === "function");
-    return () => clearTimeout(timer.current);
-  }, []);
-
-  const copy = async (): Promise<void> => {
-    try {
-      await navigator.clipboard.writeText(code);
-    } catch {
-      return;
-    }
-    setCopied(true);
-    onCopy?.(code);
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setCopied(false), COPIED_MS);
-  };
+  const { canCopy, copied, copy } = useCopy();
 
   return (
     <div className={cx("connect-snippet", className)}>
@@ -57,7 +37,7 @@ export function CodeBlock({ code, language, onCopy, labels, className }: CodeBlo
           className="connect-copy"
           data-copy={copied ? "copied" : "idle"}
           hidden={!canCopy}
-          onClick={() => void copy()}
+          onClick={() => void copy(code).then((ok) => ok && onCopy?.(code))}
         >
           <Icon name={copied ? "check" : "copy"} size={14} />
           <span aria-live="polite">{copied ? l.copied : l.copy}</span>

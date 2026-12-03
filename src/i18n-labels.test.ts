@@ -12,6 +12,7 @@ import {
   Combobox,
   CommandPalette,
   ConfirmDialog,
+  CopyButton,
   DataTable,
   DatePicker,
   DateRangePicker,
@@ -374,5 +375,11 @@ describe("labels override every default English string", () => {
     expect(html).toContain(S("x"));
     expect(html).toContain(`${S("ty")}w`);
     expectNoEnglish(html, ["Cancel", "Type", "confirm"]);
+  });
+
+  it("CopyButton", () => {
+    const html = renderToStaticMarkup(h(CopyButton, { value: "v", labels: { copy: S("c"), copied: S("d") } }));
+    expect(html).toContain(S("c"));
+    expectNoEnglish(html, ["Copy", "Copied"]);
   });
 });
