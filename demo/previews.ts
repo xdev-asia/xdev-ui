@@ -573,8 +573,13 @@ export const previews: Record<string, { style: React.CSSProperties; render: (X: 
       h(X.Checkbox, { label: "Keep worktree", hint: "Files stay on disk." })),
   },
   "CodeBlock": {
-    style: {"padding": "16px", "width": "420px"},
-    render: (X, h) => h(X.CodeBlock, { language: "bash", code: "pnpm add @xdev-asia/ui" }),
+    style: {"display": "flex", "flexDirection": "column", "gap": "12px", "padding": "16px", "width": "420px", "maxWidth": "100%"},
+    render: (X, h) => h(React.Fragment, null,
+      h(X.CodeBlock, { language: "bash", code: "pnpm add @xdev-asia/ui" }),
+      // copyText: the token is masked on screen; Copy writes the real link.
+      h(X.CodeBlock, { language: "Set webhook", code: "https://api.telegram.org/bot71••••••/setWebhook?url=https://gw.example.dev/tg", copyText: "https://api.telegram.org/bot7123456:AAE-real-token/setWebhook?url=https://gw.example.dev/tg" }),
+      // wrap + scroll: prose that breaks at the block's width, capped at 256px high.
+      h(X.CodeBlock, { language: "Prompt sent", wrap: true, scroll: true, code: Array.from({ length: 12 }, function (_, i) { return "Step " + (i + 1) + ": summarise the discharge note for the ward nurse in plain words, keeping every dose, route and time exactly as written."; }).join("\n") })),
   },
   "CopyButton": {
     style: {"display": "flex", "gap": "12px", "flexWrap": "wrap", "alignItems": "center", "padding": "16px"},
