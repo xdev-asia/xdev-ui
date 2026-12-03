@@ -681,8 +681,15 @@ export const previews: Record<string, { style: React.CSSProperties; render: (X: 
     render: (X, h) => h(PopoverDemo, { X: X }),
   },
   "RadioGroup": {
-    style: {"padding": "16px"},
-    render: (X, h) => h(X.RadioGroup, { name: "shell", label: "Shell", defaultValue: "pwsh", options: [{ value: "pwsh", label: "PowerShell" }, { value: "bash", label: "Git Bash" }, { value: "cmd", label: "cmd" }] }),
+    style: {"display": "flex", "flexDirection": "column", "gap": "20px", "padding": "16px", "width": "560px", "maxWidth": "100%"},
+    render: (X, h) => h(React.Fragment, null,
+      h(X.RadioGroup, { name: "shell", label: "Shell", defaultValue: "pwsh", options: [{ value: "pwsh", label: "PowerShell" }, { value: "bash", label: "Git Bash" }, { value: "cmd", label: "cmd" }] }),
+      // variant card: checked, hover, focus (Tab in, then arrows) and a disabled card with a badge.
+      h(X.RadioGroup, { name: "app-type", label: "App type", variant: "card", columns: 2, defaultValue: "chat", options: [
+        { value: "chat", label: "Chat app", hint: "Answers questions in a conversation.", icon: "chat" },
+        { value: "workflow", label: "Workflow", hint: "Runs steps in order from a trigger.", icon: "workflow" },
+        { value: "agent", label: "Agent", hint: "Picks tools on its own to reach a goal.", icon: "bot", badge: h(X.Badge, { tone: "accent" }, "Beta") },
+        { value: "report", label: "Report", hint: "Builds a report from a query.", icon: "layers", badge: h(X.Badge, { tone: "neutral" }, "Soon"), disabled: true }] })),
   },
   "ColorField": {
     style: {"display": "flex", "flexDirection": "column", "gap": "12px", "padding": "16px", "width": "360px", "maxWidth": "100%"},
