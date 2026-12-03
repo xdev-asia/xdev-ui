@@ -143,7 +143,7 @@ The library targets WCAG 2.2 level AA on macOS, Windows and Linux. The `xdev-ui-
 
 | group | components |
 |---|---|
-| Actions | Button, IconButton, CopyButton, ActionTile, ZoomBar, AudioPreview |
+| Actions | Button, IconButton, CopyButton, DownloadButton, ActionTile, ZoomBar, AudioPreview |
 | Inputs | Segmented, ColorField, SwatchGroup, CodeInput, ThemeSwitch, Select, FontField, Field, Label, Switch, Checkbox, RadioGroup, Textarea, SearchInput, SearchPicker, FilterChip, ToggleButton, FileDrop, Combobox, DatePicker, DateRangePicker, TimeField |
 | Display | Kbd, PairingCode, ThemePreview, Avatar, Emblem, Identity, List, Prose, Badge, Tag, AgentChip, DiffStat, Comment, ReactionBar, ListRow, ResourceCard, ModelChip, Card, EmptyState, SettingRow, CodeBlock, Heatmap, TimeSeriesChart, BarChart, DonutChart, CommitGraph, PanZoom, FlowMap, RouteDiagram, EndpointPanel, WorktreeRow, UsageMeterRow, ReviewComment, AgentRow |
 | Status | StatusDot, ServiceStatus, Meter, Banner, Toast, Spinner, FieldMessage, StepDots, Toaster, Skeleton, RunTimeline |

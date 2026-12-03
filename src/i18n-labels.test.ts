@@ -13,6 +13,7 @@ import {
   CommandPalette,
   ConfirmDialog,
   CopyButton,
+  DownloadButton,
   DataTable,
   DatePicker,
   DateRangePicker,
@@ -381,5 +382,11 @@ describe("labels override every default English string", () => {
     const html = renderToStaticMarkup(h(CopyButton, { value: "v", labels: { copy: S("c"), copied: S("d") } }));
     expect(html).toContain(S("c"));
     expectNoEnglish(html, ["Copy", "Copied"]);
+  });
+
+  it("DownloadButton has no built-in words but the failed label", () => {
+    const html = renderToStaticMarkup(h(DownloadButton, { filename: "a", build: () => "", labels: { failed: S("f") }, children: S("d") }));
+    expect(html).toContain(S("d"));
+    expectNoEnglish(html, ["Download", "failed"]);
   });
 });

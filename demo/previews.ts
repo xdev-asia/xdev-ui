@@ -584,6 +584,18 @@ export const previews: Record<string, { style: React.CSSProperties; render: (X: 
       h(X.CopyButton, { value: "RC-1 RC-2 RC-3", size: "sm", variant: "ghost" }),
       h(X.CopyButton, { value: "x", disabled: true })),
   },
+  "DownloadButton": {
+    // Live: the first saves a small JSON file after a moment; the second fails, then retries on the next click.
+    style: {"display": "flex", "gap": "12px", "flexWrap": "wrap", "alignItems": "center", "padding": "16px"},
+    render: (X, h) => {
+      const later = function (value, fail) { return new Promise(function (resolve, reject) { setTimeout(function () { fail ? reject(new Error("403")) : resolve(value); }, 900); }); };
+      return h(React.Fragment, null,
+        h(X.DownloadButton, { filename: "triage-bot.postman_collection.json", type: "application/json", build: function () { return later('{"info":{"name":"Triage bot"}}'); } }, "Download Postman collection"),
+        h(X.DownloadButton, { filename: "report.html", build: function () { return later("", true); } }, "Download report"),
+        h(X.DownloadButton, { filename: "object.bin", size: "sm", variant: "ghost", build: function () { return ""; } }, "Read object"),
+        h(X.DownloadButton, { filename: "a.json", disabled: true, build: function () { return ""; } }, "Export"));
+    },
+  },
   "CommitGraph": {
     style: {"padding": "16px"},
     render: (X, h) => h(X.CommitGraph, { row: X.graphRows([{ id: "a", parents: ["b", "c"] }])[0] }),

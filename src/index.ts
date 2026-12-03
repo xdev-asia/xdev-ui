@@ -1,6 +1,7 @@
 export * from "./components/Button/Button";
 export * from "./components/IconButton/IconButton";
 export * from "./components/CopyButton/CopyButton";
+export * from "./components/DownloadButton/DownloadButton";
 export * from "./components/AudioPreview/AudioPreview";
 export * from "./components/AudioPreview/audio-preview-store";
 export * from "./components/Segmented/Segmented";

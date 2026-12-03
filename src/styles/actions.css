@@ -149,3 +149,6 @@ a.btn, a.btn-secondary, a.btn-danger, a.btn-ghost { text-decoration: none; }
 /* CopyButton (.x-copy-button): hidden until the clipboard is known to work; the check after a copy is ok-green */
 .x-copy-button[hidden] { display: none; }
 .x-copy-button[data-copy="copied"] > .x-icon { color: var(--x-color-ok); }
+
+/* DownloadButton (.x-download-button): the alert icon of a failed build is danger; the words say it too */
+.x-download-button[data-state="failed"] > .x-icon { color: var(--x-color-danger); }
