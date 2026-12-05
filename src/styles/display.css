@@ -322,6 +322,10 @@ button.x-list-row-main:disabled { cursor: default; }
   font: 12px/1.6 var(--font-mono);
   overflow: auto;
 }
+/* wrap: prose (a sent prompt) breaks at the block's width instead of one 6000-character line. */
+.connect-code pre[data-wrap] { white-space: pre-wrap; overflow-wrap: anywhere; }
+/* scroll: a long value cannot push the rest of the panel off the screen. */
+.connect-code pre[data-scroll] { max-height: 256px; overflow-y: auto; }
 
 @media (prefers-reduced-motion: reduce) {
   .setting-flash::after { animation: none; opacity: 0; }

@@ -31,7 +31,18 @@ export const Single: Story = {
 };
 export const Open: Story = { args: { defaultOpen: true } };
 export const Invalid: Story = { args: { invalid: true, "aria-describedby": "city-error" } };
+export const WithHint: Story = { args: { hint: "Where the patient lives." } };
+export const WithError: Story = { args: { hint: "Where the patient lives.", error: "Pick a city from the list." } };
 export const Disabled: Story = { args: { disabled: true, value: "hn" } };
+export const ReadOnly: Story = { args: { readOnly: true, value: "hn", hint: "Only an owner can change this." } };
+export const Loading: Story = { args: { loading: true, options: [] } };
+/** minSelected 1: the last chip has no remove button and its option is disabled until another is added. */
+export const MinSelected: Story = {
+  render: (args) => {
+    const [value, setValue] = useState<string[]>(["hn"]);
+    return <Combobox label={args.label} options={CITIES} multiple minSelected={1} value={value} onChange={setValue} hint="Keep at least one city." />;
+  },
+};
 /** Chips before the box; Backspace on an empty box removes the last one. */
 export const Multiple: Story = {
   render: (args) => {

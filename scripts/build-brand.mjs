@@ -20,15 +20,20 @@ const AGENT_LOWER = "M599 512H449L689 792H839Z";
 const CORE = "M512 438.5L575 512L512 585.5L449 512Z";
 const SUB_SHIFT = "translate(-20 0)";
 const SHAPE_FIT = "translate(735 512) scale(1.15) translate(-725 -512)";
+/** AI Studio: a four-point spark, centred where the UI squares are. */
+const SPARK =
+  "M732 384C736 384 738 388 742 399C764 455 783 475 830 501C839 505 844 508 844 512C844 516 839 519 830 523C783 549 764 569 742 625C738 636 736 640 732 640C728 640 726 636 722 625C700 569 681 549 634 523C625 519 620 516 620 512C620 508 625 505 634 501C681 475 700 455 722 399C726 388 728 384 732 384Z";
 
 // What stands in for the agent blade in a sub-system mark. Shapes inherit their fill.
 // This package is public: a system is added here only once it is public too.
 const SHAPE = {
   ui: `<rect x="608" y="391" width="110" height="110" rx="28"/><rect x="740" y="391" width="110" height="110" rx="28" opacity=".72"/><rect x="608" y="523" width="110" height="110" rx="28" opacity=".72"/><rect x="740" y="523" width="110" height="110" rx="28" opacity=".46"/>`,
+  studio: `<path d="${SPARK}"/>`,
 };
 const NAME = {
   xdev: ["xDev", ""],
   ui: ["xDev", "UI"],
+  studio: ["xDev", "AI Studio"],
 };
 const shape = (key, fill) => `<g transform="${SHAPE_FIT}" fill="${fill}">${SHAPE[key]}</g>`;
 
@@ -102,10 +107,10 @@ for (const key of Object.keys(NAME)) {
   write(`${base}-mark-lit.svg`, svg(`${defs(PAINT_MARK)}\n  ${lit(key, { shadow: false })}`, { size: 512, viewBox: MARK_BOX }));
   write(`${base}-lockup-light.svg`, lockup(key, false));
   write(`${base}-lockup-dark.svg`, lockup(key, true));
+  // Flat tile for 16 to 32 px (favicon, small avatars): no light effects.
+  write(`${base}-mark-tile.svg`, svg(`<rect width="1024" height="1024" rx="224" fill="#0d1220"/>${flat(key, "#5b8cff")}`, { size: 32 }));
 }
 write("xdev-icon-blue.svg", svg(icon("xdev", { blue: true })));
-// Flat tile for 16 to 32 px: no light effects.
-write("xdev-mark-tile.svg", svg(`<rect width="1024" height="1024" rx="224" fill="#0d1220"/>${flat("xdev", "#5b8cff")}`, { size: 32 }));
 
 // Mobile: iOS takes a full-bleed square (the OS rounds it); Android takes an adaptive icon in three layers,
 // with the mark inside the safe zone.

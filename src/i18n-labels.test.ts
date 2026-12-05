@@ -11,6 +11,9 @@ import {
   CodeBlock,
   Combobox,
   CommandPalette,
+  ConfirmDialog,
+  CopyButton,
+  DownloadButton,
   DataTable,
   DatePicker,
   DateRangePicker,
@@ -156,6 +159,9 @@ describe("labels override every default English string", () => {
     const empty = renderToStaticMarkup(h(Combobox, { label: S("l"), options: [], value: null, onChange() {}, defaultOpen: true, labels }));
     expect(empty).toContain(S("n"));
     expectNoEnglish(empty, ["No results"]);
+    const loading = renderToStaticMarkup(h(Combobox, { label: S("l"), options: [], value: null, onChange() {}, loading: true, labels: { ...labels, loading: S("ld") } }));
+    expect(loading).toContain(S("ld"));
+    expectNoEnglish(loading, ["Loading"]);
   });
 
   it("Breadcrumb", () => {
@@ -392,5 +398,24 @@ describe("labels override every default English string", () => {
     const html = renderToStaticMarkup(h(Label, { htmlFor: "x", required: true, labels: { required: S("r") } }, "L"));
     expect(html).toContain(S("r"));
     expectNoEnglish(html, ["required"]);
+  });
+
+  it("ConfirmDialog", () => {
+    const html = renderToStaticMarkup(h(ConfirmDialog, { title: "T", confirmLabel: "C", requireText: "w", onCancel() {}, onConfirm() {}, labels: { cancel: S("x"), error: S("e"), typeToConfirm: (t: string) => `${S("ty")}${t}` } }));
+    expect(html).toContain(S("x"));
+    expect(html).toContain(`${S("ty")}w`);
+    expectNoEnglish(html, ["Cancel", "Type", "confirm"]);
+  });
+
+  it("CopyButton", () => {
+    const html = renderToStaticMarkup(h(CopyButton, { value: "v", labels: { copy: S("c"), copied: S("d") } }));
+    expect(html).toContain(S("c"));
+    expectNoEnglish(html, ["Copy", "Copied"]);
+  });
+
+  it("DownloadButton has no built-in words but the failed label", () => {
+    const html = renderToStaticMarkup(h(DownloadButton, { filename: "a", build: () => "", labels: { failed: S("f") }, children: S("d") }));
+    expect(html).toContain(S("d"));
+    expectNoEnglish(html, ["Download", "failed"]);
   });
 });

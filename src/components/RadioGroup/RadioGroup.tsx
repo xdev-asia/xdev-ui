@@ -1,12 +1,19 @@
-import { useId, useState, type JSX, type ReactNode } from "react";
+import { useId, useState, type JSX, type ReactElement, type ReactNode } from "react";
 import { cx } from "../../internal/cx";
+import type { IconName } from "../../icons";
+import { Icon } from "../Icon/Icon";
 
 export interface RadioOption {
   value: string;
+  /** The option's name; the title of a card. */
   label: ReactNode;
-  /** One short line under the label. */
+  /** One short line under the label; the description of a card. */
   hint?: ReactNode;
   disabled?: boolean;
+  /** Leading icon before the label (cards): an icon name or your own element. */
+  icon?: IconName | ReactElement;
+  /** Small status after the label, such as a `Badge` ("Beta", "P2"). */
+  badge?: ReactNode;
 }
 
 export interface RadioGroupProps {
@@ -18,8 +25,12 @@ export interface RadioGroupProps {
   /** Uncontrolled starting value. */
   defaultValue?: string;
   onChange?: (value: string) => void;
-  /** Default "horizontal" (one line, like the terminal picker); "vertical" stacks options with hints. */
+  /** Default "horizontal" (one line, like the terminal picker); "vertical" stacks options with hints. With `variant="card"`, "vertical" is one column of cards. */
   orientation?: "horizontal" | "vertical";
+  /** "card" draws each option as a selectable card (icon, title, badge, description) in a grid: for choosing a type or a mode where each option needs a sentence. Default "default". */
+  variant?: "default" | "card";
+  /** Cards per row from 640px up (one column below). Default: as many 220px cards as fit. */
+  columns?: 1 | 2 | 3 | 4;
   /** Visible group label; also names the radiogroup. Omit only with aria-label. */
   label?: ReactNode;
   "aria-label"?: string;
@@ -35,6 +46,8 @@ export function RadioGroup({
   defaultValue,
   onChange,
   orientation = "horizontal",
+  variant = "default",
+  columns,
   label,
   "aria-label": ariaLabel,
   disabled,
@@ -44,6 +57,7 @@ export function RadioGroup({
   const current = value ?? inner;
   const base = `x-radio-${useId()}`;
   const labelId = label ? `${base}-label` : undefined;
+  const card = variant === "card";
   return (
     <div
       className={cx("term-radios", className)}
@@ -52,6 +66,8 @@ export function RadioGroup({
       aria-label={labelId ? undefined : ariaLabel}
       aria-disabled={disabled ? true : undefined}
       data-orientation={orientation}
+      data-variant={card ? "card" : undefined}
+      data-columns={card && columns ? columns : undefined}
     >
       {label ? (
         <span className="term-radios-label" id={labelId}>
@@ -62,6 +78,7 @@ export function RadioGroup({
         const id = `${base}-${o.value}`;
         const hintId = o.hint ? `${id}-hint` : undefined;
         const off = disabled || o.disabled;
+        const icon = o.icon ? <span className="term-radio-icon">{typeof o.icon === "string" ? <Icon name={o.icon} size={18} /> : o.icon}</span> : null;
         return (
           <label key={o.value} className="term-radio" htmlFor={id} data-disabled={off ? "" : undefined}>
             <input
@@ -78,7 +95,15 @@ export function RadioGroup({
               }}
             />
             <span className="term-radio-text">
-              {o.label}
+              {card || icon || o.badge ? (
+                <span className="term-radio-head">
+                  {icon}
+                  <span className="term-radio-title">{o.label}</span>
+                  {o.badge ? <span className="term-radio-badge">{o.badge}</span> : null}
+                </span>
+              ) : (
+                o.label
+              )}
               {o.hint ? (
                 <small className="term-radio-hint" id={hintId}>
                   {o.hint}

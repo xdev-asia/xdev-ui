@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type JSX } from "react";
+import type { JSX } from "react";
+import { useCopy } from "../../internal/clipboard";
 import { cx } from "../../internal/cx";
 import { Icon } from "../Icon/Icon";
 
@@ -12,41 +13,27 @@ export interface CodeBlockLabels {
 const DEFAULT_LABELS: CodeBlockLabels = { copy: "Copy", copied: "Copied" };
 
 export interface CodeBlockProps {
-  /** Exact text to show and copy. Not highlighted. */
+  /** Exact text to show (and copy, unless `copyText` is set). Not highlighted. */
   code: string;
+  /** What the copy button writes when it differs from what is shown: the real token behind a masked one. Default `code`. */
+  copyText?: string;
   /** Small label in the head ("bash", "json", "MCP config"). */
   language?: string;
-  /** Called after a successful copy. */
-  onCopy?: (code: string) => void;
+  /** Soft-wrap long lines, for prose such as a sent prompt. Default false: a command stays on one line and scrolls sideways. */
+  wrap?: boolean;
+  /** Caps the block at 256px high; the rest scrolls inside it. For long values among other content. */
+  scroll?: boolean;
+  /** Called with the copied text after a successful copy. */
+  onCopy?: (text: string) => void;
   /** Override the English defaults (e.g. for vi). */
   labels?: Partial<CodeBlockLabels>;
   className?: string;
 }
 
-const COPIED_MS = 1500;
-
-export function CodeBlock({ code, language, onCopy, labels, className }: CodeBlockProps): JSX.Element {
+export function CodeBlock({ code, copyText, language, wrap, scroll, onCopy, labels, className }: CodeBlockProps): JSX.Element {
   const l = { ...DEFAULT_LABELS, ...labels };
-  const [canCopy, setCanCopy] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-
-  useEffect(() => {
-    setCanCopy(typeof navigator !== "undefined" && typeof navigator.clipboard?.writeText === "function");
-    return () => clearTimeout(timer.current);
-  }, []);
-
-  const copy = async (): Promise<void> => {
-    try {
-      await navigator.clipboard.writeText(code);
-    } catch {
-      return;
-    }
-    setCopied(true);
-    onCopy?.(code);
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setCopied(false), COPIED_MS);
-  };
+  const { canCopy, copied, copy } = useCopy();
+  const text = copyText ?? code;
 
   return (
     <div className={cx("connect-snippet", className)}>
@@ -57,7 +44,7 @@ export function CodeBlock({ code, language, onCopy, labels, className }: CodeBlo
           className="connect-copy"
           data-copy={copied ? "copied" : "idle"}
           hidden={!canCopy}
-          onClick={() => void copy()}
+          onClick={() => void copy(text).then((ok) => ok && onCopy?.(text))}
         >
           <Icon name={copied ? "check" : "copy"} size={14} />
           <span aria-live="polite">{copied ? l.copied : l.copy}</span>
@@ -65,7 +52,7 @@ export function CodeBlock({ code, language, onCopy, labels, className }: CodeBlo
       </div>
       <div className="connect-code">
         {/* Focusable so a keyboard user can scroll a long line sideways (WCAG 2.1.1, axe scrollable-region-focusable). */}
-        <pre tabIndex={0}>
+        <pre tabIndex={0} data-wrap={wrap ? "" : undefined} data-scroll={scroll ? "" : undefined}>
           <code>{code}</code>
         </pre>
       </div>

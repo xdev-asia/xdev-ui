@@ -158,7 +158,11 @@ export const previews: Record<string, { style: React.CSSProperties; render: (X: 
       h(X.BrandMark, { variant: "lockup", size: 28 }),
       h(X.BrandMark, { variant: "tile", size: 64 }),
       h(X.BrandMark, { variant: "tile", size: 64, system: "ui" }),
-      h(X.BrandMark, { variant: "lockup", size: 28, system: "ui" }));
+      h(X.BrandMark, { variant: "lockup", size: 28, system: "ui" }),
+      h(X.BrandMark, { size: 32, system: "studio" }),
+      h(X.BrandMark, { variant: "tile", size: 32, system: "studio" }),
+      h(X.BrandMark, { variant: "tile", size: 64, system: "studio" }),
+      h(X.BrandMark, { variant: "lockup", size: 28, system: "studio" }));
     return el;
     },
   },
@@ -219,6 +223,10 @@ export const previews: Record<string, { style: React.CSSProperties; render: (X: 
     return el;
     },
   },
+  "ConfirmDialog": {
+    style: {"display": "grid", "gap": "12px", "padding": "16px", "width": "520px", "maxWidth": "100%"},
+    render: (X, h) => h(ConfirmDialogDemo, { X: X }),
+  },
   "Drawer": {
     style: {"padding": "0", "position": "relative", "height": "280px"},
     render: (X, h) => h(X.Drawer, { title: "Edit banner", description: "Shown at the top of the home page", modal: false, onClose: function () {},
@@ -246,11 +254,19 @@ export const previews: Record<string, { style: React.CSSProperties; render: (X: 
       links: [{ href: "#privacy", label: "Privacy" }, { href: "#terms", label: "Terms" }], linksLabel: "Legal" }, h(X.PageHeader, { title: "Your account" })),
   },
   "AuthShell": {
-    style: {"width": "720px", "height": "420px", "overflow": "hidden"},
-    render: (X, h) => h(X.AuthShell, { brand: h(React.Fragment, null, h(X.BrandMark, { variant: "tile", size: 24 }), h("span", null, "xDev account")),
-      actions: h(X.Select, { icon: "globe", "aria-label": "Language", options: [{ value: "en", label: "English" }, { value: "vi", label: "Tiếng Việt" }] }),
-      headline: "One account for every xDev tool", tagline: "Sign in once; the app, the console and the CLI follow.", footer: "© 2026 xDev" },
-      h(X.Stack, { gap: 3 }, h("h1", null, "Welcome back"), h(X.Field, { label: "Email", type: "email" }), h(X.Button, { variant: "primary" }, "Sign in"))),
+    // Default (built-in pattern, follows the page theme), then `backdrop`: a dark picture filling the showcase.
+    style: {"display": "grid", "gap": "16px", "width": "720px"},
+    render: (X, h) => {
+      const backdrop = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">'
+        + '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#171d33"/><stop offset="1" stop-color="#06080e"/></linearGradient></defs>'
+        + '<rect width="400" height="500" fill="url(#g)"/><path d="M0 90C140 120 260 200 400 250M0 250C140 200 260 120 400 90" stroke="#5b8cff" stroke-width="18" fill="none" opacity=".55"/>'
+        + '<circle cx="200" cy="170" r="9" fill="#ff7a3d"/></svg>');
+      const shell = (extra) => h("div", { style: { height: "420px", overflow: "hidden" } }, h(X.AuthShell, { brand: h(React.Fragment, null, h(X.BrandMark, { variant: "tile", size: 24 }), h("span", null, "xDev account")),
+        actions: h(X.Select, { icon: "globe", "aria-label": "Language", options: [{ value: "en", label: "English" }, { value: "vi", label: "Tiếng Việt" }] }),
+        headline: "One account for every xDev tool", tagline: "Sign in once; the app, the console and the CLI follow.", footer: "© 2026 xDev", ...extra },
+        h(X.Stack, { gap: 3 }, h("h1", null, "Welcome back"), h(X.Field, { label: "Email", type: "email" }), h(X.Button, { variant: "primary" }, "Sign in"))));
+      return h(React.Fragment, null, shell({}), shell({ backdrop }));
+    },
   },
   "Identity": {
     style: {"display": "grid", "gap": "16px", "padding": "16px", "width": "320px"},
@@ -580,8 +596,33 @@ export const previews: Record<string, { style: React.CSSProperties; render: (X: 
       h(X.Checkbox, { label: "Keep worktree", hint: "Files stay on disk." })),
   },
   "CodeBlock": {
-    style: {"padding": "16px", "width": "420px"},
-    render: (X, h) => h(X.CodeBlock, { language: "bash", code: "pnpm add @xdev-asia/ui" }),
+    style: {"display": "flex", "flexDirection": "column", "gap": "12px", "padding": "16px", "width": "420px", "maxWidth": "100%"},
+    render: (X, h) => h(React.Fragment, null,
+      h(X.CodeBlock, { language: "bash", code: "pnpm add @xdev-asia/ui" }),
+      // copyText: the token is masked on screen; Copy writes the real link.
+      h(X.CodeBlock, { language: "Set webhook", code: "https://api.telegram.org/bot71••••••/setWebhook?url=https://gw.example.dev/tg", copyText: "https://api.telegram.org/bot7123456:AAE-real-token/setWebhook?url=https://gw.example.dev/tg" }),
+      // wrap + scroll: prose that breaks at the block's width, capped at 256px high.
+      h(X.CodeBlock, { language: "Prompt sent", wrap: true, scroll: true, code: Array.from({ length: 12 }, function (_, i) { return "Step " + (i + 1) + ": summarise the discharge note for the ward nurse in plain words, keeping every dose, route and time exactly as written."; }).join("\n") })),
+  },
+  "CopyButton": {
+    style: {"display": "flex", "gap": "12px", "flexWrap": "wrap", "alignItems": "center", "padding": "16px"},
+    render: (X, h) => h(React.Fragment, null,
+      h(X.CopyButton, { value: "sk-live-8f2c0d1e" }),
+      h(X.CopyButton, { value: "https://chat.example.com/s/8f2c", labels: { copy: "Copy link", copied: "Link copied" } }),
+      h(X.CopyButton, { value: "RC-1 RC-2 RC-3", size: "sm", variant: "ghost" }),
+      h(X.CopyButton, { value: "x", disabled: true })),
+  },
+  "DownloadButton": {
+    // Live: the first saves a small JSON file after a moment; the second fails, then retries on the next click.
+    style: {"display": "flex", "gap": "12px", "flexWrap": "wrap", "alignItems": "center", "padding": "16px"},
+    render: (X, h) => {
+      const later = function (value, fail) { return new Promise(function (resolve, reject) { setTimeout(function () { fail ? reject(new Error("403")) : resolve(value); }, 900); }); };
+      return h(React.Fragment, null,
+        h(X.DownloadButton, { filename: "triage-bot.postman_collection.json", type: "application/json", build: function () { return later('{"info":{"name":"Triage bot"}}'); } }, "Download Postman collection"),
+        h(X.DownloadButton, { filename: "report.html", build: function () { return later("", true); } }, "Download report"),
+        h(X.DownloadButton, { filename: "object.bin", size: "sm", variant: "ghost", build: function () { return ""; } }, "Read object"),
+        h(X.DownloadButton, { filename: "a.json", disabled: true, build: function () { return ""; } }, "Export"));
+    },
   },
   "CommitGraph": {
     style: {"padding": "16px"},
@@ -668,8 +709,15 @@ export const previews: Record<string, { style: React.CSSProperties; render: (X: 
     render: (X, h) => h(PopoverDemo, { X: X }),
   },
   "RadioGroup": {
-    style: {"padding": "16px"},
-    render: (X, h) => h(X.RadioGroup, { name: "shell", label: "Shell", defaultValue: "pwsh", options: [{ value: "pwsh", label: "PowerShell" }, { value: "bash", label: "Git Bash" }, { value: "cmd", label: "cmd" }] }),
+    style: {"display": "flex", "flexDirection": "column", "gap": "20px", "padding": "16px", "width": "560px", "maxWidth": "100%"},
+    render: (X, h) => h(React.Fragment, null,
+      h(X.RadioGroup, { name: "shell", label: "Shell", defaultValue: "pwsh", options: [{ value: "pwsh", label: "PowerShell" }, { value: "bash", label: "Git Bash" }, { value: "cmd", label: "cmd" }] }),
+      // variant card: checked, hover, focus (Tab in, then arrows) and a disabled card with a badge.
+      h(X.RadioGroup, { name: "app-type", label: "App type", variant: "card", columns: 2, defaultValue: "chat", options: [
+        { value: "chat", label: "Chat app", hint: "Answers questions in a conversation.", icon: "chat" },
+        { value: "workflow", label: "Workflow", hint: "Runs steps in order from a trigger.", icon: "workflow" },
+        { value: "agent", label: "Agent", hint: "Picks tools on its own to reach a goal.", icon: "bot", badge: h(X.Badge, { tone: "accent" }, "Beta") },
+        { value: "report", label: "Report", hint: "Builds a report from a query.", icon: "layers", badge: h(X.Badge, { tone: "neutral" }, "Soon"), disabled: true }] })),
   },
   "ColorField": {
     style: {"display": "flex", "flexDirection": "column", "gap": "12px", "padding": "16px", "width": "360px", "maxWidth": "100%"},
@@ -713,7 +761,13 @@ export const previews: Record<string, { style: React.CSSProperties; render: (X: 
   },
   "Combobox": {
     style: {"padding": "16px", "width": "360px", "minHeight": "220px"},
-    render: (X, h) => h(X.Combobox, { label: "Cities", multiple: true, defaultOpen: true, placeholder: "Add cities", value: ["hn"], onChange: () => {}, options: [{ value: "hn", label: "Hà Nội", meta: "Capital" }, { value: "dn", label: "Đà Nẵng" }, { value: "hp", label: "Hải Phòng", disabled: true }, { value: "ct", label: "Cần Thơ" }] }),
+    render: (X, h) => h(React.Fragment, null,
+      h(X.Combobox, { label: "Cities", multiple: true, defaultOpen: true, placeholder: "Add cities", value: ["hn"], onChange: () => {}, options: [{ value: "hn", label: "Hà Nội", meta: "Capital" }, { value: "dn", label: "Đà Nẵng" }, { value: "hp", label: "Hải Phòng", disabled: true }, { value: "ct", label: "Cần Thơ" }] }),
+      h("div", { style: { display: "grid", gap: "16px", marginTop: "200px" } },
+        h(ComboboxMinDemo, { X: X }),
+        h(X.Combobox, { label: "Workspaces", multiple: true, value: [], onChange: () => {}, options: [{ value: "w4", label: "Ward 4" }], error: "Pick at least one workspace." }),
+        h(X.Combobox, { label: "Departments", multiple: true, readOnly: true, value: ["icu", "er"], onChange: () => {}, options: [{ value: "icu", label: "ICU" }, { value: "er", label: "Emergency" }], hint: "Only an owner can change this." }),
+        h(X.Combobox, { label: "Model", loading: true, value: null, onChange: () => {}, options: [], placeholder: "Pick a model" }))),
   },
   "DatePicker": {
     style: {"padding": "16px", "width": "280px", "minHeight": "400px"},
@@ -830,6 +884,10 @@ export const previews: Record<string, { style: React.CSSProperties; render: (X: 
       rows: [{ id: "1", name: "Ada Lovelace", email: "ada@example.com" }, { id: "2", name: "Grace Hopper", email: "grace@example.com" }],
       columns: [{ key: "name", header: "Name", sortable: true, cell: (r) => r.name }, { key: "email", header: "Email", mono: true, hideNarrow: true, cell: (r) => r.email }] }),
   },
+  "Table": {
+    style: {"display": "flex", "flexDirection": "column", "gap": "16px", "padding": "16px", "width": "560px", "maxWidth": "100%"},
+    render: (X, h) => h(TableDemo, { X: X }),
+  },
   "FacetFilter": {
     style: {"padding": "16px", "minHeight": "300px", "width": "420px", "maxWidth": "100%"},
     render: (X, h) => h("div", { style: { display: "flex", gap: "8px" } },
@@ -852,6 +910,52 @@ export const previews: Record<string, { style: React.CSSProperties; render: (X: 
     render: (X, h) => h(X.Pagination, { page: 2, pageSize: 20, total: 57, onPageChange() {}, pageSizeOptions: [10, 20, 50], onPageSizeChange() {} }),
   },
 };
+
+// Each dialog is live: confirm on the first fails after a moment (busy, then the error); the second unlocks once "ward-4" is typed.
+function ConfirmDialogDemo({ X }) {
+  const h = React.createElement;
+  const fail = function () { return new Promise(function (_, reject) { setTimeout(function () { reject(new Error("You no longer manage this workspace.")); }, 900); }); };
+  return h(React.Fragment, null,
+    h(X.ConfirmDialog, { modal: false, title: "Delete knowledge base Ward 4?", message: "Its 12 documents and their embeddings are removed. This cannot be undone.", confirmLabel: "Delete knowledge base", onCancel: function () {}, onConfirm: fail }),
+    h(X.ConfirmDialog, { modal: false, title: "Delete workspace Ward 4?", message: "Every app, knowledge base and member goes with it.", requireText: "ward-4", confirmLabel: "Delete workspace", onCancel: function () {}, onConfirm: function () {} }),
+    h(X.ConfirmDialog, { modal: false, title: "Sign out of every other device?", message: "They need your password again.", confirmIcon: "sign-out", confirmLabel: "Sign out other devices", onCancel: function () {}, onConfirm: function () { return new Promise(function () {}); } }),
+    h(X.ConfirmDialog, { modal: false, tone: "default", title: "Duplicate app Triage bot?", message: "The copy starts as a draft with the same prompt and tools.", confirmLabel: "Duplicate", onCancel: function () {}, onConfirm: function () {} }));
+}
+
+// Hand-written rows: Details opens a colSpan detail row under its run (selected tint); the second table is bare in a Card with an empty row.
+function TableDemo({ X }) {
+  const h = React.createElement;
+  const [open, setOpen] = React.useState("run_8f2c");
+  const runs = [
+    { id: "run_8f2c", app: "Triage bot", status: "failed", tokens: "1,284", detail: "Tool search_records timed out after 30 s." },
+    { id: "run_77ab", app: "Discharge notes", status: "ok", tokens: "932", detail: "4 steps, 2 tool calls." },
+  ];
+  return h(React.Fragment, null,
+    h(X.Table, { caption: "Recent runs" },
+      h(X.Thead, null, h(X.Tr, null, h(X.Th, null, "Run"), h(X.Th, null, "App"), h(X.Th, null, "Status"), h(X.Th, { align: "end" }, "Tokens"), h(X.Th, { width: "min" }, h("span", { className: "x-sr-only" }, "Actions")))),
+      h(X.Tbody, null, runs.flatMap(function (r) {
+        const isOpen = open === r.id;
+        return [
+          h(X.Tr, { key: r.id, selected: isOpen },
+            h(X.Td, { mono: true }, r.id), h(X.Td, null, r.app),
+            h(X.Td, null, h(X.Badge, { tone: r.status === "ok" ? "ok" : "danger" }, r.status)),
+            h(X.Td, { align: "end" }, r.tokens),
+            h(X.Td, { width: "min" }, h(X.Button, { size: "sm", variant: "ghost", "aria-expanded": isOpen, onClick: function () { setOpen(isOpen ? null : r.id); } }, isOpen ? "Hide" : "Details"))),
+          isOpen ? h(X.Tr, { key: r.id + "-detail" }, h(X.Td, { colSpan: 5 }, r.detail)) : null,
+        ];
+      }))),
+    h(X.Card, { title: "API keys" },
+      h(X.Table, { caption: "API keys", bare: true },
+        h(X.Thead, null, h(X.Tr, null, h(X.Th, null, "Name"), h(X.Th, null, "Created"))),
+        h(X.Tbody, null, h(X.Tr, null, h(X.Td, { colSpan: 2 }, h(X.EmptyState, { title: "No API keys yet", hint: "Create one to call this app from your code." })))))));
+}
+
+// minSelected 1: the last operation keeps no remove button; add one and both can go again.
+function ComboboxMinDemo({ X }) {
+  const [value, setValue] = React.useState(["search"]);
+  return React.createElement(X.Combobox, { label: "Operations", multiple: true, minSelected: 1, value: value, onChange: setValue, hint: "Keep at least one operation.",
+    options: [{ value: "search", label: "search_records" }, { value: "read", label: "read_record" }, { value: "write", label: "write_note" }] });
+}
 
 function SortableListDemo({ X }) {
   const [items, setItems] = React.useState(["Install the app", "Create an account", "Pick a plan", "Invite the team"]);

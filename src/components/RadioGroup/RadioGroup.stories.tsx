@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
+import { Badge } from "../Badge/Badge";
 import { RadioGroup } from "./RadioGroup";
 
 const shells = [
@@ -34,6 +35,34 @@ export const DisabledOption: Story = {
   args: { options: [...shells.slice(0, 2), { value: "wsl", label: "WSL", hint: "Not installed", disabled: true }] },
 };
 export const Disabled: Story = { args: { disabled: true } };
+export const Cards: Story = {
+  args: {
+    name: "app-type",
+    label: "App type",
+    variant: "card",
+    columns: 2,
+    defaultValue: "chat",
+    options: [
+      { value: "chat", label: "Chat app", hint: "Answers questions in a conversation.", icon: "chat" },
+      { value: "workflow", label: "Workflow", hint: "Runs steps in order from a trigger.", icon: "workflow" },
+      { value: "agent", label: "Agent", hint: "Picks tools on its own to reach a goal.", icon: "bot", badge: <Badge tone="accent">Beta</Badge> },
+      { value: "report", label: "Report", hint: "Builds a report from a query.", icon: "layers", badge: <Badge tone="neutral">Soon</Badge>, disabled: true },
+    ],
+  },
+};
+export const CardsOneColumn: Story = {
+  args: {
+    name: "on-error",
+    label: "When the checker fails",
+    variant: "card",
+    orientation: "vertical",
+    defaultValue: "block",
+    options: [
+      { value: "block", label: "Block the request", hint: "Nothing reaches the model until the checker answers." },
+      { value: "allow", label: "Let it through", hint: "The request goes on and the failure is logged." },
+    ],
+  },
+};
 export const Controlled: Story = {
   render: (args) => {
     const [v, setV] = useState("bash");

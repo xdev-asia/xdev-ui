@@ -145,3 +145,10 @@ a.btn, a.btn-secondary, a.btn-danger, a.btn-ghost { text-decoration: none; }
 .x-action-tile-icon { display: inline-flex; grid-row: 1 / span 2; color: var(--text-2); }
 .x-action-tile-title { overflow: hidden; font: 600 13px var(--font-body); text-overflow: ellipsis; white-space: nowrap; }
 .x-action-tile-desc { grid-column: 2; font-size: 12px; color: var(--x-color-muted); }
+
+/* CopyButton (.x-copy-button): hidden until the clipboard is known to work; the check after a copy is ok-green */
+.x-copy-button[hidden] { display: none; }
+.x-copy-button[data-copy="copied"] > .x-icon { color: var(--x-color-ok); }
+
+/* DownloadButton (.x-download-button): the alert icon of a failed build is danger; the words say it too */
+.x-download-button[data-state="failed"] > .x-icon { color: var(--x-color-danger); }

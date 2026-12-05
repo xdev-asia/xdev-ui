@@ -32,5 +32,10 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+/** A dark stand-in: the brand's full-bleed dark app icon, served by Storybook from assets/brand (see .storybook/main.ts). */
+const BACKDROP = "/brand/mobile/ios-icon-dark.svg";
+
 export const Default: Story = {};
 export const NoPitch: Story = { args: { headline: undefined, tagline: undefined } };
+/** A dark picture fills the showcase; the pitch sits at its foot and the footer stays under the form. */
+export const Backdrop: Story = { args: { backdrop: BACKDROP } };

@@ -12,6 +12,11 @@ export interface AuthShellProps {
   tagline?: ReactNode;
   /** Picture for the showcase side. Leave it out for the built-in pattern (orbit rings over a dot grid). */
   art?: ReactNode;
+  /**
+   * URL of a DARK picture that fills the whole showcase. The showcase then takes the dark theme, the headline and
+   * tagline move to its foot over a scrim, and the built-in pattern is left out (`art`, if given, still shows).
+   */
+  backdrop?: string;
   /** Copyright and links to terms: at the foot of the showcase from 1024px wide, under the form below that. */
   footer?: ReactNode;
   /** The sign-in form, with the page's `h1`. */
@@ -22,22 +27,30 @@ export interface AuthShellProps {
 /**
  * Frame for a sign-in, sign-up or reset page: a showcase side (art, then headline and tagline, centred) next to a
  * form pane (brand, actions, form). From 1024px wide they split the width 5 to 3 and the footer sits at the foot of
- * the showcase; below that only the form pane shows, with the footer under it.
+ * the showcase; below that only the form pane shows, with the footer under it. With `backdrop` a dark picture fills
+ * the showcase, the pitch sits at its foot and the footer stays under the form.
  */
-export function AuthShell({ brand, actions, headline, tagline, art, footer, children, className }: AuthShellProps): JSX.Element {
+export function AuthShell({ brand, actions, headline, tagline, art, backdrop, footer, children, className }: AuthShellProps): JSX.Element {
   const pitch = headline || tagline;
   return (
-    <div className={cx("x-auth", className)}>
-      <aside className="x-auth-showcase">
-        <div className="x-auth-art">
-          {art ?? (
-            <div className="x-auth-orbit" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-            </div>
-          )}
-        </div>
+    <div className={cx("x-auth", backdrop && "x-auth-backdrop", className)}>
+      <aside
+        className="x-auth-showcase"
+        // The picture is dark whatever the page theme, so the text over it reads the dark theme's tokens.
+        data-theme={backdrop ? "dark" : undefined}
+        style={backdrop ? { backgroundImage: `url(${JSON.stringify(backdrop)})` } : undefined}
+      >
+        {art || !backdrop ? (
+          <div className="x-auth-art">
+            {art ?? (
+              <div className="x-auth-orbit" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </div>
+            )}
+          </div>
+        ) : null}
         {pitch ? (
           <div className="x-auth-pitch">
             {headline ? <p className="x-auth-headline">{headline}</p> : null}
