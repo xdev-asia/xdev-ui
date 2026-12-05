@@ -579,12 +579,24 @@ fieldset.x-form-section-fields { min-width: 0; margin: 0; padding: 0; border: 0;
 .x-auth-footer { padding: 0 var(--x-space-4) var(--x-space-4); color: var(--x-color-muted); font: var(--type-status); text-align: center; }
 .x-auth-footer a { color: var(--x-color-muted); }
 .x-auth-footer a:hover { color: var(--x-color-ink); }
+/* backdrop: a dark picture fills the showcase (set inline as background-image); the pitch sits at its foot, start
+   aligned, over a scrim so the text keeps its contrast on any picture. `color` is set again because the showcase
+   carries data-theme="dark" but would otherwise inherit the page theme's ink as a computed value. */
+.x-auth-backdrop .x-auth-showcase { justify-content: flex-end; align-items: flex-start; text-align: start; border-inline-end: 0; color: var(--x-color-ink);
+  background-color: var(--x-color-bg); background-position: center 30%; background-size: cover; background-repeat: no-repeat; }
+.x-auth-backdrop .x-auth-showcase::before { background-image: linear-gradient(to top, color-mix(in srgb, var(--x-color-bg) 88%, transparent), transparent 55%); background-size: auto; mask-image: none; }
+.x-auth-backdrop .x-auth-pitch { align-items: flex-start; gap: var(--x-space-3); max-inline-size: 34rem; }
+.x-auth-backdrop .x-auth-headline { font-size: 2rem; }
 @media (min-width: 64rem) /* --x-bp-lg */ {
   .x-auth { grid-template-columns: minmax(0, 5fr) minmax(24rem, 3fr); grid-template-rows: minmax(0, 1fr); }
   .x-auth-showcase { display: flex; grid-column: 1; grid-row: 1; }
   .x-auth-pane { grid-column: 2; grid-row: 1; padding: var(--x-space-6) var(--x-space-8); }
   /* the footer sits at the foot of the showcase, under the centred picture */
   .x-auth-footer { position: relative; grid-column: 1; grid-row: 1; align-self: end; padding: var(--x-space-6) var(--x-space-8); }
+  /* with a backdrop the picture owns the whole showcase: the footer stays under the form, on the page theme */
+  .x-auth-backdrop { grid-template-rows: minmax(0, 1fr) auto; }
+  .x-auth-backdrop .x-auth-showcase { grid-row: 1 / span 2; }
+  .x-auth-backdrop .x-auth-footer { grid-column: 2; grid-row: 2; align-self: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .x-auth-orbit span { animation: none; } }
 

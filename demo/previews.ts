@@ -243,11 +243,19 @@ export const previews: Record<string, { style: React.CSSProperties; render: (X: 
       links: [{ href: "#privacy", label: "Privacy" }, { href: "#terms", label: "Terms" }], linksLabel: "Legal" }, h(X.PageHeader, { title: "Your account" })),
   },
   "AuthShell": {
-    style: {"width": "720px", "height": "420px", "overflow": "hidden"},
-    render: (X, h) => h(X.AuthShell, { brand: h(React.Fragment, null, h(X.BrandMark, { variant: "tile", size: 24 }), h("span", null, "xDev account")),
-      actions: h(X.Select, { icon: "globe", "aria-label": "Language", options: [{ value: "en", label: "English" }, { value: "vi", label: "Tiếng Việt" }] }),
-      headline: "One account for every xDev tool", tagline: "Sign in once; the app, the console and the CLI follow.", footer: "© 2026 xDev" },
-      h(X.Stack, { gap: 3 }, h("h1", null, "Welcome back"), h(X.Field, { label: "Email", type: "email" }), h(X.Button, { variant: "primary" }, "Sign in"))),
+    // Default (built-in pattern, follows the page theme), then `backdrop`: a dark picture filling the showcase.
+    style: {"display": "grid", "gap": "16px", "width": "720px"},
+    render: (X, h) => {
+      const backdrop = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">'
+        + '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#171d33"/><stop offset="1" stop-color="#06080e"/></linearGradient></defs>'
+        + '<rect width="400" height="500" fill="url(#g)"/><path d="M0 90C140 120 260 200 400 250M0 250C140 200 260 120 400 90" stroke="#5b8cff" stroke-width="18" fill="none" opacity=".55"/>'
+        + '<circle cx="200" cy="170" r="9" fill="#ff7a3d"/></svg>');
+      const shell = (extra) => h("div", { style: { height: "420px", overflow: "hidden" } }, h(X.AuthShell, { brand: h(React.Fragment, null, h(X.BrandMark, { variant: "tile", size: 24 }), h("span", null, "xDev account")),
+        actions: h(X.Select, { icon: "globe", "aria-label": "Language", options: [{ value: "en", label: "English" }, { value: "vi", label: "Tiếng Việt" }] }),
+        headline: "One account for every xDev tool", tagline: "Sign in once; the app, the console and the CLI follow.", footer: "© 2026 xDev", ...extra },
+        h(X.Stack, { gap: 3 }, h("h1", null, "Welcome back"), h(X.Field, { label: "Email", type: "email" }), h(X.Button, { variant: "primary" }, "Sign in"))));
+      return h(React.Fragment, null, shell({}), shell({ backdrop }));
+    },
   },
   "Identity": {
     style: {"display": "grid", "gap": "16px", "padding": "16px", "width": "320px"},
