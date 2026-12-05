@@ -21,7 +21,8 @@ type Story = StoryObj<typeof meta>;
 
 export const Danger: Story = {};
 /** Click the confirm button: it is busy for a moment, then the error shows and the dialog stays open. */
-export const FailsThenShowsError: Story = { args: { onConfirm: fail } };
+// `fn(fail)`, not `fail`: the meta's `onConfirm` is a Storybook mock, so the story's must be one too.
+export const FailsThenShowsError: Story = { args: { onConfirm: fn(fail) } };
 export const TypeToConfirm: Story = {
   args: { title: "Delete workspace Ward 4?", message: "Every app, knowledge base and member goes with it.", requireText: "ward-4", confirmLabel: "Delete workspace" },
 };
