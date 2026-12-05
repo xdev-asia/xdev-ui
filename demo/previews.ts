@@ -91,6 +91,17 @@ export const previews: Record<string, { style: React.CSSProperties; render: (X: 
       { id: "groq", name: "Groq", text: "GQ", color: "tomato" },
     ] }),
   },
+  "NodeEditor": {
+    style: {"display": "flex", "flexDirection": "column", "height": "260px", "width": "560px", "padding": "16px"},
+    render: (X, h) => h(X.NodeEditor, { label: "Workflow", selected: "script", onSelect() {}, onMove() {}, onConnect() {}, onDelete() {}, nodes: [
+      { id: "topic", x: 0, y: 0, title: "Topic", detail: "Done", icon: "sparkle", state: "done", inputs: [], outputs: [{ id: "out" }] },
+      { id: "script", x: 312, y: 0, title: "Script", detail: "Running · gpt-x", icon: "file-text", state: "running", inputs: [{ id: "in" }], outputs: [{ id: "out" }] },
+      { id: "voice", x: 624, y: 0, title: "Voice", detail: "Pick a voice", icon: "mic", invalid: true, inputs: [{ id: "in" }], outputs: [{ id: "out" }] },
+    ], edges: [
+      { id: "e1", from: "topic", fromPort: "out", to: "script", toPort: "in" },
+      { id: "e2", from: "script", fromPort: "out", to: "voice", toPort: "in" },
+    ] }),
+  },
   "RouteDiagram": {
     style: {"display": "flex", "flexDirection": "column", "width": "560px", "padding": "16px"},
     render: (X, h) => h(X.RouteDiagram, { label: "Request route",

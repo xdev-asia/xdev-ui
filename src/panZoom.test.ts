@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clampZoom, fitScale, percentOf, stepZoom, wheelFactor, zoomAt, zoomKey } from "./panZoom";
+import { clampZoom, fitScale, percentOf, pinchAt, stepZoom, wheelFactor, zoomAt, zoomKey } from "./panZoom";
 
 describe("fitScale", () => {
   const box = { w: 400, h: 300 };
@@ -78,5 +78,23 @@ describe("percentOf, zoomKey, wheelFactor", () => {
     expect(wheelFactor(-100)).toBeGreaterThan(1);
     expect(wheelFactor(100)).toBeLessThan(1);
     expect(wheelFactor(0)).toBe(1);
+  });
+});
+
+describe("pinchAt", () => {
+  const state = { zoom: 1, x: 0, y: 0 };
+  it("zooms by the change in finger distance, keeping the content under the midpoint still", () => {
+    const next = pinchAt(state, [{ x: 90, y: 100 }, { x: 110, y: 100 }], [{ x: 80, y: 100 }, { x: 120, y: 100 }]);
+    expect(next.zoom).toBe(2);
+    // The content point under the midpoint (100, 100) is still under it.
+    expect((100 - next.x) / next.zoom).toBe(100);
+    expect((100 - next.y) / next.zoom).toBe(100);
+  });
+  it("pans with the midpoint and clamps the zoom", () => {
+    expect(pinchAt(state, [{ x: 0, y: 0 }, { x: 10, y: 0 }], [{ x: 20, y: 30 }, { x: 30, y: 30 }])).toEqual({ zoom: 1, x: 20, y: 30 });
+    expect(pinchAt(state, [{ x: 0, y: 0 }, { x: 10, y: 0 }], [{ x: 0, y: 0 }, { x: 1000, y: 0 }], 0.5, 4).zoom).toBe(4);
+  });
+  it("keeps the zoom when the fingers started on one point", () => {
+    expect(pinchAt(state, [{ x: 5, y: 5 }, { x: 5, y: 5 }], [{ x: 5, y: 5 }, { x: 25, y: 5 }]).zoom).toBe(1);
   });
 });

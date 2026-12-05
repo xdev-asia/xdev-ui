@@ -589,6 +589,213 @@ button.x-list-row-main:disabled { cursor: default; }
   .x-flowmap-controls .ws-icon-btn + .ws-icon-btn { border-top: 0; border-left: 1px solid var(--x-color-line); }
 }
 
+/* NodeEditor (.x-nodeeditor): nodes with ports on a dot grid that pans and zooms, joined by curves drawn from output to input. */
+.x-nodeeditor {
+  /* NodeEditor sets these inline from its view; the values here are its zoom-1 defaults. */
+  --x-nodeeditor-node-w: 240px;
+  --x-nodeeditor-zoom: 1;
+  --x-nodeeditor-grid: 24px;
+  --x-nodeeditor-grid-x: 0px;
+  --x-nodeeditor-grid-y: 0px;
+  --x-nodeeditor-dot: color-mix(in oklab, var(--x-color-line-strong) 70%, transparent);
+  --x-nodeeditor-lift: 0 1px 2px color-mix(in oklab, var(--x-color-ink) 6%, transparent), 0 8px 20px -10px color-mix(in oklab, var(--x-color-ink) 22%, transparent);
+  position: relative;
+  display: flex;
+  height: calc(var(--x-space-8) * 15);
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--x-color-line);
+  border-radius: var(--x-radius-lg);
+  /* Dots on the grid lines, so a snapped corner sits on a dot; they move with the view. */
+  background-color: var(--x-color-bg);
+  background-image: radial-gradient(circle, var(--x-nodeeditor-dot) 1px, transparent 1.6px);
+  background-size: var(--x-nodeeditor-grid) var(--x-nodeeditor-grid);
+  background-position: calc(var(--x-nodeeditor-grid-x) - var(--x-nodeeditor-grid) / 2) calc(var(--x-nodeeditor-grid-y) - var(--x-nodeeditor-grid) / 2);
+}
+.x-nodeeditor > .x-panzoom { flex: 1; background: transparent; }
+.x-nodeeditor:not([data-ready]) .x-panzoom-content { visibility: hidden; }
+.x-nodeeditor-world { position: absolute; top: 0; left: 0; isolation: isolate; }
+
+.x-nodeeditor-node {
+  position: absolute;
+  box-sizing: border-box;
+  width: var(--x-nodeeditor-node-w);
+}
+.x-nodeeditor-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--x-space-3);
+  box-sizing: border-box;
+  padding: var(--x-space-3);
+  border: 1px solid var(--x-color-line);
+  border-radius: var(--x-radius-lg);
+  background: var(--x-color-surface);
+  color: var(--x-color-ink);
+  box-shadow: var(--x-nodeeditor-lift);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+.x-nodeeditor[data-readonly] .x-nodeeditor-card { cursor: pointer; }
+.x-nodeeditor-card[data-dragging] { cursor: grabbing; box-shadow: var(--x-nodeeditor-lift), 0 16px 32px -16px color-mix(in oklab, var(--x-color-ink) 30%, transparent); }
+.x-nodeeditor-card:focus-visible { outline: 2px solid var(--x-color-focus); outline-offset: 2px; }
+/* State is a border tint (and the dot); the detail line says it in words. */
+.x-nodeeditor-node[data-state="running"] .x-nodeeditor-card { border-color: color-mix(in oklab, var(--x-color-accent) 50%, var(--x-color-line)); }
+.x-nodeeditor-node[data-state="waiting"] .x-nodeeditor-card { border-color: var(--x-color-warn-line); }
+.x-nodeeditor-node[data-state="done"] .x-nodeeditor-card { border-color: color-mix(in oklab, var(--x-color-ok) 45%, var(--x-color-line)); }
+.x-nodeeditor-node[data-invalid] .x-nodeeditor-card { border-color: var(--x-color-warn-line); background: color-mix(in oklab, var(--x-color-warn-soft) 45%, var(--x-color-surface)); }
+.x-nodeeditor-node[data-state="failed"] .x-nodeeditor-card { border-color: color-mix(in oklab, var(--x-color-danger) 40%, transparent); background: color-mix(in oklab, var(--x-color-danger-soft) 45%, var(--x-color-surface)); }
+.x-nodeeditor-node[data-selected] .x-nodeeditor-card { border-color: var(--x-color-accent); background: color-mix(in oklab, var(--x-color-accent-soft) 55%, var(--x-color-surface)); }
+.x-nodeeditor-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--x-space-8);
+  height: var(--x-space-8);
+  border-radius: var(--x-radius-md);
+  background: var(--x-color-surface-2);
+  color: var(--x-color-muted);
+}
+.x-nodeeditor-text { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+.x-nodeeditor-title,
+.x-nodeeditor-detail { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.x-nodeeditor-title { font: var(--type-heading); }
+.x-nodeeditor-detail { font: var(--type-status); color: var(--x-color-muted); font-variant-numeric: tabular-nums; }
+.x-nodeeditor-dot { flex: none; margin-top: var(--x-space-1); }
+
+/* A port: a 24px target centred on the node's edge, drawn as a small ring. */
+.x-nodeeditor-port {
+  position: absolute;
+  width: var(--x-space-6);
+  height: var(--x-space-6);
+  margin: 0;
+  padding: 0;
+  translate: -50% -50%;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: crosshair;
+  touch-action: none;
+}
+.x-nodeeditor-port[data-side="in"] { left: 0; }
+.x-nodeeditor-port[data-side="out"] { left: 100%; }
+.x-nodeeditor-port::after {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 5px);
+  box-sizing: border-box;
+  border: 1.5px solid var(--x-color-line-strong);
+  border-radius: 50%;
+  background: var(--x-color-surface);
+  transition: transform 120ms ease, border-color 120ms ease, background-color 120ms ease;
+}
+span.x-nodeeditor-port { cursor: inherit; }
+button.x-nodeeditor-port:hover::after,
+.x-nodeeditor-port[data-active]::after { border-color: var(--x-color-accent); background: var(--x-color-accent); transform: scale(1.25); }
+.x-nodeeditor-port:focus-visible { outline: 2px solid var(--x-color-focus); outline-offset: 0; }
+.x-nodeeditor-port[aria-disabled="true"] { cursor: default; }
+.x-nodeeditor[data-linking] .x-nodeeditor-port[data-side="in"][aria-disabled="true"]::after { opacity: 0.4; }
+.x-nodeeditor-port[data-target]::after { border-color: var(--x-color-accent); background: var(--x-color-accent-soft); transform: scale(1.35); }
+.x-nodeeditor-port[data-over]::after { background: var(--x-color-accent); transform: scale(1.6); }
+.x-nodeeditor-port-label {
+  position: absolute;
+  max-width: calc(var(--x-nodeeditor-node-w) / 2 - var(--x-space-4));
+  overflow: hidden;
+  translate: 0 -50%;
+  font: var(--type-status);
+  color: var(--x-color-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.x-nodeeditor-port-label[data-side="in"] { left: var(--x-space-4); }
+.x-nodeeditor-port-label[data-side="out"] { right: var(--x-space-4); text-align: right; }
+
+/* Edges come after the nodes in the Tab order but sit under them: the SVG is not positioned (margins place it), and
+   positioned boxes paint over it whatever the DOM order. Only the wide, invisible hit path takes clicks. */
+.x-nodeeditor-edges { display: block; overflow: visible; pointer-events: none; }
+.x-nodeeditor-edge,
+.x-nodeeditor-edge-hit,
+.x-nodeeditor-link { fill: none; stroke-linecap: round; }
+.x-nodeeditor-edge { stroke: var(--x-color-line-strong); stroke-width: 2px; transition: stroke 160ms ease; }
+.x-nodeeditor-edge-hit { stroke: transparent; stroke-width: 16px; pointer-events: stroke; cursor: pointer; }
+/* The outline stays (it survives forced colours); the stroke shows which curve it is. */
+.x-nodeeditor-edge-hit:focus-visible { outline: 2px solid var(--x-color-focus); stroke: color-mix(in oklab, var(--x-color-focus) 40%, transparent); stroke-width: 8px; }
+.x-nodeeditor-edges g:hover .x-nodeeditor-edge { stroke: color-mix(in oklab, var(--x-color-accent) 60%, var(--x-color-line-strong)); }
+.x-nodeeditor-edges g[data-selected] .x-nodeeditor-edge { stroke: var(--x-color-accent); stroke-width: 2.5px; }
+.x-nodeeditor-edges g[data-running] .x-nodeeditor-edge {
+  stroke: color-mix(in oklab, var(--x-color-accent) 80%, transparent);
+  stroke-dasharray: 6 6;
+  animation: x-nodeeditor-flow 0.8s linear infinite;
+}
+@keyframes x-nodeeditor-flow { to { stroke-dashoffset: -12; } }
+.x-nodeeditor-link { stroke: var(--x-color-accent); stroke-width: 2px; stroke-dasharray: 4 4; }
+.x-nodeeditor-edge-delete {
+  position: absolute;
+  translate: -50% -50%;
+  /* Keeps its size on screen whatever the zoom. */
+  scale: calc(1 / var(--x-nodeeditor-zoom));
+  border: 1px solid var(--x-color-line);
+  background: var(--x-color-surface);
+  box-shadow: var(--x-nodeeditor-lift);
+}
+/* The danger hover tint is see-through; lay it over the surface so the edge does not show through the button. */
+.x-nodeeditor-edge-delete.ws-icon-btn:hover { background: linear-gradient(var(--x-color-danger-soft), var(--x-color-danger-soft)), var(--x-color-surface); }
+@media (prefers-reduced-motion: reduce) {
+  .x-nodeeditor-edges g[data-running] .x-nodeeditor-edge { animation: none; }
+  .x-nodeeditor-card,
+  .x-nodeeditor-edge,
+  .x-nodeeditor-port::after { transition: none; }
+}
+
+/* Click-to-connect waiting for an input: what to do, and a way out without a keyboard. */
+.x-nodeeditor-bar {
+  position: absolute;
+  top: var(--x-space-3);
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: var(--x-space-3);
+  max-width: calc(100% - var(--x-space-6));
+  box-sizing: border-box;
+  padding: var(--x-space-2) var(--x-space-2) var(--x-space-2) var(--x-space-3);
+  translate: -50% 0;
+  border: 1px solid var(--x-color-line);
+  border-radius: var(--x-radius-lg);
+  background: var(--x-color-surface);
+  box-shadow: var(--x-nodeeditor-lift);
+  font: var(--type-status);
+  color: var(--x-color-ink);
+}
+.x-nodeeditor-controls {
+  position: absolute;
+  bottom: var(--x-space-3);
+  left: var(--x-space-3);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--x-color-line);
+  border-radius: var(--x-radius-lg);
+  background: var(--x-color-surface);
+  box-shadow: var(--x-nodeeditor-lift);
+}
+/* Hairlines between the buttons: the line colour showing through a 1px gap, so they follow the row or column. */
+.x-nodeeditor-controls { gap: 1px; background: var(--x-color-line); }
+.x-nodeeditor-controls .ws-icon-btn { border-radius: 0; background: var(--x-color-surface); }
+.x-nodeeditor-controls .ws-icon-btn:hover { background: var(--bg-3); }
+@media (max-width: 767.98px) {
+  .x-nodeeditor-controls { flex-direction: row; }
+}
+@media (forced-colors: active) {
+  .x-nodeeditor-node[data-selected] .x-nodeeditor-card { border: 2px solid Highlight; }
+  .x-nodeeditor-edges g[data-selected] .x-nodeeditor-edge { stroke: Highlight; }
+  .x-nodeeditor-edge { stroke: CanvasText; }
+}
+
 /* Comment (.x-comment) */
 .x-comment {
   display: flex;

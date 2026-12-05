@@ -159,7 +159,7 @@
   .x-toaster { left: var(--x-space-4); right: var(--x-space-4); width: auto; transform: none; }
   .x-toaster .ws-toasts, .x-toaster.ws-toasts { width: auto; }
 
-  .x-flowmap { height: calc(var(--x-space-8) * 11); }
+  .x-flowmap, .x-nodeeditor { height: calc(var(--x-space-8) * 11); }
 }
 
 /* ---- Touch: 44px hit areas (WCAG 2.5.5). Pointer-fine desktops keep the compact sizes. ---- */

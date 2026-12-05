@@ -32,15 +32,8 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** A dark stand-in picture: navy ground, two blue ribbons crossing, one orange point where they meet. */
-const BACKDROP =
-  "data:image/svg+xml," +
-  encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">' +
-      '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#171d33"/><stop offset="1" stop-color="#06080e"/></linearGradient></defs>' +
-      '<rect width="400" height="500" fill="url(#g)"/><path d="M0 90C140 120 260 200 400 250M0 250C140 200 260 120 400 90" stroke="#5b8cff" stroke-width="18" fill="none" opacity=".55"/>' +
-      '<circle cx="200" cy="170" r="9" fill="#ff7a3d"/></svg>',
-  );
+/** A dark stand-in: the brand's full-bleed dark app icon, served by Storybook from assets/brand (see .storybook/main.ts). */
+const BACKDROP = "/brand/mobile/ios-icon-dark.svg";
 
 export const Default: Story = {};
 export const NoPitch: Story = { args: { headline: undefined, tagline: undefined } };

@@ -51,6 +51,8 @@ export * from "./components/FormDialog/FormDialog";
 export * from "./components/Drawer/Drawer";
 export * from "./components/PanZoom/PanZoom";
 export * from "./components/FlowMap/FlowMap";
+export * from "./components/NodeEditor/NodeEditor";
+export * from "./nodeGraph";
 export * from "./components/RouteDiagram/RouteDiagram";
 export * from "./components/EndpointPanel/EndpointPanel";
 export * from "./components/ZoomBar/ZoomBar";

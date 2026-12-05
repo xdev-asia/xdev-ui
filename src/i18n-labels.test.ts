@@ -22,6 +22,7 @@ import {
   FacetFilter,
   Dialog,
   NavList,
+  NodeEditor,
   Pagination,
   SearchInput,
   SearchPicker,
@@ -360,6 +361,31 @@ describe("labels override every default English string", () => {
     const html = renderToStaticMarkup(h(AudioPreview, { src: "/a.mp3", labels: { play: S("pl"), stop: S("st") } }));
     expect(html).toContain(S("pl"));
     expectNoEnglish(html, ["Play preview", "Stop preview"]);
+  });
+
+  it("NodeEditor", () => {
+    const labels = {
+      zoomIn: S("zi"),
+      zoomOut: S("zo"),
+      fit: S("ft"),
+      controls: S("ct"),
+      deleteEdge: S("de"),
+      input: S("in"),
+      output: S("out"),
+      connectFrom: (p: string, n: string) => `${S("cf")}${p}${n}`,
+      connectTo: (p: string, n: string) => `${S("cto")}${p}${n}`,
+      connecting: (p: string, n: string) => `${S("cg")}${p}${n}`,
+      cancelConnect: S("cc"),
+      edge: (a: string, b: string, c: string, d: string) => `${S("e")}${a}${b}${c}${d}`,
+    };
+    const nodes = [
+      { id: "a", x: 0, y: 0, title: "A", inputs: [], outputs: [{ id: "o" }] },
+      { id: "b", x: 300, y: 0, title: "B", inputs: [{ id: "i" }], outputs: [] },
+    ];
+    const edges = [{ id: "e", from: "a", fromPort: "o", to: "b", toPort: "i" }];
+    const html = renderToStaticMarkup(h(NodeEditor, { label: "L", nodes, edges, selected: "e", onDelete() {}, labels }));
+    for (const v of [S("zi"), S("zo"), S("ft"), S("ct"), S("de"), `${S("cf")}${S("out")}A`, `${S("cto")}${S("in")}B`, `${S("e")}A${S("out")}B${S("in")}`]) expect(html).toContain(v);
+    expectNoEnglish(html, ["Zoom in", "Zoom out", "Fit to view", "Zoom", "Delete connection", "Connect", "Connection", "input", "output"]);
   });
 
   it("Field (password toggle)", () => {
