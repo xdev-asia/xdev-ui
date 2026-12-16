@@ -48,13 +48,14 @@ describe("BrandMark", () => {
   });
   it("names every system", () => {
     const name = (system: Parameters<typeof BrandMark>[0]["system"]) => /aria-label="([^"]+)"/.exec(renderToStaticMarkup(<BrandMark system={system} />))?.[1];
-    expect([name("xdev"), name("ui"), name("studio")]).toEqual(["xDev", "xDev UI", "xDev AI Studio"]);
+    expect([name("xdev"), name("ui"), name("studio")]).toEqual(["xDev", "xDev UI", "xDev Agentic Studio"]);
   });
-  it("mark of AI Studio swaps the agent blade for the spark", () => {
+  it("mark of Agentic Studio swaps the agent blade for the core cycle", () => {
     const html = renderToStaticMarkup(<BrandMark system="studio" />);
     expect(html).toContain(`d="${YOU}"`);
     expect(html).not.toContain(AGENT);
-    expect(html).toContain('<path d="M732 384C');
+    expect(html).toContain('d="M710 384H776L844 463V534L754 640H688L620 561V490ZM732 454L782 512L732 570L682 512Z"');
+    expect(html).toContain('<path d="M776 384L844 463V534L782 512L732 454ZM688 640L620 561V490L682 512L732 570Z"');
   });
   it("tile under 48 px is flat", () => {
     const html = renderToStaticMarkup(<BrandMark variant="tile" size={32} />);
@@ -104,12 +105,12 @@ describe("BrandMark", () => {
     expect(html).toContain(square);
     expect(svg).toContain(square);
   });
-  it("the static studio mark and tile in assets/brand have the same spark as the component", () => {
+  it("the static studio mark and tile in assets/brand have the same core cycle as the component", () => {
     const html = renderToStaticMarkup(<BrandMark system="studio" />);
-    const spark = /<path d="(M732 384C[^"]+)"/.exec(html)?.[1];
-    expect(spark).toBeTruthy();
+    const shapes = [/fill-rule="evenodd" d="([^"]+)"/.exec(html)?.[1], /<path d="(M776 384[^"]+)"/.exec(html)?.[1]];
+    expect(shapes.every(Boolean)).toBe(true);
     for (const file of ["systems/xdev-studio-mark.svg", "systems/xdev-studio-mark-tile.svg"]) {
-      expect(readFileSync(join(brandDir, file), "utf8")).toContain(`d="${spark}"`);
+      for (const d of shapes) expect(readFileSync(join(brandDir, file), "utf8")).toContain(`d="${d}"`);
     }
   });
   // This package is public. A system gets a mark here only once it is public too.

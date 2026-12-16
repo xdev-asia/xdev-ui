@@ -25,7 +25,7 @@ export interface BrandMarkProps {
 const NAME: Record<BrandSystem, readonly [lead: string, rest: string]> = {
   xdev: ["xDev", ""],
   ui: ["xDev", "UI"],
-  studio: ["xDev", "AI Studio"],
+  studio: ["xDev", "Agentic Studio"],
 };
 const fullName = (system: BrandSystem): string => NAME[system].filter(Boolean).join(" ");
 
@@ -44,9 +44,12 @@ const LIT_FROM = 48;
 /** A sub-system mark sits 20 to the left so that blade plus shape stay centred. */
 const SUB_SHIFT = "translate(-20 0)";
 
-/** AI Studio: a four-point spark, centred where the UI squares are. */
-const SPARK =
-  "M732 384C736 384 738 388 742 399C764 455 783 475 830 501C839 505 844 508 844 512C844 516 839 519 830 523C783 549 764 569 742 625C738 636 736 640 732 640C728 640 726 636 722 625C700 569 681 549 634 523C625 519 620 516 620 512C620 508 625 505 634 501C681 475 700 455 722 399C726 388 728 384 732 384Z";
+/** Agentic Studio: "core cycle", four folded faces around the parent's diamond core (the agent loop),
+ * centred where the UI squares are. RING is the frame with the core cut out (evenodd), FOLD the darker faces. */
+const CORE_RING =
+  "M710 384H776L844 463V534L754 640H688L620 561V490ZM732 454L782 512L732 570L682 512Z";
+const CORE_FOLD =
+  "M776 384L844 463V534L782 512L732 454ZM688 640L620 561V490L682 512L732 570Z";
 
 /** What stands in for the agent blade in a sub-system mark. Shapes inherit their fill. */
 function AgentShape({ system }: { system: Exclude<BrandSystem, "xdev"> }): JSX.Element {
@@ -61,7 +64,12 @@ function AgentShape({ system }: { system: Exclude<BrandSystem, "xdev"> }): JSX.E
         </>
       );
     case "studio":
-      return <path d={SPARK} />;
+      return (
+        <>
+          <path fillRule="evenodd" d={CORE_RING} opacity={0.76} />
+          <path d={CORE_FOLD} />
+        </>
+      );
   }
 }
 const SHAPE_FIT = "translate(735 512) scale(1.15) translate(-725 -512)";

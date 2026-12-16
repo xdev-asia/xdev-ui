@@ -20,20 +20,23 @@ const AGENT_LOWER = "M599 512H449L689 792H839Z";
 const CORE = "M512 438.5L575 512L512 585.5L449 512Z";
 const SUB_SHIFT = "translate(-20 0)";
 const SHAPE_FIT = "translate(735 512) scale(1.15) translate(-725 -512)";
-/** AI Studio: a four-point spark, centred where the UI squares are. */
-const SPARK =
-  "M732 384C736 384 738 388 742 399C764 455 783 475 830 501C839 505 844 508 844 512C844 516 839 519 830 523C783 549 764 569 742 625C738 636 736 640 732 640C728 640 726 636 722 625C700 569 681 549 634 523C625 519 620 516 620 512C620 508 625 505 634 501C681 475 700 455 722 399C726 388 728 384 732 384Z";
+/** Agentic Studio: "core cycle", four folded faces around the parent's diamond core (the agent loop),
+ * centred where the UI squares are. RING is the frame with the core cut out (evenodd), FOLD the darker faces. */
+const CORE_RING =
+  "M710 384H776L844 463V534L754 640H688L620 561V490ZM732 454L782 512L732 570L682 512Z";
+const CORE_FOLD =
+  "M776 384L844 463V534L782 512L732 454ZM688 640L620 561V490L682 512L732 570Z";
 
 // What stands in for the agent blade in a sub-system mark. Shapes inherit their fill.
 // This package is public: a system is added here only once it is public too.
 const SHAPE = {
   ui: `<rect x="608" y="391" width="110" height="110" rx="28"/><rect x="740" y="391" width="110" height="110" rx="28" opacity=".72"/><rect x="608" y="523" width="110" height="110" rx="28" opacity=".72"/><rect x="740" y="523" width="110" height="110" rx="28" opacity=".46"/>`,
-  studio: `<path d="${SPARK}"/>`,
+  studio: `<path fill-rule="evenodd" d="${CORE_RING}" opacity=".76"/><path d="${CORE_FOLD}"/>`,
 };
 const NAME = {
   xdev: ["xDev", ""],
   ui: ["xDev", "UI"],
-  studio: ["xDev", "AI Studio"],
+  studio: ["xDev", "Agentic Studio"],
 };
 const shape = (key, fill) => `<g transform="${SHAPE_FIT}" fill="${fill}">${SHAPE[key]}</g>`;
 

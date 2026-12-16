@@ -17,7 +17,7 @@ Every system keeps your blade in the same place. Only the agent side changes. No
 |---|---|---|
 | xDev | `xdev` | the orange blade, crossing yours |
 | xDev UI | `ui` | four squares in four tones |
-| xDev AI Studio | `studio` | a four-point spark |
+| xDev Agentic Studio | `studio` | "core cycle": four folded faces around the diamond core (the agent loop) |
 
 This package is public. A system gets a mark here only once it is public too; `BrandMark.test.tsx` checks the list.
 
