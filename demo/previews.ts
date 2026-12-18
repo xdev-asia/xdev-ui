@@ -32,6 +32,54 @@ export const previews: Record<string, { style: React.CSSProperties; render: (X: 
     return el;
     },
   },
+  "ServiceGraph": {
+    style: {"display": "flex", "flexDirection": "column", "gap": "16px", "padding": "16px", "maxWidth": "760px"},
+    render: (X, h) => {
+    function Live() {
+      var s = React.useState("sandbox"); var sel = s[0], setSel = s[1];
+      return h(X.ServiceGraph, {
+        label: "Path of one failed request", selectedId: sel, onSelect: setSel,
+        nodes: [
+          { id: "api", label: "ai-studio-api", kind: "Service", detail: "1 request · 3.1 s" },
+          { id: "worker", label: "ai-studio-worker", kind: "Service", detail: "1 task" },
+          { id: "pg", label: "postgresql", kind: "Database", detail: "42 queries" },
+          { id: "llm", label: "openai", kind: "LLM", detail: "4 calls" },
+          { id: "sandbox", label: "sandbox", kind: "HTTP", detail: "1 call · 1 failed", tone: "danger" },
+          { id: "redis", label: "redis", kind: "Cache", detail: "9 calls · slow", tone: "warn" }],
+        edges: [
+          { source: "api", target: "worker", calls: 1, detail: "1 call" },
+          { source: "api", target: "pg", calls: 30, detail: "30 calls" },
+          { source: "api", target: "llm", calls: 4, detail: "4 calls" },
+          { source: "api", target: "sandbox", calls: 1, detail: "1 call, 1 failed", tone: "danger" },
+          { source: "worker", target: "pg", calls: 12, detail: "12 calls" },
+          { source: "worker", target: "redis", calls: 9, detail: "9 calls, slow", tone: "warn" }] });
+    }
+    return h(React.Fragment, null,
+      h(Live),
+      // Read only (no onSelect), then empty.
+      h(X.ServiceGraph, { label: "Read only", nodes: [{ id: "a", label: "web" }, { id: "b", label: "api" }], edges: [{ source: "a", target: "b", calls: 3 }] }),
+      h(X.ServiceGraph, { label: "Empty", nodes: [], edges: [] }));
+    },
+  },
+  "TraceWaterfall": {
+    style: {"display": "flex", "flexDirection": "column", "gap": "16px", "padding": "16px", "maxWidth": "760px"},
+    render: (X, h) => {
+    function Live() {
+      var s = React.useState(null); var sel = s[0], setSel = s[1];
+      return h(X.TraceWaterfall, { selectedId: sel, onSelect: setSel, spans: [
+        { id: "1", label: "POST /service/apps/{app_id}/runs", service: "ai-studio-api", status: "unset", startMs: 0, durationMs: 3090, detail: "422" },
+        { id: "2", parentId: "1", label: "SELECT", service: "ai-studio-api", status: "unset", startMs: 4, durationMs: 3 },
+        { id: "3", parentId: "1", label: "chat", service: "ai-studio-api", status: "ok", startMs: 12, durationMs: 880, detail: "openai · gpt-oss-120b" },
+        { id: "4", parentId: "3", label: "POST", service: "ai-studio-api", status: "ok", startMs: 14, durationMs: 860, detail: "token-api.fpt.ai" },
+        { id: "5", parentId: "1", label: "POST", service: "ai-studio-api", status: "error", startMs: 900, durationMs: 2005, detail: "sandbox · ConnectTimeout" }] });
+    }
+    return h(React.Fragment, null,
+      h(Live),
+      // Read only, then empty.
+      h(X.TraceWaterfall, { spans: [{ id: "r", label: "GET /console/api/me", status: "ok", startMs: 0, durationMs: 9 }] }),
+      h(X.TraceWaterfall, { spans: [], labels: { list: "Empty trace" } }));
+    },
+  },
   "RunTimeline": {
     style: {"padding": "16px", "maxWidth": "360px"},
     render: (X, h) => h(X.RunTimeline, { steps: [
