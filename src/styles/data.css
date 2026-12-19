@@ -147,7 +147,7 @@ button.x-service-graph-node:focus-visible { outline: 2px solid var(--x-color-sig
 @media (forced-colors: active) { .x-service-graph-edge { stroke: CanvasText; } .x-service-graph-node[data-tone] { border-width: 2px; } }
 
 /* TraceWaterfall (.x-trace-waterfall): one row per span, indented under its parent, a bar on a shared time axis. */
-.x-trace-waterfall { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.x-trace-waterfall { container-type: inline-size; display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
 .x-trace-row { border-bottom: 1px solid var(--line); }
 .x-trace-row-inner { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto; align-items: center; column-gap: var(--x-space-3); width: 100%; min-height: 32px; padding: var(--x-space-1) var(--x-space-2); border: 0; background: none; color: var(--text-1); font: var(--type-body); text-align: left; }
 button.x-trace-row-inner { cursor: pointer; }
@@ -163,7 +163,7 @@ button.x-trace-row-inner:focus-visible { outline: 2px solid var(--x-color-signal
 .x-trace-bar { position: absolute; top: 0; bottom: 0; border-radius: var(--radius-s); background: var(--accent); }
 .x-trace-row[data-status="error"] .x-trace-bar { background: var(--danger); }
 .x-trace-dur { font: var(--type-status); color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
-@media (max-width: 480px) {
+@container (max-width: 480px) {
   .x-trace-row-inner { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--x-space-1); }
   .x-trace-track { grid-column: 1 / -1; grid-row: 2; }
 }
