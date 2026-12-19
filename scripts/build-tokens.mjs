@@ -72,7 +72,9 @@ const rgba = (hex, a) => {
 const indent = (block) => block.replace(/^(?=.)/gm, "  ");
 for (const m of t.color.materials ?? []) {
   const sel = { [first]: [`[data-material="${m.id}"]`, `[data-material="${m.id}"] [data-theme="${first}"]`] };
-  for (const id of rest) sel[id] = [`[data-theme="${id}"][data-material="${m.id}"]`, `[data-theme="${id}"] [data-material="${m.id}"]`, `[data-material="${m.id}"] [data-theme="${id}"]`];
+  // A pane that sets its own theme beside the material (`<div data-theme="dark" data-material="glass">` inside a light
+  // page) keeps that theme: the inherited-theme selector skips elements that name another theme themselves.
+  for (const id of rest) sel[id] = [`[data-theme="${id}"][data-material="${m.id}"]`, `[data-theme="${id}"] [data-material="${m.id}"]:not([data-theme]:not([data-theme="${id}"]))`, `[data-material="${m.id}"] [data-theme="${id}"]`];
   const see = Object.fromEntries(themes.map((id) => [id, []]));
   const solid = Object.fromEntries(themes.map((id) => [id, []]));
   for (const id of themes) {

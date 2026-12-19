@@ -158,6 +158,15 @@ describe("glass material", () => {
     return css.slice(at, css.indexOf("}", at));
   };
 
+  it("lets a pane that names its own theme beside the material keep it inside a page of another theme", () => {
+    // <html data-theme="light" data-material="glass"> … <div data-theme="dark" data-material="glass">: the light block
+    // reaches the div only through the inherited-theme selector, which must skip elements naming another theme.
+    for (const m of materials) {
+      expect(tokensCss).toContain(`[data-theme="light"] [data-material="${m.id}"]:not([data-theme]:not([data-theme="light"]))`);
+      expect(tokensCss).not.toMatch(new RegExp(`\\[data-theme="light"\\] \\[data-material="${m.id}"\\](?!:not)[,\\s{]`));
+    }
+  });
+
   it("is opt-in: the theme blocks are untouched and the material sits on data-material", () => {
     for (const m of materials) {
       expect(tokensCss).toContain(`[data-material="${m.id}"] [data-theme="dark"] {`);
@@ -190,6 +199,12 @@ describe("glass material", () => {
     for (const [, sel, body] of rules) {
       if (/x-card|x-stat|x-table-wrap/.test(sel!)) expect(body, sel).not.toMatch(/x-glass-fill|x-glass-highlight/);
     }
+  });
+
+  it("paints the backdrop with longhands, since the default backdrop has more than one layer", () => {
+    expect(tokensCss).toMatch(/--x-glass-backdrop: [^;]*\),\s*radial-gradient/);
+    expect(glassCss).not.toMatch(/background:[^;]*var\(--x-glass-backdrop\)/);
+    expect(glassCss.match(/background-image: var\(--x-glass-backdrop\)/g)).toHaveLength(2);
   });
 
   it("scopes every rule to the material", () => {
