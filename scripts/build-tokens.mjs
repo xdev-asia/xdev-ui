@@ -51,6 +51,55 @@ for (const g of t.color.grounds ?? []) {
   for (const id of rest) css += `[data-theme="${id}"][data-ground="${g.id}"],\n[data-theme="${id}"] [data-ground="${g.id}"],\n[data-ground="${g.id}"] [data-theme="${id}"] {\n${per[id].join("\n")}\n}\n`;
 }
 
+// Materials (opt-in, data-material="<id>" on <html>, beside data-theme and any ground): re-point the surface
+// steps of the theme to translucent versions of THEIR OWN theme values (`alpha`: name → opacity per theme), plus the
+// material's own tokens. Selectors and order mirror the grounds, emitted after them so a material wins over a ground.
+// The same selectors come back opaque under prefers-reduced-transparency and where backdrop-filter is missing: a
+// translucent menu over text with no blur behind it is unreadable, so those users get the flat look. So do users
+// who ask for more contrast.
+const baseTok = Object.fromEntries(t.color.tokens.map((x) => [x.name, x.value]));
+const literal = (name, id, depth = 0) => {
+  const v = baseTok[name];
+  const s = v && typeof v === "object" ? v[id] : v;
+  const m = typeof s === "string" ? s.match(/^\{([a-z0-9-]+)\}$/) : null;
+  return m && depth < 8 ? literal(m[1], id, depth + 1) : s;
+};
+const rgba = (hex, a) => {
+  const h = hex.slice(1);
+  const n = parseInt(h.length === 3 ? [...h].map((c) => c + c).join("") : h.slice(0, 6), 16);
+  return a === 0 ? "transparent" : `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
+};
+const indent = (block) => block.replace(/^(?=.)/gm, "  ");
+for (const m of t.color.materials ?? []) {
+  const sel = { [first]: [`[data-material="${m.id}"]`, `[data-material="${m.id}"] [data-theme="${first}"]`] };
+  for (const id of rest) sel[id] = [`[data-theme="${id}"][data-material="${m.id}"]`, `[data-theme="${id}"] [data-material="${m.id}"]`, `[data-material="${m.id}"] [data-theme="${id}"]`];
+  const see = Object.fromEntries(themes.map((id) => [id, []]));
+  const solid = Object.fromEntries(themes.map((id) => [id, []]));
+  for (const id of themes) {
+    for (const [name, a] of Object.entries(m.alpha ?? {})) {
+      const hex = literal(name, id);
+      if (!/^#[0-9a-f]{3,8}$/i.test(hex ?? "")) throw new Error(`material ${m.id}: ${name} (${id}) must resolve to a hex colour, got ${hex}`);
+      see[id].push(`  --${name}: ${rgba(hex, a[id])};`);
+      solid[id].push(`  --${name}: ${hex};`);
+    }
+    for (const tok of m.tokens ?? []) {
+      const v = typeof tok.value === "string" ? tok.value : tok.value?.[id];
+      if (v == null) continue;
+      see[id].push(`  --${tok.name}: ${ref(v)};`);
+      // Opaque value: the base token it overrides, or the material's own `solid` (fill, radii).
+      const back = tok.solid ?? baseTok[tok.name];
+      const bv = back && typeof back === "object" ? back[id] : back;
+      if (bv != null) solid[id].push(`  --${tok.name}: ${ref(bv)};`);
+    }
+  }
+  const block = (decls) => themes.map((id) => `${sel[id].join(",\n")} {\n${decls[id].join("\n")}\n}\n`).join("");
+  css += block(see);
+  css += `@media (prefers-reduced-transparency: reduce) {\n${indent(block(solid))}}\n`;
+  css += `@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {\n${indent(block(solid))}}\n`;
+  // Increase Contrast (HIG): solid surfaces with a contrasting edge; the edge comes from contrastMore below.
+  css += `@media (prefers-contrast: more) {\n${indent(block(solid))}}\n`;
+}
+
 // prefers-contrast: more strengthens hairlines and secondary text. Values reference tokens only; :root[data-theme] outranks the theme blocks above.
 if (t.color.contrastMore?.length) {
   const decls = t.color.contrastMore.map((x) => `    --${x.name}: ${ref(x.value)};`).join("\n");
