@@ -33,6 +33,17 @@ A product with its own look sets `data-ground="<id>"` next to `data-theme` on `<
 | `ocean` | ui.xdev.asia, the admin showcase | the look of the MUI site: azure accent `#0073e6` (white text 4.57:1), blue-grey greys (hue 210, 14% saturation), a white light mode with `x-color-bg` `#ffffff`. Moves the workspace greys, `accent` and the semantic `x-color-*` surfaces, ink, lines and accent; text 4.5:1, `line-strong` 3:1 and links 4.5:1 on every step (tested). Keeps the body font (Roboto). Also sets radii `x-radius-md` 10px / `radius-l` 12px, and a soft inset highlight on buttons (`--x-shadow-btn`, `--x-shadow-btn-quiet`; `none` by default) |
 
 ### Rules
+### Materials (opt-in)
+A product that wants depth sets `data-material="<id>"` next to `data-theme` (and any ground) on `<html>`. Materials live in `tokens.json` under `color.materials`; `scripts/build-tokens.mjs` re-points the surface steps of each theme to translucent versions of that theme's own values, and `src/styles/glass.css` adds what tokens cannot.
+
+| material | for | what changes |
+|---|---|---|
+| `glass` | AI Studio | `bg-0` and `x-color-bg` are transparent over a backdrop picture (`--x-glass-backdrop`, the app sets `url(...)` per theme); `bg-1…3`, `term`, `side-tint` and the `x-color-panel/surface` steps are translucent; `line` is the glass edge. Cards, stat tiles and tables get a specular top edge (`--x-glass-highlight`) and a soft lift (`--x-glass-lift`). Floating layers and sticky bars over text blur what is behind them (`--x-glass-blur`, `--x-glass-saturate`). |
+
+- The backdrop must be soft and low in detail: cards do not blur (a grid of cards would be one compositing pass each), so a busy picture shows through them. Check text contrast over the brightest and darkest part of the picture in both themes.
+- Under `prefers-reduced-transparency: reduce`, where `backdrop-filter` is missing, and in forced colours the surfaces are opaque again and nothing blurs. The blur is never animated.
+- The material overrides a ground's surface steps; status colours, the accent, the cyan focus ring and the brand never move.
+
 - **Dark first.** `dark` is the default theme; `light` mirrors every token. Previews render dark; toggle the theme to check light.
 - **Hairlines, not shadows.** Separation is a 1px `--line`. Shadows (`--shadow-menu`, `--shadow-dialog`) are only for floating layers: menus, dialogs, the palette.
 - **Tint, border or dot for state.** Never a coloured left stripe on a rounded card or row.

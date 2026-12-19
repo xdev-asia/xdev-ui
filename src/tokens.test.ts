@@ -55,7 +55,10 @@ describe("tokens.css", () => {
 describe("appearance tokens", () => {
   it("emits the tinted sidebar ground once per theme, and once per theme for each opt-in ground", () => {
     const grounds = (tokens.color.grounds ?? []).filter((g: { tokens: { name: string }[] }) => g.tokens.some((t) => t.name === "side-tint")).length;
-    expect(tokensCss.match(/--side-tint:/g)).toHaveLength(2 + grounds * 2);
+    // A material that makes the tint translucent declares it per theme in four blocks: glass, then opaque under
+    // reduced transparency, without backdrop-filter, and under more contrast.
+    const materials = (tokens.color.materials ?? []).filter((m: { alpha?: Record<string, unknown> }) => m.alpha?.["side-tint"]).length;
+    expect(tokensCss.match(/--side-tint:/g)).toHaveLength(2 + grounds * 2 + materials * 8);
   });
   it("keeps a ground's values in a pane that sets its own theme inside it", () => {
     for (const g of tokens.color.grounds ?? []) {
@@ -143,5 +146,54 @@ describe("layout css", () => {
       }
     }
     expect(bad).toEqual([]);
+  });
+});
+
+describe("glass material", () => {
+  const glassCss = readFileSync(resolve(src, "styles/glass.css"), "utf8");
+  const materials = (tokens.color.materials ?? []) as { id: string; alpha: Record<string, Record<string, number>> }[];
+  const blockAfter = (css: string, selector: string) => {
+    const at = css.indexOf(selector);
+    expect(at, selector).toBeGreaterThan(-1);
+    return css.slice(at, css.indexOf("}", at));
+  };
+
+  it("is opt-in: the theme blocks are untouched and the material sits on data-material", () => {
+    for (const m of materials) {
+      expect(tokensCss).toContain(`[data-material="${m.id}"] [data-theme="dark"] {`);
+      expect(tokensCss).toContain(`[data-material="${m.id}"] [data-theme="light"] {`);
+      expect(blockAfter(tokensCss, ':root,\n[data-theme="dark"] {')).toMatch(/--bg-1: #[0-9a-f]+;/i);
+    }
+  });
+
+  it("turns every translucent step opaque again under reduced transparency, more contrast and without backdrop-filter", () => {
+    for (const m of materials) {
+      for (const guard of ["@media (prefers-reduced-transparency: reduce) {", "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {", "@media (prefers-contrast: more) {"]) {
+        const at = tokensCss.indexOf(guard);
+        expect(at, guard).toBeGreaterThan(-1);
+        const inner = tokensCss.slice(at, tokensCss.indexOf("\n}\n", at));
+        for (const name of Object.keys(m.alpha)) expect(inner, `${guard} ${name}`).toMatch(new RegExp(`--${name}: #[0-9a-f]{3,8};`, "i"));
+      }
+    }
+  });
+
+  it("never animates blur, and drops it for reduced transparency and forced colours", () => {
+    expect(glassCss).not.toMatch(/transition[^;]*(filter|all)/);
+    expect(glassCss).not.toMatch(/@keyframes|animation:/);
+    expect(glassCss).toMatch(/@media \(prefers-reduced-transparency: reduce\)[\s\S]*backdrop-filter: none/);
+    expect(glassCss).toMatch(/@media \(forced-colors: active\)[\s\S]*backdrop-filter: none/);
+    expect(glassCss).toMatch(/@media \(prefers-contrast: more\)[\s\S]*backdrop-filter: none/);
+  });
+
+  it("keeps the content layer free of glass: no glass fill or specular edge on cards, stat tiles or tables", () => {
+    const rules = [...glassCss.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{([^{}]*)\}/g)];
+    for (const [, sel, body] of rules) {
+      if (/x-card|x-stat|x-table-wrap/.test(sel!)) expect(body, sel).not.toMatch(/x-glass-fill|x-glass-highlight/);
+    }
+  });
+
+  it("scopes every rule to the material", () => {
+    const selectors = [...glassCss.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/(^|})\s*([^{}@]+)\{/g)].map((m) => m[2]!.trim());
+    for (const sel of selectors) for (const part of sel.split(/,(?![^(]*\))/)) expect(part.trim(), part).toMatch(/data-material="glass"/);
   });
 });

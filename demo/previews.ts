@@ -631,6 +631,20 @@ export const previews: Record<string, { style: React.CSSProperties; render: (X: 
     style: {"padding": "16px"},
     render: (X, h) => h(X.Breadcrumb, { items: [{ label: "xdev", href: "#" }, { label: "worktrees", href: "#" }, { label: "feat/login-retry", mono: true }] }),
   },
+  "GlassMaterial": {
+    style: {"padding": "0", "maxWidth": "760px"},
+    render: (X, h) => h("div", { "data-material": "glass", style: { display: "flex", flexWrap: "wrap", gap: 16, alignItems: "flex-start", padding: 24, borderRadius: 16 } },
+      // Content layer: a card and a stat tile on the backdrop (translucent, specular edge, soft lift).
+      h(X.Card, { title: "Record review", subtitle: "workflow · v12", actions: h(X.IconButton, { icon: "more", label: "More actions" }) },
+        h(X.DiffStat, { added: 42, removed: 3 })),
+      h(X.StatTile, { label: "Runs today", value: "1,284", icon: "activity", delta: "+12%", deltaTrend: "up", deltaTone: "good", hint: "vs yesterday" }),
+      // Floating layer: a menu blurs what is behind it.
+      h(X.Menu, { label: "Run actions", items: [
+        { label: "Open trace", chord: "T" },
+        { label: "Retry", active: true },
+        { type: "separator" },
+        { label: "Cancel run", danger: true }] })),
+  },
   "Card": {
     style: {"padding": "16px", "width": "360px"},
     render: (X, h) => h(X.Card, { title: "Worktree", subtitle: "feat/login-retry", monoSubtitle: true, actions: h(X.IconButton, { icon: "more", label: "More actions" }) },

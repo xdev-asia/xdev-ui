@@ -48,7 +48,7 @@ HIGH. Tokens keep every screen in both themes and every app in one family.
 | `tok-semantic-role` | pick a token by its role (`tokens.md`): text on `--text-1`, secondary on `--text-2` | values change, roles do not | read the selector and the token side by side |
 | `tok-one-accent` | `--accent` is the only brand colour in the UI | two accents compete for the next step | count blue things on screen |
 | `tok-signal-is-focus` | cyan `--signal` is the focus ring and nothing else | focus must stand out | search app CSS for `--signal` |
-| `tok-hairline-not-shadow` | separate regions with 1px `--line`; shadows only on floating layers | flat, calm surfaces | look for `box-shadow` in app CSS |
+| `tok-hairline-not-shadow` | separate regions with 1px `--line`; shadows only on floating layers. Under `data-material="glass"` the library itself adds the specular edge and lift to cards; app CSS still adds no shadow | flat, calm surfaces | look for `box-shadow` in app CSS |
 | `tok-tint-not-fill` | state backgrounds use the soft tints (`--ok-bg`, `--warn-bg`, `--danger-bg`) | full fills shout and fail contrast | look for solid state fills |
 | `tok-both-themes` | check every new colour pair in dark and light | light values differ from dark ones | screenshots in both |
 | `tok-z-scale` | stack with `--x-z-*` (raised, sticky, dropdown, nav, modal, toast, skip); 0, 1 and -1 only inside a part | a `9999` lands above the modal or under the toast | (audit `raw-z-index`) |
@@ -119,7 +119,7 @@ MEDIUM. Motion confirms; it never carries meaning on its own.
 | `mot-short` | only short positional transitions (about 0.12s); other state changes are instant | the tool feels immediate | read transitions |
 | `mot-transform-only` | animate `transform` and `opacity`; never `width`, `height`, `top`, `left`, `margin`, `padding` or `transition: all` | layout every frame janks | (audit `layout-motion`) |
 | `mot-will-change` | `will-change` only under the state that animates (a `[data-*]` set during the gesture) | a layer kept for good holds memory and blurs scaled text | (audit `will-change`) |
-| `mot-no-blur-motion` | never animate `filter: blur()` or `backdrop-filter`; a static backdrop blur stays at 2px | blur repaints the whole layer each frame | read animated properties |
+| `mot-no-blur-motion` | never animate `filter: blur()` or `backdrop-filter`; a static backdrop blur stays at 2px, except the glass material's own `--x-glass-blur` in `glass.css` (never in app CSS) | blur repaints the whole layer each frame | read animated properties |
 | `mot-reduced` | wrap movement in a `prefers-reduced-motion` guard | vestibular disorders | (audit `reduced-motion`) |
 | `mot-pulse-working-only` | only the working `StatusDot` pulses, and not under reduced motion | a pulse means "busy" | look for other loops |
 

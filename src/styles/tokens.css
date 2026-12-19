@@ -72,6 +72,7 @@
   --x-container-2xl: 1536px;
   --x-shadow-btn: none;
   --x-shadow-btn-quiet: none;
+  --x-z-backdrop: -1;
   --x-z-raised: 1;
   --x-z-sticky: 5;
   --x-z-dropdown: 21;
@@ -291,6 +292,162 @@
   --radius-l: 12px;
   --x-shadow-btn: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 1px rgba(0, 0, 0, 0.16), 0 2px 4px rgba(9, 11, 11, 0.1);
   --x-shadow-btn-quiet: inset 0 1px 0 1px #ffffff, inset 0 -1px 0 1px rgba(223, 226, 231, 0.4), 0 1px 2px rgba(223, 226, 231, 0.5);
+}
+[data-material="glass"],
+[data-material="glass"] [data-theme="dark"] {
+  --bg-0: transparent;
+  --bg-1: rgba(21, 22, 26, 0.8);
+  --bg-2: rgba(28, 29, 34, 0.86);
+  --bg-3: rgba(37, 38, 44, 0.9);
+  --term: rgba(17, 18, 21, 0.9);
+  --side-tint: rgba(22, 26, 38, 0.8);
+  --x-color-bg: transparent;
+  --x-color-panel: rgba(15, 22, 41, 0.8);
+  --x-color-surface: rgba(20, 29, 51, 0.86);
+  --x-color-surface-2: rgba(27, 38, 66, 0.9);
+  --line: rgba(255, 255, 255, 0.1);
+  --x-glass-base: #07090d;
+  --x-glass-backdrop: radial-gradient(120% 90% at 8% 0%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 62%), radial-gradient(90% 80% at 100% 100%, rgba(120, 128, 150, 0.22), transparent 60%);
+  --x-glass-blur: 24px;
+  --x-glass-saturate: 160%;
+  --x-glass-highlight: rgba(255, 255, 255, 0.08);
+  --x-glass-fill: rgba(30, 32, 38, 0.52);
+  --x-glass-radius: 14px;
+  --x-glass-radius-sheet: 20px;
+}
+[data-theme="light"][data-material="glass"],
+[data-theme="light"] [data-material="glass"],
+[data-material="glass"] [data-theme="light"] {
+  --bg-0: transparent;
+  --bg-1: rgba(246, 247, 249, 0.76);
+  --bg-2: rgba(255, 255, 255, 0.84);
+  --bg-3: rgba(232, 234, 238, 0.88);
+  --term: rgba(255, 255, 255, 0.9);
+  --side-tint: rgba(241, 244, 251, 0.76);
+  --x-color-bg: transparent;
+  --x-color-panel: rgba(255, 255, 255, 0.76);
+  --x-color-surface: rgba(255, 255, 255, 0.84);
+  --x-color-surface-2: rgba(233, 238, 248, 0.88);
+  --line: rgba(16, 24, 40, 0.1);
+  --x-glass-base: #d8dde6;
+  --x-glass-backdrop: radial-gradient(120% 90% at 8% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 62%), radial-gradient(90% 80% at 100% 100%, rgba(255, 255, 255, 0.7), transparent 60%);
+  --x-glass-blur: 24px;
+  --x-glass-saturate: 160%;
+  --x-glass-highlight: rgba(255, 255, 255, 0.9);
+  --x-glass-fill: rgba(255, 255, 255, 0.52);
+  --x-glass-radius: 14px;
+  --x-glass-radius-sheet: 20px;
+}
+@media (prefers-reduced-transparency: reduce) {
+  [data-material="glass"],
+  [data-material="glass"] [data-theme="dark"] {
+    --bg-0: #0d0e11;
+    --bg-1: #15161a;
+    --bg-2: #1c1d22;
+    --bg-3: #25262c;
+    --term: #111215;
+    --side-tint: #161a26;
+    --x-color-bg: #0a0f1e;
+    --x-color-panel: #0f1629;
+    --x-color-surface: #141d33;
+    --x-color-surface-2: #1b2642;
+    --line: #2a2b31;
+    --x-glass-fill: {bg-2 };
+    --x-glass-radius: var(--radius-l);
+    --x-glass-radius-sheet: var(--radius-l);
+  }
+  [data-theme="light"][data-material="glass"],
+  [data-theme="light"] [data-material="glass"],
+  [data-material="glass"] [data-theme="light"] {
+    --bg-0: #eceef2;
+    --bg-1: #f6f7f9;
+    --bg-2: #ffffff;
+    --bg-3: #e8eaee;
+    --term: #ffffff;
+    --side-tint: #f1f4fb;
+    --x-color-bg: #eef2f9;
+    --x-color-panel: #ffffff;
+    --x-color-surface: #ffffff;
+    --x-color-surface-2: #e9eef8;
+    --line: #dcdfe5;
+    --x-glass-fill: {bg-2 };
+    --x-glass-radius: var(--radius-l);
+    --x-glass-radius-sheet: var(--radius-l);
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  [data-material="glass"],
+  [data-material="glass"] [data-theme="dark"] {
+    --bg-0: #0d0e11;
+    --bg-1: #15161a;
+    --bg-2: #1c1d22;
+    --bg-3: #25262c;
+    --term: #111215;
+    --side-tint: #161a26;
+    --x-color-bg: #0a0f1e;
+    --x-color-panel: #0f1629;
+    --x-color-surface: #141d33;
+    --x-color-surface-2: #1b2642;
+    --line: #2a2b31;
+    --x-glass-fill: {bg-2 };
+    --x-glass-radius: var(--radius-l);
+    --x-glass-radius-sheet: var(--radius-l);
+  }
+  [data-theme="light"][data-material="glass"],
+  [data-theme="light"] [data-material="glass"],
+  [data-material="glass"] [data-theme="light"] {
+    --bg-0: #eceef2;
+    --bg-1: #f6f7f9;
+    --bg-2: #ffffff;
+    --bg-3: #e8eaee;
+    --term: #ffffff;
+    --side-tint: #f1f4fb;
+    --x-color-bg: #eef2f9;
+    --x-color-panel: #ffffff;
+    --x-color-surface: #ffffff;
+    --x-color-surface-2: #e9eef8;
+    --line: #dcdfe5;
+    --x-glass-fill: {bg-2 };
+    --x-glass-radius: var(--radius-l);
+    --x-glass-radius-sheet: var(--radius-l);
+  }
+}
+@media (prefers-contrast: more) {
+  [data-material="glass"],
+  [data-material="glass"] [data-theme="dark"] {
+    --bg-0: #0d0e11;
+    --bg-1: #15161a;
+    --bg-2: #1c1d22;
+    --bg-3: #25262c;
+    --term: #111215;
+    --side-tint: #161a26;
+    --x-color-bg: #0a0f1e;
+    --x-color-panel: #0f1629;
+    --x-color-surface: #141d33;
+    --x-color-surface-2: #1b2642;
+    --line: #2a2b31;
+    --x-glass-fill: {bg-2 };
+    --x-glass-radius: var(--radius-l);
+    --x-glass-radius-sheet: var(--radius-l);
+  }
+  [data-theme="light"][data-material="glass"],
+  [data-theme="light"] [data-material="glass"],
+  [data-material="glass"] [data-theme="light"] {
+    --bg-0: #eceef2;
+    --bg-1: #f6f7f9;
+    --bg-2: #ffffff;
+    --bg-3: #e8eaee;
+    --term: #ffffff;
+    --side-tint: #f1f4fb;
+    --x-color-bg: #eef2f9;
+    --x-color-panel: #ffffff;
+    --x-color-surface: #ffffff;
+    --x-color-surface-2: #e9eef8;
+    --line: #dcdfe5;
+    --x-glass-fill: {bg-2 };
+    --x-glass-radius: var(--radius-l);
+    --x-glass-radius-sheet: var(--radius-l);
+  }
 }
 @media (prefers-contrast: more) {
   :root,
