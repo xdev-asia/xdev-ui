@@ -117,3 +117,54 @@
 .x-bulk-count { font: var(--type-label); color: var(--text-1); white-space: nowrap; }
 .x-bulk-actions { display: flex; flex-wrap: wrap; flex: 1; align-items: center; gap: var(--x-space-2); }
 .x-bulk-clear { margin-left: auto; }
+
+/* ServiceGraph (.x-service-graph): services and destinations in columns, calls as curves left to right. The list of
+   calls under the picture says the same in words, so state never rests on colour alone. */
+.x-service-graph { display: flex; flex-direction: column; gap: var(--x-space-3); margin: 0; min-width: 0; }
+.x-service-graph-scroll { overflow: auto; max-width: 100%; border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--bg-1); }
+.x-service-graph-canvas { position: relative; }
+.x-service-graph-edges { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.x-service-graph-edge { fill: none; stroke: var(--text-3); }
+.x-service-graph-edge[data-tone="warn"] { stroke: var(--warn); }
+.x-service-graph-edge[data-tone="danger"] { stroke: var(--danger); stroke-dasharray: 6 4; }
+.x-service-graph-edge[data-dim] { opacity: 0.25; }
+.x-service-graph-node { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 0 var(--x-space-3); border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--bg-2); color: var(--text-1); font: inherit; text-align: left; min-width: 0; }
+button.x-service-graph-node { cursor: pointer; }
+button.x-service-graph-node:hover { background: var(--bg-3); }
+button.x-service-graph-node:focus-visible { outline: 2px solid var(--x-color-signal); outline-offset: 2px; }
+.x-service-graph-node[aria-pressed="true"] { border-color: var(--accent); background: var(--x-color-accent-soft); }
+.x-service-graph-node[data-tone="warn"] { border-color: var(--warn); }
+.x-service-graph-node[data-tone="danger"] { border-color: var(--danger); background: var(--x-color-danger-soft); }
+.x-service-graph-name { font: var(--type-label); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.x-service-graph-detail { font: var(--type-status); color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.x-service-graph-list { display: flex; flex-direction: column; gap: var(--x-space-1); margin: 0; padding: 0; list-style: none; font: var(--type-status); }
+.x-service-graph-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--x-space-2); color: var(--text-1); }
+.x-service-graph-list li[data-tone="danger"] .x-service-graph-list-detail { color: var(--danger); }
+.x-service-graph-list li[data-tone="warn"] .x-service-graph-list-detail { color: var(--warn); }
+.x-service-graph-list li[data-dim] { color: var(--text-3); }
+.x-service-graph-list-pair { font: var(--type-mono); overflow-wrap: anywhere; }
+.x-service-graph-list-detail { color: var(--text-2); font-variant-numeric: tabular-nums; }
+@media (forced-colors: active) { .x-service-graph-edge { stroke: CanvasText; } .x-service-graph-node[data-tone] { border-width: 2px; } }
+
+/* TraceWaterfall (.x-trace-waterfall): one row per span, indented under its parent, a bar on a shared time axis. */
+.x-trace-waterfall { container-type: inline-size; display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.x-trace-row { border-bottom: 1px solid var(--line); }
+.x-trace-row-inner { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto; align-items: center; column-gap: var(--x-space-3); width: 100%; min-height: 32px; padding: var(--x-space-1) var(--x-space-2); border: 0; background: none; color: var(--text-1); font: var(--type-body); text-align: left; }
+button.x-trace-row-inner { cursor: pointer; }
+button.x-trace-row-inner:hover { background: var(--bg-2); }
+button.x-trace-row-inner:focus-visible { outline: 2px solid var(--x-color-signal); outline-offset: -2px; }
+.x-trace-row-inner[aria-pressed="true"] { background: var(--x-color-accent-soft); }
+.x-trace-label { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--x-space-2); min-width: 0; padding-left: calc(var(--x-trace-depth, 0) * var(--x-space-3)); }
+.x-trace-service { font: var(--type-status); color: var(--text-3); }
+.x-trace-name { font: var(--type-mono); overflow-wrap: anywhere; }
+.x-trace-status { font: var(--type-status); color: var(--danger); }
+.x-trace-detail { flex-basis: 100%; font: var(--type-status); color: var(--text-2); overflow-wrap: anywhere; }
+.x-trace-track { position: relative; height: 8px; border-radius: var(--radius-s); background: var(--bg-2); }
+.x-trace-bar { position: absolute; top: 0; bottom: 0; border-radius: var(--radius-s); background: var(--accent); }
+.x-trace-row[data-status="error"] .x-trace-bar { background: var(--danger); }
+.x-trace-dur { font: var(--type-status); color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@container (max-width: 480px) {
+  .x-trace-row-inner { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--x-space-1); }
+  .x-trace-track { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (forced-colors: active) { .x-trace-bar { background: CanvasText; } .x-trace-row[data-status="error"] .x-trace-bar { background: Mark; } }
