@@ -1,5 +1,13 @@
-/* Home, to tasteskill 2.5's layout and motion rules on xdev-ui tokens: one section per screen, a 12-column grid on
-   one wrap, equal edges, headlines 500, text 400/500, flat solid buttons, a hero entrance, a hover layer, no scroll reveals. */
+/* Home, on xdev-ui tokens and the glass material (data-material="glass" on <html>), after Apple's Human Interface
+   Guidelines and their Liquid Glass guidance:
+   - Two layers. Content (cards, code, figures, the window mocks) is the frosted standard material over the backdrop
+     picture, never glass. The functional layer floats above it as glass: the nav capsule, the Docs menu, the phone
+     sheet, the search dialog and the "Run finished" card. No glass on glass.
+   - Shape: capsule buttons and nav; large concentric corners (a child is its parent's radius minus the gap).
+   - Type: semibold headlines with tight tracking, regular body, one accent for the next action.
+   - Motion: one hero entrance, hover lifts on fine pointers, nothing reveals on scroll; reduced motion and reduced
+     transparency honoured.
+   One section per screen on a 12-column grid, as before. */
 :root {
   --nav: 72px;
   --padt: 120px;
@@ -9,7 +17,9 @@
   --hpadb: 64px;
   --gap: 24px;
   --gutter: var(--gap);
-  --r-lg: var(--x-radius-lg, 12px);
+  --r-lg: 20px;   /* cards, frames, panels */
+  --r-xl: 28px;   /* the hero art and the closing panel */
+  --r-tile: 16px; /* icon tiles */
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
   --link: color-mix(in srgb, var(--x-color-accent) 70%, var(--text-1));
@@ -35,13 +45,13 @@ p code { font-size: 0.875em; padding: 1px 6px; border-radius: var(--radius-s); b
 .hp-skip:focus-visible { transform: none; outline: 2px solid var(--x-color-focus); }
 
 /* ---------- type ---------- */
-.hp-hero h1 { font-size: 64px; line-height: 1.02; font-weight: 500; letter-spacing: -0.03em; text-wrap: balance; }
-.hp-sec h2, .hp-close h2 { font-size: 48px; line-height: 1.1; font-weight: 500; letter-spacing: -0.02em; text-wrap: balance; }
+.hp-hero h1 { font-size: 72px; line-height: 1.02; font-weight: 600; letter-spacing: -0.035em; text-wrap: balance; }
+.hp-sec h2, .hp-close h2 { font-size: 52px; line-height: 1.08; font-weight: 600; letter-spacing: -0.028em; text-wrap: balance; }
 .hp-lead { margin-top: 24px; max-width: 62ch; font-size: 20px; line-height: 1.5; color: var(--text-2); text-wrap: pretty; }
 .hp-sub { margin-top: 16px; max-width: 62ch; font-size: 16px; color: var(--text-2); text-wrap: pretty; }
 .hp-small, .hp-proof { font-size: 14px; color: var(--text-2); }
 .hp-label { font-size: 13px; font-weight: 500; color: var(--text-2); }
-h3 { font-size: 20px; line-height: 1.3; font-weight: 500; }
+h3 { font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; }
 
 /* ---------- links and buttons ---------- */
 .hp-text-link {
@@ -52,14 +62,25 @@ h3 { font-size: 20px; line-height: 1.3; font-weight: 500; }
 .hp-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; text-decoration: none; color: var(--text-2); font-size: 15px; font-weight: 400; }
 .hp-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 44px; padding: 0 24px; font-size: 16px; font-weight: 500; text-decoration: none;
+  min-height: 44px; padding: 0 22px; border-radius: 999px; font-size: 16px; font-weight: 500; text-decoration: none;
   transition: transform 150ms var(--ease), background-color 150ms var(--ease);
 }
 .hp-btn-xl { width: min(100%, 640px); min-height: 72px; margin-top: 32px; font-size: 24px; font-weight: 500; letter-spacing: -0.01em; }
 
-/* ---------- nav (fixed, opaque, one hairline) ---------- */
-.hp-nav { position: fixed; inset: 0 0 auto; z-index: 40; background: var(--bg-0); border-bottom: 1px solid var(--line); }
-.hp-nav-bar { display: flex; align-items: center; gap: 32px; height: var(--nav); }
+/* ---------- nav: a glass capsule floating over the page (functional layer) ---------- */
+.hp-nav { position: fixed; inset: 12px 0 auto; z-index: 40; pointer-events: none; }
+.hp-nav-bar {
+  display: flex; align-items: center; gap: 32px; height: calc(var(--nav) - 16px); padding: 0 6px 0 20px; pointer-events: auto;
+  border: 1px solid var(--line); border-radius: 999px;
+}
+.hp-nav-bar, .hp-mega, .hp-sheet, .hp-run, .hp-pal {
+  background: var(--x-glass-fill);
+  -webkit-backdrop-filter: blur(var(--x-glass-blur)) saturate(var(--x-glass-saturate));
+  backdrop-filter: blur(var(--x-glass-blur)) saturate(var(--x-glass-saturate));
+  box-shadow: inset 0 1px 0 var(--x-glass-highlight), var(--shadow-menu);
+}
+/* Nav items sit on the capsule's glass: no fills or borders of their own; the action is the one tinted capsule. */
+.hp-nav-actions .x-icon-btn, .hp-nav-actions .ws-icon-btn { border-color: transparent; background: transparent; border-radius: 999px; }
 .hp-brand { display: inline-flex; align-items: center; min-height: 44px; gap: 10px; font-weight: 500; font-size: 17px; text-decoration: none; color: var(--text-1); }
 .hp-nav-links { display: flex; align-items: center; gap: 28px; }
 .hp-link-menu { display: inline-flex; align-items: center; gap: 4px; }
@@ -69,7 +90,11 @@ h3 { font-size: 20px; line-height: 1.3; font-weight: 500; }
 .hp-nav-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .hp-nav-cta { margin-left: 8px; }
 .hp-nav-toggle { display: none; }
-.hp-mega { position: absolute; inset: 100% 0 auto; background: var(--bg-0); border-bottom: 1px solid var(--line); }
+.hp-mega {
+  position: absolute; inset: calc(100% + 8px) 0 auto; width: min(100% - 2 * var(--gut), 1280px); margin-inline: auto;
+  pointer-events: auto; border: 1px solid var(--line); border-radius: var(--r-lg);
+}
+.hp-mega > .hp-wrap { width: auto; padding-inline: 32px; }
 .hp-mega[hidden], .hp-sheet[hidden] { display: none; }
 .hp-mega-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); padding-block: 32px 40px; }
 .hp-mega-col { grid-column: span 3; }
@@ -78,10 +103,14 @@ h3 { font-size: 20px; line-height: 1.3; font-weight: 500; }
 .hp-mega-name { font-size: 15px; font-weight: 500; color: var(--text-1); }
 .hp-mega-line { font-size: 14px; color: var(--text-2); }
 .hp-mega-card { grid-column: 10 / span 3; align-content: start; padding: 0; }
-.hp-mega-panel { display: block; height: 160px; margin-bottom: 12px; overflow: hidden; border-radius: var(--r-lg); background: radial-gradient(80% 90% at 70% 0%, color-mix(in oklab, var(--accent) 22%, transparent), transparent 70%), var(--bg-1); }
+.hp-mega-panel { display: block; height: 160px; margin-bottom: 12px; overflow: hidden; border-radius: calc(var(--r-lg) - 8px); background: radial-gradient(80% 90% at 70% 0%, color-mix(in oklab, var(--accent) 22%, transparent), transparent 70%), var(--bg-1); }
 .hp-mega-panel img { display: block; width: 140px; height: auto; margin: 24px 0 0 auto; margin-right: 24px; border-radius: 16px 16px 0 0; border: 1px solid var(--line); border-bottom: 0; }
-.hp-sheet { position: fixed; inset: var(--nav) 0 0; overflow: auto; background: var(--bg-0); padding-bottom: 24px; }
-.hp-sheet-row { display: flex; align-items: center; min-height: 56px; border-bottom: 1px solid var(--line); font-size: 17px; text-decoration: none; }
+.hp-sheet {
+  position: fixed; inset: calc(var(--nav) + 4px) 12px 12px; overflow: auto; overscroll-behavior: contain; pointer-events: auto;
+  padding: 8px 0 24px; border: 1px solid var(--line); border-radius: var(--r-lg);
+}
+.hp-sheet > .hp-wrap { width: auto; padding-inline: 20px; }
+.hp-sheet-row { display: flex; align-items: center; min-height: 52px; border-bottom: 1px solid var(--line); font-size: 17px; text-decoration: none; }
 .hp-sheet-foot { display: grid; gap: 12px; margin-top: 24px; }
 
 /* ---------- sections: one or two screens each ---------- */
@@ -108,7 +137,7 @@ main > section, .hp-closing { position: relative; }
 .hp-proof { margin-top: 24px; }
 .hp-art {
   grid-column: 7 / span 6; position: relative; height: 100%; overflow: hidden; container-type: inline-size;
-  border-radius: var(--r-lg);
+  border-radius: var(--r-xl);
   background:
     radial-gradient(70% 60% at 85% 0%, color-mix(in oklab, var(--accent) 30%, transparent), transparent 70%),
     radial-gradient(60% 50% at 0% 100%, color-mix(in oklab, var(--signal) 12%, transparent), transparent 70%),
@@ -118,7 +147,7 @@ main > section, .hp-closing { position: relative; }
 .hp-art-win > .hp-app { height: 100%; }
 .hp-run {
   position: absolute; left: 96px; bottom: 208px; z-index: 1; width: 300px; padding: 14px 16px 16px;
-  border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--bg-2); color: var(--text-1);
+  border: 1px solid var(--line); border-radius: var(--r-lg); color: var(--text-1);
 }
 .hp-run-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; font-size: 14px; }
 .hp-run-steps { display: grid; gap: 8px; }
@@ -227,7 +256,7 @@ main > section, .hp-closing { position: relative; }
 .hp-icon {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
   width: 100%; min-height: 96px; padding: 16px 8px 12px;
-  border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg-1); color: var(--text-1);
+  border: 1px solid var(--line); border-radius: var(--r-tile); background: var(--bg-1); color: var(--text-1);
   cursor: pointer; transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
 }
 .hp-icon code { max-width: 100%; font-size: 12px; line-height: 1.4; color: var(--text-2); overflow-wrap: anywhere; text-align: center; }
@@ -238,7 +267,9 @@ main > section, .hp-closing { position: relative; }
 
 /* ---------- themes ---------- */
 .hp-themes { display: grid; gap: var(--gap); }
-.hp-theme { padding: 24px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg-0); color: var(--text-1); }
+/* Each sample carries data-material="glass" too, so it paints its own theme's backdrop (glass.css). */
+.hp-theme { padding: 24px; border: 1px solid var(--line); border-radius: var(--r-lg); color: var(--text-1); }
+.hp-theme .x-card { border-radius: calc(var(--r-lg) - 8px); }
 .hp-theme-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 12px 0; }
 .hp-theme-actions { display: flex; justify-content: flex-end; gap: 8px; }
 
@@ -272,7 +303,7 @@ main > section, .hp-closing { position: relative; }
 /* ---------- footer.closing: close-type on the lit ground ---------- */
 .hp-closing {
   height: calc(100svh - 8px); margin: 0 8px 8px; padding: var(--padt) 0 var(--padb); overflow: hidden;
-  border-radius: var(--r-lg);
+  border-radius: var(--r-xl);
   background:
     radial-gradient(70% 70% at 80% 0%, color-mix(in oklab, var(--accent) 22%, transparent), transparent 70%),
     var(--bg-1);
@@ -290,13 +321,15 @@ main > section, .hp-closing { position: relative; }
 .hp-legal .hp-link { font-size: 14px; }
 
 /* ---------- palette ---------- */
-.hp-pal { width: min(640px, calc(100vw - 24px)); max-height: min(560px, calc(100svh - 48px)); margin-top: 12svh; padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg-1); color: var(--text-1); box-shadow: var(--shadow-dialog); }
-.hp-pal::backdrop { background: color-mix(in oklab, var(--bg-0) 70%, transparent); }
+.hp-pal { width: min(640px, calc(100vw - 24px)); max-height: min(560px, calc(100svh - 48px)); margin-top: 12svh; padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); color: var(--text-1); }
+.hp-pal { box-shadow: inset 0 1px 0 var(--x-glass-highlight), var(--shadow-dialog); }
+/* An interrupting task: glass over a dimming layer. */
+.hp-pal::backdrop { background: color-mix(in oklab, var(--x-glass-base) 55%, transparent); }
 .hp-pal-box { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; max-height: inherit; }
 .hp-pal-input { width: 100%; height: 52px; padding: 0 18px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: inherit; font: inherit; font-size: 16px; }
 .hp-pal-input:focus-visible { outline: none; }
 .hp-pal-list { overflow: auto; overscroll-behavior: contain; padding: 6px; }
-.hp-pal-list a { display: grid; grid-template-columns: 9rem 1fr auto; gap: 12px; align-items: baseline; padding: 9px 12px; border-radius: var(--radius-m); text-decoration: none; }
+.hp-pal-list a { display: grid; grid-template-columns: 9rem 1fr auto; gap: 12px; align-items: baseline; padding: 9px 12px; border-radius: calc(var(--r-lg) - 6px); text-decoration: none; }
 .hp-pal-list [aria-selected="true"] a { background: var(--bg-3); }
 .hp-pal-name { font-weight: 500; font-size: 14px; }
 .hp-pal-sum { font-size: 13px; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -334,7 +367,8 @@ main > section, .hp-closing { position: relative; }
 /* ---------- 1024 to 1279 ---------- */
 @media (max-width: 1279.98px) {
   .hp-nav-links { gap: 20px; }
-  .hp-hero h1 { font-size: 52px; }
+  .hp-hero h1 { font-size: 58px; }
+  .hp-sec h2, .hp-close h2 { font-size: 46px; }
   .hp-run { display: none; }
   .hp-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
@@ -367,9 +401,11 @@ main > section, .hp-closing { position: relative; }
 
 /* ---------- phone ---------- */
 @media (max-width: 639.98px) {
-  :root { --nav: 56px; --padt: 96px; --padb: 48px; --gut: 24px; --hgap: 40px; --hpadb: 24px; --gap: 12px; }
-  .hp-hero h1 { font-size: 40px; line-height: 1.05; }
-  .hp-sec h2, .hp-close h2 { font-size: 30px; line-height: 1.15; }
+  :root { --nav: 64px; --padt: 96px; --padb: 48px; --gut: 20px; --hgap: 40px; --hpadb: 24px; --gap: 12px; }
+  .hp-nav { inset: 8px 0 auto; }
+  .hp-nav-bar { width: calc(100% - 16px); padding-left: 16px; }
+  .hp-hero h1 { font-size: 44px; line-height: 1.04; }
+  .hp-sec h2, .hp-close h2 { font-size: 34px; line-height: 1.1; }
   .hp-icons { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
   .hp-lead { margin-top: 16px; font-size: 18px; }
   h3 { font-size: 18px; }
@@ -402,4 +438,24 @@ main > section, .hp-closing { position: relative; }
   .hp-foot-cols nav { grid-column: span 6; }
   .hp-pal-list a { grid-template-columns: 1fr auto; }
   .hp-pal-sum { display: none; }
+}
+
+/* ---------- the backdrop picture behind the glass material, per theme (also inside the theme samples) ----------
+   A site variable, not --x-glass-backdrop: the material's own theme blocks set that one with more specificity on a
+   pane that names its theme. */
+[data-theme="dark"] { --hp-backdrop: url("./glass/backdrop-dark.webp"); }
+[data-theme="light"] { --hp-backdrop: url("./glass/backdrop-light.webp"); }
+:root[data-material="glass"] body::before, .hp-theme[data-material="glass"] { background-image: var(--hp-backdrop); }
+
+/* ---------- flat again: reduced transparency, more contrast, no backdrop-filter (the fill is solid there) ---------- */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .hp-nav-bar, .hp-mega, .hp-sheet, .hp-run, .hp-pal { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  :root[data-material="glass"] body::before, .hp-theme[data-material="glass"] { background-image: none; }
+}
+@media (prefers-contrast: more) {
+  .hp-nav-bar, .hp-mega, .hp-sheet, .hp-run, .hp-pal { border-color: var(--line-strong); }
+}
+@media (forced-colors: active) {
+  .hp-theme[data-material="glass"] { background-image: none; }
+  .hp-nav-bar, .hp-mega, .hp-sheet, .hp-run, .hp-pal { -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
 }

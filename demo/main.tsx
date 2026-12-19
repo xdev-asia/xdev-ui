@@ -1,9 +1,10 @@
 /*
-  Home page, built to tasteskill 2.5 (github.com/Leonxlnx/taste-skill) on the xdev-ui system.
+  Home page on the xdev-ui system and its glass material, after Apple's Human Interface Guidelines (see home.css).
+  Layout first built to tasteskill 2.5 (github.com/Leonxlnx/taste-skill).
   Kind: software (a developer tool: React UI kit, tokens and an MCP server).
   Deal: hero collage · nav-mega · close-type in footer-statement · rhythm surface-pairs · buttons solid ·
         moment counter-rolls. Colours and type are the client's own (data-ground="ocean", Roboto),
-        not dealt. Headlines 500, text 400/500.
+        not dealt. Headlines 600, text 400/500; capsule buttons; glass only on the functional layer.
   Screens at 1440x900: hero 1 · console (app-frame) 1 · devices (tabs, the moment) 1 · components 1 ·
         themes 1 · install (steps) 1 · agents 1 · footer.closing 1.
 */
@@ -635,7 +636,7 @@ function Icons() {
 
 function ThemeSample({ theme }: { theme: Theme }) {
   return (
-    <div className="hp-theme" data-theme={theme}>
+    <div className="hp-theme" data-theme={theme} data-material="glass">
       <X.Card title="Agent settings" subtitle="~/.xdev/profiles/claude.json" monoSubtitle>
         <X.SettingRow label="Notify when done" description="A toast and a sound when a session finishes." control={<X.Switch label="Notify when done" defaultChecked />} />
         <X.SettingRow label="Default shell" control={<X.Segmented label="Default shell" defaultValue="pwsh" options={[{ value: "pwsh", label: "pwsh" }, { value: "bash", label: "bash" }]} />} />
@@ -663,6 +664,10 @@ function Themes() {
           <p className="hp-sub">
             Set <code>data-theme</code> on any element. Components read only tokens, so a light pane can sit inside a dark app.
           </p>
+          <p className="hp-sub">
+            Add <code>data-material="glass"</code> for the glass material this site uses: frosted content over a picture, glass
+            menus, dialogs and bars. It turns solid again for people who ask for less transparency or more contrast.
+          </p>
         </div>
         <div className="hp-themes" data-ui>
           <ThemeSample theme="dark" />
@@ -679,7 +684,7 @@ const INSTALL = "pnpm add @xdev-asia/ui";
 const STEPS = [
   { t: "Add the package", p: "From npmjs.com, no token needed. Components, tokens, icons and the MCP server in one dependency.", lang: "bash", code: INSTALL },
   { t: "Import the styles once", p: "At the root of the app.", lang: "tsx", code: 'import "@xdev-asia/ui/fonts.css";\nimport "@xdev-asia/ui/styles.css";' },
-  { t: "Pick the theme", p: "Dark is the default. Add the ocean ground for the look of this site.", lang: "index.html", code: '<html data-theme="dark" data-ground="ocean">' },
+  { t: "Pick the theme", p: "Dark is the default. Add the ocean ground and the glass material for the look of this site.", lang: "index.html", code: '<html data-theme="dark" data-ground="ocean" data-material="glass">' },
 ];
 
 const USAGE = `import { Button, StatusDot, Switch } from "@xdev-asia/ui";
