@@ -103,6 +103,14 @@ for (const [category, block] of Object.entries(tokens)) {
   }
 }
 
+// Material-only tokens (the glass fill, blur, radii…): listed once, under the material that defines them.
+for (const m of tokens.color?.materials ?? []) {
+  for (const t of m.tokens ?? []) {
+    if (flatTokens.some((x) => x.name === t.name)) continue;
+    flatTokens.push({ name: t.name, css: `var(--${t.name})`, category: `material:${m.id}`, value: t.value, usage: t.usage ?? "" });
+  }
+}
+
 for (const [family, value] of Object.entries(tokens.type?.families ?? {})) {
   flatTokens.push({ name: `font-${family}`, css: `var(--font-${family})`, category: "type", value, usage: `Font family "${family}".` });
 }
@@ -172,6 +180,7 @@ const manifest = {
   tokens: flatTokens,
   themes: tokens.color?.themes?.map((t) => t.id) ?? ["dark", "light"],
   grounds: (tokens.color?.grounds ?? []).map(({ id, name, usage }) => ({ id, name, usage, attribute: `data-ground="${id}"` })),
+  materials: (tokens.color?.materials ?? []).map(({ id, name, usage }) => ({ id, name, usage, attribute: `data-material="${id}"` })),
   guidelines,
   skills,
 };
