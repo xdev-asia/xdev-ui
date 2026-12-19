@@ -21,10 +21,22 @@
   inset: 0;
   z-index: var(--x-z-backdrop);
   pointer-events: none;
-  background: var(--x-glass-base) var(--x-glass-backdrop) center / cover no-repeat;
+  /* Longhands, not the shorthand: the default backdrop has two layers, and in `background` a colour is valid only in the
+     last layer, so `background: <colour> <a>, <b> …` would drop the whole declaration. */
+  background-color: var(--x-glass-base);
+  background-image: var(--x-glass-backdrop);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 /* A pane that carries the material itself (a preview, an embedded frame) paints the backdrop on its own box. */
-[data-material="glass"]:not(:root) { background: var(--x-glass-base) var(--x-glass-backdrop) center / cover no-repeat; }
+[data-material="glass"]:not(:root) {
+  background-color: var(--x-glass-base);
+  background-image: var(--x-glass-backdrop);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
 
 /* ---- Functional layer: glass ---------------------------------------------------------------------------- */
 [data-material="glass"] :is(.x-menu, .x-menubutton-pop, .x-popover, .x-tooltip, .x-drawer, .dialog, .palette, .ws-toast, .x-bulk-bar, .x-savebar, .x-settings-shell-save, .x-shell-actions) {
