@@ -57,6 +57,8 @@ export interface MenuProps {
   roving?: boolean;
   /** Runs after any enabled item is chosen, e.g. to close the menu. */
   onAction?: () => void;
+  /** Non-interactive block above the items (AccountMenu puts the signed-in person here). Not an item: arrows skip it. */
+  header?: ReactNode;
   id?: string;
   onKeyDown?: KeyboardEventHandler<HTMLDivElement>;
   ref?: Ref<HTMLDivElement>;
@@ -67,7 +69,7 @@ const setRef = <T,>(r: Ref<T> | undefined, el: T | null): void => {
   else if (r) (r as { current: T | null }).current = el;
 };
 
-export function Menu({ items, label, initialFocus = "first", onClose, renderLink, roving, onAction, id, onKeyDown, ref }: MenuProps): JSX.Element {
+export function Menu({ items, label, initialFocus = "first", onClose, renderLink, roving, onAction, header, id, onKeyDown, ref }: MenuProps): JSX.Element {
   // Items stay out of the Tab order; focus moves between them with the arrow keys.
   const tabIndex = -1;
   const focusTrigger = (el: HTMLElement): void => {
@@ -128,6 +130,11 @@ export function Menu({ items, label, initialFocus = "first", onClose, renderLink
   };
   return (
     <div className="x-menu" role="menu" aria-label={label} id={id} ref={roving ? ref : ownRef} onKeyDown={roving ? onKeyDown : ownKeyDown}>
+      {header != null ? (
+        <div className="x-menu-head" role="presentation">
+          {header}
+        </div>
+      ) : null}
       {items.map((it, i) => {
         if (it.type === "separator") return <div key={i} className="x-menu-sep" role="separator" />;
         if (it.type === "group")

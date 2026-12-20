@@ -1,11 +1,10 @@
 import { Suspense, useEffect, useLayoutEffect, useRef, useState, type JSX, type MouseEvent, type ReactNode } from "react";
-import { AppShell, Banner, Breadcrumb, BrandMark, Button, Icon, IconButton, Menu, MenuButton, NavList, Popover, Spinner, TabStrip, ThemeSwitch, type MenuEntry, type ThemePreference } from "@xdev-asia/ui";
+import { AccountMenu, AppShell, Banner, Breadcrumb, BrandMark, Button, Icon, IconButton, Menu, MenuButton, NavList, Popover, Spinner, TabStrip, ThemeSwitch, type MenuEntry, type ThemePreference } from "@xdev-asia/ui";
 import { inFrame, type Session } from "../auth/session";
 import { seedNotices, type Notice } from "../data/catalog";
 import type { Role } from "../data/seed";
 import { LOCALES, useI18n, type Locale } from "../i18n";
 import { hrefFor, navigate, type Route } from "../router";
-import { AccountMenu } from "./AccountMenu";
 import { GlobalSearch } from "./GlobalSearch";
 import { useStore } from "../data/context";
 import { currentOf, fitSections, keepTabInView, leaves, navFor, toItems, type NavNode } from "./nav";
@@ -410,7 +409,17 @@ export function Shell(p: ShellProps): JSX.Element {
           />
           <IconButton className="app-wide-only" icon={fullscreen ? "minimize" : "maximize"} label={fullscreen ? t("shell.exitFullscreen") : t("shell.fullscreen")} onClick={toggleFullscreen} />
           <Notifications notices={notices} onRead={(ids) => setNotices((list) => list.map((n) => (ids.includes(n.id) ? { ...n, read: true } : n)))} />
-          <AccountMenu session={session} onProfile={() => navigate(hrefFor.profile())} onSettings={() => navigate(hrefFor.settings())} onSignOut={p.onSignOut} />
+          <AccountMenu
+            label={t("account.menu")}
+            name={session.name}
+            detail={session.email}
+            items={[
+              { label: t("nav.profile"), onSelect: () => navigate(hrefFor.profile()) },
+              { label: t("nav.settings"), onSelect: () => navigate(hrefFor.settings()) },
+              { type: "separator" },
+              { label: t("account.signOut"), onSelect: p.onSignOut },
+            ]}
+          />
         </>
       }
     >

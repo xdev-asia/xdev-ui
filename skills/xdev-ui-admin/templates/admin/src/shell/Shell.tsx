@@ -1,9 +1,8 @@
 import { useState, type JSX, type ReactNode } from "react";
-import { AppShell, Breadcrumb, BrandMark, NavList, type IconName } from "@xdev-asia/ui";
+import { AccountMenu, AppShell, Breadcrumb, BrandMark, NavList, type IconName } from "@xdev-asia/ui";
 import type { Session } from "../auth/session";
 import { useI18n, type MessageKey } from "../i18n";
 import { href, navigate, type Route, type RouteName } from "../router";
-import { AccountMenu } from "./AccountMenu";
 
 interface NavEntry {
   id: string;
@@ -45,7 +44,14 @@ export function Shell({ route, session, toasts, onSignOut, children }: { route: 
         <NavList key={g.title} title={t(g.title)} labels={ui.navList} value={current?.id} onSelect={() => setNavOpen(false)} items={g.items.map((e) => ({ id: e.id, label: t(e.label), icon: e.icon, href: e.href }))} />
       ))}
       crumbs={<Breadcrumb items={crumbs} labels={ui.breadcrumb} />}
-      actions={<AccountMenu session={session} onSettings={() => navigate(href.settings)} onSignOut={onSignOut} />}
+      actions={
+        <AccountMenu
+          label={t("account.menu")}
+          name={session.name}
+          detail={session.email}
+          items={[{ label: t("nav.settings"), onSelect: () => navigate(href.settings) }, { type: "separator" }, { label: t("account.signOut"), onSelect: onSignOut }]}
+        />
+      }
     >
       {children}
     </AppShell>

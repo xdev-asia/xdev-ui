@@ -6,9 +6,6 @@
 .app-signin-card { width: 100%; max-width: 44ch; display: flex; flex-direction: column; gap: var(--x-space-3); }
 .app-signin-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--x-space-3); }
 .app-top-search { width: min(28ch, 40vw); }
-.app-account { display: inline-grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
-.app-account:focus-visible { outline: 2px solid var(--x-color-signal); outline-offset: 2px; }
-.app-account-who { margin: 0; padding: var(--x-space-2) var(--x-space-3); border-bottom: 1px solid var(--line); font: var(--type-status); color: var(--text-2); }
 .app-stack { display: flex; flex-direction: column; gap: var(--x-space-4); }
 .app-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22ch), 1fr)); gap: var(--x-space-4); }
 .app-grid-wide { grid-template-columns: repeat(auto-fit, minmax(min(100%, 36ch), 1fr)); }

@@ -316,6 +316,10 @@ export const previews: Record<string, { style: React.CSSProperties; render: (X: 
       return h(React.Fragment, null, shell({}), shell({ backdrop }));
     },
   },
+  "AccountMenu": {
+    style: {"display": "flex", "justifyContent": "flex-end", "padding": "16px", "width": "320px"},
+    render: (X, h) => h(X.AccountMenu, { label: "Account", name: "Trần Đức Duy", detail: "duy@example.com", portal: false, items: [{ label: "Profile", href: "#profile" }, { type: "separator" }, { label: "Sign out" }] }),
+  },
   "Identity": {
     style: {"display": "grid", "gap": "16px", "padding": "16px", "width": "320px"},
     render: (X, h) => h(React.Fragment, null, h(X.Identity, { name: "Trần Đức Duy", detail: "duy@example.com" }), h(X.Identity, { name: "Ada Lovelace", detail: "ada@example.com", size: "md" })),

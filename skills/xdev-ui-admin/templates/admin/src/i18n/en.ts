@@ -18,7 +18,6 @@ export const en = {
   },
   account: {
     menu: "Account menu",
-    signedInAs: "Signed in as {email}",
     signOut: "Sign out",
   },
   signIn: {

@@ -20,7 +20,6 @@ export const vi: Dict = {
   },
   account: {
     menu: "Menu tài khoản",
-    signedInAs: "Đăng nhập với {email}",
     signOut: "Đăng xuất",
   },
   signIn: {
