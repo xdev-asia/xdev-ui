@@ -68,6 +68,10 @@ a.x-menu-item { text-decoration: none; }
   border-radius: 16px;
   box-shadow: var(--shadow-dialog);
   color: var(--x-color-ink);
+  /* A form taller than the viewport scrolls inside the panel; the backdrop padding stays visible. */
+  max-height: calc(100dvh - 2 * var(--x-space-6));
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .dialog[data-size="wide"] { max-width: min(96vw, 1100px); }
 .dialog-title { margin: 0 0 var(--x-space-2); font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
