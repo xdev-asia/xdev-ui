@@ -10,7 +10,14 @@ const themes = t.color.themes.map((x) => x.id); // ["dark", "light"]
 const out = Object.fromEntries(themes.map((id) => [id, []]));
 const shared = [];
 
-const ref = (v) => (typeof v === "string" ? v.replace(/^\{([a-z0-9-]+)\}$/, "var(--$1)") : String(v));
+const ref = (v) => {
+  if (typeof v !== "string") return String(v);
+  const out = v.replace(/^\{([a-z0-9-]+)\}$/, "var(--$1)");
+  // A brace left in the output is a broken reference ("{bg-2 }" with a space once shipped as a literal value):
+  // fail the build instead of writing invalid CSS.
+  if (/[{}]/.test(out)) throw new Error(`tokens.json: bad reference ${JSON.stringify(v)}; use "{name}"`);
+  return out;
+};
 function add(name, value) {
   if (value && typeof value === "object") {
     for (const id of themes) if (value[id] != null) out[id].push(`  --${name}: ${ref(value[id])};`);

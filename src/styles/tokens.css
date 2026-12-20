@@ -352,7 +352,7 @@
     --x-color-surface: #141d33;
     --x-color-surface-2: #1b2642;
     --line: #2a2b31;
-    --x-glass-fill: {bg-2 };
+    --x-glass-fill: var(--bg-2);
     --x-glass-radius: var(--radius-l);
     --x-glass-radius-sheet: var(--radius-l);
   }
@@ -370,7 +370,7 @@
     --x-color-surface: #ffffff;
     --x-color-surface-2: #e9eef8;
     --line: #dcdfe5;
-    --x-glass-fill: {bg-2 };
+    --x-glass-fill: var(--bg-2);
     --x-glass-radius: var(--radius-l);
     --x-glass-radius-sheet: var(--radius-l);
   }
@@ -389,7 +389,7 @@
     --x-color-surface: #141d33;
     --x-color-surface-2: #1b2642;
     --line: #2a2b31;
-    --x-glass-fill: {bg-2 };
+    --x-glass-fill: var(--bg-2);
     --x-glass-radius: var(--radius-l);
     --x-glass-radius-sheet: var(--radius-l);
   }
@@ -407,7 +407,7 @@
     --x-color-surface: #ffffff;
     --x-color-surface-2: #e9eef8;
     --line: #dcdfe5;
-    --x-glass-fill: {bg-2 };
+    --x-glass-fill: var(--bg-2);
     --x-glass-radius: var(--radius-l);
     --x-glass-radius-sheet: var(--radius-l);
   }
@@ -426,7 +426,7 @@
     --x-color-surface: #141d33;
     --x-color-surface-2: #1b2642;
     --line: #2a2b31;
-    --x-glass-fill: {bg-2 };
+    --x-glass-fill: var(--bg-2);
     --x-glass-radius: var(--radius-l);
     --x-glass-radius-sheet: var(--radius-l);
   }
@@ -444,7 +444,7 @@
     --x-color-surface: #ffffff;
     --x-color-surface-2: #e9eef8;
     --line: #dcdfe5;
-    --x-glass-fill: {bg-2 };
+    --x-glass-fill: var(--bg-2);
     --x-glass-radius: var(--radius-l);
     --x-glass-radius-sheet: var(--radius-l);
   }

@@ -107,18 +107,20 @@
 }
 
 /* ---- Flat again --------------------------------------------------------------------------------------------- */
+/* `!important`: the glass rules above are more specific ((0,2,0) via `:is(...)`) than `[data-material] *` (0,1,0), so
+ * without it the blur stayed on under these preferences. A user's accessibility setting must win over the material. */
 @media (prefers-reduced-transparency: reduce) {
   :root[data-material="glass"] body::before { background: var(--x-glass-base); }
-  [data-material="glass"] * { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  [data-material="glass"] * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 }
 /* Increase Contrast: solid surfaces (tokens.css) and a contrasting edge on every glass layer. */
 @media (prefers-contrast: more) {
   :root[data-material="glass"] body::before { background: var(--x-glass-base); }
-  [data-material="glass"] * { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  [data-material="glass"] * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   [data-material="glass"] :is(.x-menu, .x-menubutton-pop, .x-popover, .x-tooltip, .x-drawer, .dialog, .palette, .ws-toast, .x-shell-side, .x-shell-actions) { border-color: var(--line-strong); }
   [data-material="glass"] .x-shell-actions .x-palette-trigger { border-color: var(--line-strong); }
 }
 @media (forced-colors: active) {
   :root[data-material="glass"] body::before { display: none; }
-  [data-material="glass"] * { -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+  [data-material="glass"] * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; }
 }
