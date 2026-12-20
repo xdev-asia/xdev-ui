@@ -52,3 +52,15 @@ describe("Tabs", () => {
     expect((Tabs({ items }) as any).ref).toBe(scrollFadeRef);
   });
 });
+
+describe("Tabs badge colour", () => {
+  it("draws the count in the on-accent ink, which stays opaque under the glass material", async () => {
+    const { readFileSync } = await import("node:fs");
+    const { resolve } = await import("node:path");
+    const css = readFileSync(resolve(__dirname, "../../styles/navigation.css"), "utf8");
+    const rule = css.match(/\n\.kit-tab-badge \{[^}]*\}/)?.[0] ?? "";
+    // --bg-0 is `transparent` under [data-material="glass"], which made the number vanish.
+    expect(rule).not.toMatch(/color: var\(--bg-0\)/);
+    expect(rule).toMatch(/\bcolor: var\(--x-color-on-accent\)/);
+  });
+});
