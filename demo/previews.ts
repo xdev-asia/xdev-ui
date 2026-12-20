@@ -638,6 +638,12 @@ export const previews: Record<string, { style: React.CSSProperties; render: (X: 
       h(X.Card, { title: "Record review", subtitle: "workflow · v12", actions: h(X.IconButton, { icon: "more", label: "More actions" }) },
         h(X.DiffStat, { added: 42, removed: 3 })),
       h(X.StatTile, { label: "Runs today", value: "1,284", icon: "activity", delta: "+12%", deltaTrend: "up", deltaTone: "good", hint: "vs yesterday" }),
+      // Functional layer: the top-bar group. One glass capsule; the search inside it is a filled capsule, the icon
+      // buttons have no borders, the primary action is the one accent capsule.
+      h("div", { className: "x-shell-actions", style: { display: "flex", alignItems: "center", gap: 8, flexBasis: "100%" } },
+        h(X.Button, { variant: "primary", icon: "plus" }, "New app"),
+        h("span", { style: { flex: "0 1 16rem", minWidth: 0 } }, h(X.PaletteTrigger, { onOpen() {}, hotkey: false })),
+        h(X.IconButton, { icon: "help", label: "Help" })),
       // Floating layer: a menu blurs what is behind it.
       h(X.Menu, { label: "Run actions", items: [
         { label: "Open trace", chord: "T" },
