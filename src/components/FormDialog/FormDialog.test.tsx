@@ -76,6 +76,13 @@ describe("FormDialog", () => {
     const css = readFileSync(resolve(__dirname, "../../styles/overlays.css"), "utf8");
     expect(css).toMatch(/\.x-form-dialog-fields > \* \{[^}]*min-width: 0/);
   });
+  it("a tall form scrolls inside the viewport instead of spilling past it", () => {
+    const css = readFileSync(resolve(__dirname, "../../styles/overlays.css"), "utf8");
+    const rule = css.match(/\n\.dialog \{[^}]*\}/)?.[0] ?? "";
+    expect(rule).toMatch(/max-height: calc\(100dvh - 2 \* var\(--x-space-6\)\)/);
+    expect(rule).toMatch(/overflow-y: auto/);
+    expect(rule).toMatch(/overscroll-behavior: contain/);
+  });
   describe("portal", () => {
     afterEach(() => {
       h.client = false;

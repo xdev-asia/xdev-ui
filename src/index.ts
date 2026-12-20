@@ -45,6 +45,7 @@ export * from "./components/ActivityBar/ActivityBar";
 export * from "./components/StatusBar/StatusBar";
 export * from "./components/Menu/Menu";
 export * from "./components/Menu/MenuButton";
+export * from "./components/AccountMenu/AccountMenu";
 export * from "./components/Dialog/Dialog";
 export * from "./components/ConfirmDialog/ConfirmDialog";
 export * from "./components/FormDialog/FormDialog";

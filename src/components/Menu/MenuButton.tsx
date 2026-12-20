@@ -1,8 +1,9 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState, type JSX, type KeyboardEvent } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type JSX, type KeyboardEvent, type ReactNode } from "react";
 import { cx } from "../../internal/cx";
 import { usePortal } from "../../internal/portal";
 import { onViewportChange, positionPanel } from "../../internal/position";
 import type { IconName } from "../../icons";
+import { Avatar } from "../Avatar/Avatar";
 import { Button } from "../Button/Button";
 import { Icon } from "../Icon/Icon";
 import { IconButton } from "../IconButton/IconButton";
@@ -26,6 +27,10 @@ export interface MenuButtonProps {
   disabled?: boolean;
   /** Render the menu into `document.body` (position: fixed, flips above when there is no room below). Default true. */
   portal?: boolean;
+  /** The trigger shows this person's avatar instead of an icon or text (AccountMenu); `label` names it. */
+  avatar?: { name: string; src?: string | null };
+  /** Non-interactive block at the top of the menu, passed to `Menu`. */
+  header?: ReactNode;
   className?: string;
 }
 
@@ -42,6 +47,8 @@ export function MenuButton({
   renderLink,
   disabled,
   portal = true,
+  avatar,
+  header,
   className,
 }: MenuButtonProps): JSX.Element {
   const id = useId();
@@ -136,7 +143,14 @@ export function MenuButton({
   };
   return (
     <span className={cx("x-menubutton", className)} ref={anchor}>
-      {variant === "icon" ? (
+      {avatar ? (
+        <button type="button" className="ws-icon-btn x-menubutton-avatar" aria-label={label} title={label} {...aria}>
+          {/* The button is named by `label`; the picture or initials are decoration. */}
+          <span aria-hidden="true">
+            <Avatar name={avatar.name} src={avatar.src} size="sm" />
+          </span>
+        </button>
+      ) : variant === "icon" ? (
         <IconButton icon={icon ?? "more"} label={label} {...aria} />
       ) : (
         <Button variant={variant} icon={icon} {...aria}>
@@ -156,6 +170,7 @@ export function MenuButton({
                   items={items}
                   renderLink={renderLink}
                   roving
+                  header={header}
                   onAction={() => close()}
                   onKeyDown={onMenuKey}
                 />

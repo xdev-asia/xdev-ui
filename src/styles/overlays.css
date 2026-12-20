@@ -35,11 +35,16 @@
 .x-menu-sep { height: 1px; margin: 4px 0; background: var(--line); }
 .x-menu-swatch { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--line); box-sizing: border-box; }
 .x-menu-group { padding: 6px 8px 2px; font: 600 12px var(--font-body); color: var(--text-2); }
+/* Menu header (AccountMenu: the signed-in person), not an item */
+.x-menu-head { padding: var(--x-space-2) var(--x-space-2) var(--x-space-2); margin-bottom: 4px; border-bottom: 1px solid var(--line); }
 a.x-menu-item { text-decoration: none; }
 
 /* MenuButton (.x-menubutton) */
 .x-menubutton { position: relative; display: inline-flex; }
 .x-menubutton-caret { margin-inline-start: var(--x-space-1); color: var(--text-2); }
+/* Avatar trigger (AccountMenu): the 24px minimum target around a 20px avatar */
+.x-menubutton-avatar { width: auto; height: auto; min-width: 24px; min-height: 24px; padding: 2px; border-radius: 50%; }
+.x-menubutton-avatar[aria-expanded="true"] { background: var(--bg-3); }
 .x-menubutton-pop { position: absolute; top: calc(100% + var(--x-space-1)); left: 0; z-index: var(--x-z-dropdown); animation: x-pop-in 120ms ease-out; }
 .x-menubutton-pop[data-align="end"] { left: auto; right: 0; }
 .x-menubutton-pop[data-portal] { position: fixed; top: 0; left: 0; right: auto; }
@@ -63,6 +68,10 @@ a.x-menu-item { text-decoration: none; }
   border-radius: 16px;
   box-shadow: var(--shadow-dialog);
   color: var(--x-color-ink);
+  /* A form taller than the viewport scrolls inside the panel; the backdrop padding stays visible. */
+  max-height: calc(100dvh - 2 * var(--x-space-6));
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .dialog[data-size="wide"] { max-width: min(96vw, 1100px); }
 .dialog-title { margin: 0 0 var(--x-space-2); font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
