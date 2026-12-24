@@ -31,6 +31,21 @@ A product with its own look sets `data-ground="<id>"` next to `data-theme` on `<
 |---|---|---|
 | `navy` | ai-router | greys point at the `x-color-*` navy ramp (`bg-0` = `x-color-bg`, `bg-2` = `x-color-surface`, `line` = `x-color-line`); `text-3` is 4.5:1 or more on every step in both themes |
 | `ocean` | ui.xdev.asia, the admin showcase | the look of the MUI site: azure accent `#0073e6` (white text 4.57:1), blue-grey greys (hue 210, 14% saturation), a white light mode with `x-color-bg` `#ffffff`. Moves the workspace greys, `accent` and the semantic `x-color-*` surfaces, ink, lines and accent; text 4.5:1, `line-strong` 3:1 and links 4.5:1 on every step (tested). Keeps the body font (Roboto). Also sets radii `x-radius-md` 10px / `radius-l` 12px, and a soft inset highlight on buttons (`--x-shadow-btn`, `--x-shadow-btn-quiet`; `none` by default) |
+| `portal` | dense operations portals (back office, clinic, service desk), usually with `data-density="compact"` | a grey canvas (`bg-0` `#e6ebf1` in light) with white panels and menus (`bg-1`), so regions read without shadows; deep teal accent `#0b7285` light and `#0c8097` dark (white text 5.59:1 and 4.62:1); radii 4px (`x-radius-lg` 6px). Fields take the panel's colour, a disabled one is grey (`bg-3`), and a required one that is empty or not valid yet is tinted (`--x-field-required-bg`) beside its asterisk. `text-3` keeps 4.5:1 and `line-strong` 3:1 on every step |
+
+### Density (opt-in)
+A product people work in all day sets `data-density="<id>"` next to `data-theme` (and any ground) on `<html>`, so menus and dialogs, which render into `<body>`, follow it too. A density changes sizes only, the same in every theme. Without the attribute nothing changes. Densities live in `tokens.json` under `density`; `src/styles/density.css` holds the rules that read them.
+
+| density | for | what changes |
+|---|---|---|
+| `compact` | dense operations portals: intake, billing, approvals, service desk | buttons, icon buttons, fields and selects 28px (`--x-control-h`); table header and one-line rows 36px (`--x-row-h`); `Card` and `FormSection` padding 12px (`--x-panel-pad`); form rows 8px apart (`--x-form-gap`) and columns 16px; the label column of `FormSection labelSide="start"` 112px (`--x-label-w`); padding of the `AppShell` main region 8px at every width (`--x-shell-pad`); top bar 40px (`--h-header`) |
+
+- **Touch keeps 44px.** Under `pointer: coarse` the control and row heights do not apply, so the hit areas in Responsive hold. Paddings and gaps still tighten.
+- A `Button`, `IconButton` or `Select` with `size="sm"` keeps its own size.
+- A read-only `Field` or `Textarea` loses its box and reads as text, so it is never taken for a disabled one.
+- Do not use it for sign-in, settings, pages people visit now and then, or phone-first pages. Use one density per app area and never mix two on one screen.
+- Set it on `<html>` only. There is no value that turns it off again for part of a page.
+- It pairs with the `portal` ground and `ActionBar`; each also works alone.
 
 ### Rules
 ### Materials (opt-in)
@@ -158,7 +173,7 @@ The library targets WCAG 2.2 level AA on macOS, Windows and Linux. The `xdev-ui-
 | Inputs | Segmented, ColorField, SwatchGroup, CodeInput, ThemeSwitch, Select, FontField, Field, Label, Switch, Checkbox, RadioGroup, Textarea, SearchInput, SearchPicker, FilterChip, ToggleButton, FileDrop, Combobox, DatePicker, DateRangePicker, TimeField |
 | Display | Kbd, PairingCode, ThemePreview, Avatar, Emblem, Identity, List, Prose, Badge, Tag, AgentChip, DiffStat, Comment, ReactionBar, ListRow, ResourceCard, ModelChip, Card, EmptyState, SettingRow, CodeBlock, Heatmap, TimeSeriesChart, BarChart, DonutChart, CommitGraph, PanZoom, FlowMap, ServiceGraph, NodeEditor, RouteDiagram, EndpointPanel, WorktreeRow, UsageMeterRow, ReviewComment, AgentRow |
 | Status | StatusDot, ServiceStatus, Meter, Banner, Toast, Spinner, FieldMessage, StepDots, Toaster, Skeleton, RunTimeline, TraceWaterfall |
-| Navigation | TabStrip, ActivityBar, StatusBar, Tabs, NavList, Breadcrumb, TreeView, Disclosure, SplitHandle, Toolbar, BottomNav, AccountMenu |
+| Navigation | TabStrip, ActivityBar, StatusBar, Tabs, NavList, Breadcrumb, TreeView, Disclosure, SplitHandle, Toolbar, ActionBar, BottomNav, AccountMenu |
 | Overlays | Menu, Dialog, ConfirmDialog, CommandPalette, PaletteTrigger, Popover, Tooltip, Coachmark, MenuButton, FormDialog, Drawer, AttentionInbox |
 | Brand | BrandMark, Icon, FileIcon |
 | Layout | AppShell, ShellTitle, SiteShell, AuthShell, PageHeader, FormSection, ThemeEditor, Board, BoardColumn, BoardCard, SaveBar, Container, Stack, Grid, SessionBar, ApprovalBar, Composer, LaunchCard, SettingsShell |

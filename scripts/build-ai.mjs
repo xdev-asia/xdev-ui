@@ -111,6 +111,15 @@ for (const m of tokens.color?.materials ?? []) {
   }
 }
 
+// Density-only tokens (control height, row height…): defined only under their data-density, so CSS that reads one
+// outside it passes a fallback.
+for (const d of tokens.density ?? []) {
+  for (const t of d.tokens ?? []) {
+    if (flatTokens.some((x) => x.name === t.name)) continue;
+    flatTokens.push({ name: t.name, css: `var(--${t.name})`, category: `density:${d.id}`, value: t.value, usage: t.usage ?? "" });
+  }
+}
+
 for (const [family, value] of Object.entries(tokens.type?.families ?? {})) {
   flatTokens.push({ name: `font-${family}`, css: `var(--font-${family})`, category: "type", value, usage: `Font family "${family}".` });
 }
@@ -180,6 +189,7 @@ const manifest = {
   tokens: flatTokens,
   themes: tokens.color?.themes?.map((t) => t.id) ?? ["dark", "light"],
   grounds: (tokens.color?.grounds ?? []).map(({ id, name, usage }) => ({ id, name, usage, attribute: `data-ground="${id}"` })),
+  densities: (tokens.density ?? []).map(({ id, name, usage }) => ({ id, name, usage, attribute: `data-density="${id}"` })),
   materials: (tokens.color?.materials ?? []).map(({ id, name, usage }) => ({ id, name, usage, attribute: `data-material="${id}"` })),
   guidelines,
   skills,

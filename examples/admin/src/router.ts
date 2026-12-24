@@ -15,6 +15,7 @@ export type RouteName =
   | "profile"
   | "about"
   | "devices"
+  | "intake"
   | "exception"
   | "nested"
   | "sign-in"
@@ -51,6 +52,7 @@ const STATIC: Record<string, RouteName> = {
   "/profile": "profile",
   "/about": "about",
   "/devices": "devices",
+  "/intake": "intake",
   "/sign-in": "sign-in",
 };
 
@@ -102,6 +104,7 @@ export const hrefFor = {
   profile: () => "#/profile",
   about: () => "#/about",
   devices: () => "#/devices",
+  intake: () => "#/intake",
   exception: (code: ExceptionCode) => `#/exception/${code}`,
   nested: (leaf: (typeof NESTED)[number]) => `#/nested/${leaf}`,
   settings: (section?: string) => (section ? `#/settings/${section}` : "#/settings"),

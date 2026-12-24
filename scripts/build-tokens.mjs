@@ -58,6 +58,10 @@ for (const g of t.color.grounds ?? []) {
   for (const id of rest) css += `[data-theme="${id}"][data-ground="${g.id}"],\n[data-theme="${id}"] [data-ground="${g.id}"],\n[data-ground="${g.id}"] [data-theme="${id}"] {\n${per[id].join("\n")}\n}\n`;
 }
 
+// Densities (opt-in, data-density="<id>" on <html>): sizes only, the same in every theme. The rules that read them are in
+// src/styles/density.css.
+for (const d of t.density ?? []) css += `[data-density="${d.id}"] {\n${d.tokens.map((tok) => `  --${tok.name}: ${ref(tok.value)};`).join("\n")}\n}\n`;
+
 // Materials (opt-in, data-material="<id>" on <html>, beside data-theme and any ground): re-point the surface
 // steps of the theme to translucent versions of THEIR OWN theme values (`alpha`: name → opacity per theme), plus the
 // material's own tokens. Selectors and order mirror the grounds, emitted after them so a material wins over a ground.

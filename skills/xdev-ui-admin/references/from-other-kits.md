@@ -31,6 +31,7 @@ How to rebuild an admin template made with Ant Design, Ant Design Pro, MUI or sh
 | notification bell with `Badge` | `Popover` + `IconButton` + `ListRow` + `StatusDot` |
 | settings drawer (theme, layout) | `Drawer` + `SettingRow` + `ThemeSwitch`, `Select`, `Switch` |
 | `ProTable`, `Table` | `DataTable` + `SearchInput`, `FilterChip` or `FacetFilter`, `Pagination`, `BulkBar` |
+| `compactAlgorithm`, `componentSize="small"`, `Table size="small"` across a whole portal | `data-density="compact"` on `<html>` (workstation reference), not a size on each part |
 | `Table` with tree data | `DataTable` with tree rows (tree list reference) |
 | `Popconfirm` on delete | `Dialog` with `alert` naming the object, or do it and offer Undo in a `Toast` |
 | `Modal`, `ModalForm` | `Dialog`, `FormDialog` (up to about 5 fields) |

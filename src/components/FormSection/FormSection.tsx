@@ -5,8 +5,14 @@ export interface FormSectionProps extends Omit<HTMLAttributes<HTMLElement>, "tit
   /** Section heading (h2). */
   title?: ReactNode;
   description?: ReactNode;
-  /** 2 = two columns when the fields are wider than 480px; always one below. Default 1. */
-  columns?: 1 | 2;
+  /** Most columns, by the width of the fields: 2 from 481px, 3 from 721px, 4 from 961px; always one below. With
+   *  `labelSide="start"`: 561, 841 and 1121px. Default 1. */
+  columns?: 1 | 2 | 3 | 4;
+  /**
+   * "start" puts each label in a fixed column (`--x-label-w`) before its control, for dense forms people fill all day;
+   * labels go back on top when the fields are 360px wide or less. Default "top".
+   */
+  labelSide?: "top" | "start";
   /**
    * "stacked" (default): heading above the fields, all in one framed box.
    * "aside": heading and description in a left column, the fields in a framed box on the right, once the section is
@@ -31,6 +37,7 @@ export function FormSection({
   title,
   description,
   columns = 1,
+  labelSide = "top",
   layout = "stacked",
   headActions,
   actions,
@@ -39,6 +46,7 @@ export function FormSection({
   className,
   ...rest
 }: FormSectionProps): JSX.Element {
+  const side = labelSide === "start" ? "start" : undefined;
   const titleId = `x-form-section-${useId()}`;
   const head =
     title || description || headActions ? (
@@ -55,11 +63,11 @@ export function FormSection({
   const body = (
     <>
       {disabled ? (
-        <fieldset className="x-form-section-fields" data-columns={columns} disabled>
+        <fieldset className="x-form-section-fields" data-columns={columns} data-label-side={side} disabled>
           {children}
         </fieldset>
       ) : (
-        <div className="x-form-section-fields" data-columns={columns}>
+        <div className="x-form-section-fields" data-columns={columns} data-label-side={side}>
           {children}
         </div>
       )}

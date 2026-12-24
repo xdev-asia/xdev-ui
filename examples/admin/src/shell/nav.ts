@@ -6,7 +6,8 @@ import { hrefFor, type Route } from "../router";
 
 /**
  * One menu tree, in react-antd-admin's order: Home, Access demo, Nested menus, Outside pages, Exception pages,
- * System, Personal center, About. Device preview, the showcase's own tool, sits just before About. Leaves link to a
+ * System, Personal center, About. Two screens of the showcase's own, Intake desk (a dense portal screen) and Device
+ * preview, sit just before About. Leaves link to a
  * page; branches open and close.
  */
 export interface NavNode {
@@ -117,6 +118,7 @@ export const NAV: NavNode[] = [
       { id: "settings", label: "nav.settings", icon: "sliders", href: hrefFor.settings(), current: is("settings") },
     ],
   },
+  { id: "intake", label: "nav.intake", icon: "keyboard", href: hrefFor.intake(), current: is("intake") },
   { id: "devices", label: "nav.devices", icon: "monitor", href: hrefFor.devices(), current: is("devices") },
   { id: "about", label: "nav.about", icon: "info", href: hrefFor.about(), current: is("about") },
 ];
