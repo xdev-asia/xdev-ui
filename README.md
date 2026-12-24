@@ -26,7 +26,7 @@ import { Button, TabStrip, BrandMark } from "@xdev-asia/ui";
 
 | export | content |
 |---|---|
-| `@xdev-asia/ui` | 133 components, `ICONS`, `ICON_NAMES`, prop types |
+| `@xdev-asia/ui` | 135 components, `ICONS`, `ICON_NAMES`, prop types |
 | `@xdev-asia/ui/image` | `ImageCropper`, `ImageField` and crop helpers; needs the optional peer `react-easy-crop` |
 | `@xdev-asia/ui/styles.css` | tokens + component CSS |
 | `@xdev-asia/ui/styles.layered.css` | the same stylesheet inside `@layer xdev`. With Tailwind v4 import it instead of `styles.css` and declare the order first, `@layer theme, base, xdev, components, utilities;`, so Tailwind utilities win over component classes |
@@ -80,7 +80,7 @@ claude mcp add xdev-ui -- npx -y --package=@xdev-asia/ui xdev-ui-mcp
 
 | tool | returns |
 |---|---|
-| `xdevui_list_components` | 133 components by group, with summary |
+| `xdevui_list_components` | 135 components by group, with summary |
 | `xdevui_get_component` | README rules, exported prop types, CSS classes, import line |
 | `xdevui_search_tokens` | tokens by name, usage or category, with dark/light values |
 | `xdevui_get_guidelines` | setup, voice, visual foundations, iconography, layout, data and forms, agent skills, brand |
@@ -119,10 +119,13 @@ corepack pnpm test       # SSR smoke test + MCP smoke test over dist
 
 ```bash
 corepack pnpm example:admin        # http://localhost:5174
-corepack pnpm build:demo           # dist-demo, with the console in dist-demo/showcase/admin
+corepack pnpm example:portal       # http://localhost:5175
+corepack pnpm build:demo           # dist-demo, with both in dist-demo/showcase/
 ```
 
-Sign in with `admin@example.com` / `admin-demo` (owner) or `viewer@example.com` / `viewer-demo`. `test/app-rules.test.ts` runs the rules audit on it.
+Sign in with `admin@example.com` / `admin-demo` (owner) or `viewer@example.com` / `viewer-demo`. `test/app-rules.test.ts` runs the rules audit on both.
+
+`examples/portal` is a dense workstation app for people who work in it all day, in en and vi: a queue, a repair record, the payment and the approval of a discount, connected through one store, so completing a repair opens its payment and an approval unlocks it. Open functions are tabs that keep what was typed. Published at `/showcase/portal/`; no sign-in, and the sample clock stands still.
 
 ## Release (automatic)
 

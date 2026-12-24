@@ -1,0 +1,68 @@
+/* Layout of the desk only: every colour, size and control comes from the library. */
+.desk-tabs { margin: calc(-1 * var(--x-shell-pad)) calc(-1 * var(--x-shell-pad)) var(--x-shell-pad); padding-inline: var(--x-space-2); background: var(--bg-2); }
+.desk-view:not([hidden]) { display: contents; }
+.desk-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--x-shell-pad); align-content: start; }
+.desk-page > .x-actionbar { margin-block-end: 0; }
+.desk-page .x-card { max-width: none; }
+.desk-page .x-form-section + .x-form-section { margin-block-start: 0; }
+.desk-brand { font: var(--type-control); }
+.desk-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--x-shell-pad); align-content: start; min-width: 0; }
+.desk-panel { padding: var(--x-panel-pad); border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--bg-1); }
+.desk-muted { color: var(--text-2); font: var(--type-status); }
+.desk-pad { margin: 0; padding: var(--x-panel-pad); }
+.desk-end { margin-inline-start: auto; }
+.desk-num { font-variant-numeric: tabular-nums; }
+.desk-error { margin: var(--x-space-1) 0 0; color: var(--x-color-danger); font: var(--type-status); }
+
+.desk-filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--x-space-2) var(--x-space-3); }
+.desk-filters-search { flex: 1 1 16rem; max-width: 24rem; }
+.desk-chips { display: flex; flex-wrap: wrap; gap: var(--x-space-2); }
+.desk-name { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--x-space-1) var(--x-space-2); }
+.desk-page a:not([class]) { color: var(--x-color-ink); text-underline-offset: 0.125rem; }
+.desk-pick { min-height: 1.5rem; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.desk-pick:focus-visible { outline: 2px solid var(--x-color-signal); outline-offset: 2px; }
+
+.desk-none { display: grid; place-items: center; min-height: 20rem; padding: var(--x-space-6) var(--x-panel-pad); border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--bg-1); }
+.desk-none-finder { width: min(22rem, 100%); text-align: start; }
+
+.desk-record, .desk-billing, .desk-review { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--x-shell-pad); align-items: start; min-width: 0; }
+.desk-add { display: flex; flex-wrap: wrap; align-items: center; gap: var(--x-space-2) var(--x-space-4); padding: var(--x-space-2) var(--x-panel-pad); border-block-end: 1px solid var(--line); }
+.desk-add > .x-combobox { flex: 0 1 26rem; }
+.desk-undo { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--x-space-2); color: var(--text-2); font: var(--type-status); }
+.desk-quantity { width: 5rem; margin-inline-start: auto; }
+.desk-quantity input { text-align: end; }
+.desk-choice:focus { outline: 0; }
+.desk-choice:focus-visible { outline: 2px solid var(--x-color-signal); outline-offset: 2px; }
+.desk-total { font: var(--type-label); font-variant-numeric: tabular-nums; }
+.desk-total strong { margin-inline-start: var(--x-space-2); font: var(--type-body); font-weight: 600; }
+
+.desk-sums dl { display: grid; gap: var(--x-space-2); margin: 0; }
+.desk-sums dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: var(--x-space-4); }
+.desk-sums dt { color: var(--text-2); font: var(--type-label); }
+.desk-sums dd { margin: 0; font: var(--type-body); font-variant-numeric: tabular-nums; }
+.desk-sums-total { padding-block-start: var(--x-space-2); border-block-start: 1px solid var(--line); }
+.desk-sums-total dd { font: var(--type-page-title); font-variant-numeric: tabular-nums; }
+
+.desk-list { display: grid; margin: 0; padding: var(--x-space-1); list-style: none; }
+.desk-wrap { white-space: normal; overflow-wrap: anywhere; }
+.desk-subhead { margin: 0; padding: var(--x-space-3) var(--x-panel-pad) var(--x-space-1); color: var(--text-2); font: var(--type-label); }
+
+@media (min-width: 1024px) {
+  .desk-record { grid-template-columns: 13.75rem minmax(0, 1fr) 16rem; }
+  .desk-billing { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 20rem; align-items: stretch; }
+  .desk-review { grid-template-columns: 20rem minmax(0, 1fr); }
+}
+/* On a desktop window the page does not scroll: the forms keep their height and the table takes what is left, so the
+   commands, the totals and the column names stay in view. */
+@media (min-width: 1024px) and (min-height: 600px) {
+  .x-shell-main:has(.desk-page) { display: flex; flex-direction: column; }
+  .desk-tabs { flex: none; }
+  .desk-page { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+  .desk-record, .desk-review { flex: 1; grid-template-rows: minmax(0, 1fr); min-height: 0; }
+  .desk-record-main, .desk-detail { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+  .desk-fill { display: flex; flex: 1; flex-direction: column; min-height: 11.5rem; }
+  .desk-fill > .x-card-body { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+  .desk-requests { height: 100%; }
+  .desk-scroll { flex: 1; min-height: 0; overflow: auto; }
+  .desk-none { flex: 1; }
+}

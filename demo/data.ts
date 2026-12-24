@@ -6,7 +6,10 @@ declare const __STORY_TITLES__: Record<string, string>;
 export const REPO = "https://github.com/xdev-asia/xdev-ui";
 
 /** Whole apps built from the library with sample data, published under /showcase/<id>/. */
-export const SHOWCASES = [{ id: "admin", name: "Admin console", href: "./showcase/admin/" }];
+export const SHOWCASES = [
+  { id: "admin", name: "Admin console", href: "./showcase/admin/" },
+  { id: "portal", name: "Service desk portal", href: "./showcase/portal/" },
+];
 
 export interface Comp {
   name: string;

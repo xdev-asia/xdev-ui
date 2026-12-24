@@ -17,6 +17,7 @@ import "./home.css";
 
 const SB = "./storybook/";
 const CONSOLE = SHOWCASES[0]?.href ?? "./showcase/admin/";
+const PORTAL = SHOWCASES[1]?.href ?? "./showcase/portal/";
 const DEVICE_PREVIEW = `${CONSOLE}#/devices`;
 const CONSOLE_CODE = `${REPO}/tree/main/examples/admin`;
 const MAIN_ACTION = "Get xdev-ui";
@@ -427,7 +428,7 @@ function Console() {
         <div className="hp-head section-head">
           <h2 id="hp-console-h">A full admin console built from the kit</h2>
           <p className="hp-sub">
-            Users, roles, menus, an audit log and settings, rebuilt after react-antd-admin with no components of its own. <a className="hp-text-link" href={CONSOLE_CODE}>Read the console code</a>
+            Users, roles, menus, an audit log and settings, rebuilt after react-antd-admin with no components of its own. <a className="hp-text-link" href={CONSOLE_CODE}>Read the console code</a>, or open the <a className="hp-text-link" href={PORTAL}>service desk portal</a>: a dense queue, record, payment and approval that work together.
           </p>
         </div>
         <a className="hp-app-frame frame" data-ui href={CONSOLE} aria-label="See the admin demo: the dashboard of Acme console">
@@ -817,6 +818,7 @@ function Closing({ onSearch }: { onSearch: () => void }) {
               <p className="hp-label">Docs</p>
               <a className="hp-link" href={SB}>Storybook</a>
               <a className="hp-link" href={CONSOLE}>Admin demo</a>
+              <a className="hp-link" href={PORTAL}>Portal demo</a>
               <a className="hp-link" href={DEVICE_PREVIEW}>Device preview</a>
               <button type="button" className="hp-link" onClick={onSearch}>Search components</button>
             </nav>

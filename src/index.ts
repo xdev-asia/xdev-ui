@@ -116,6 +116,8 @@ export * from "./components/BoardColumn/BoardColumn";
 export * from "./components/BoardCard/BoardCard";
 export * from "./components/DescriptionList/DescriptionList";
 export * from "./components/StatTile/StatTile";
+export * from "./components/RecordHeader/RecordHeader";
+export * from "./components/ColumnMenu/ColumnMenu";
 export * from "./components/DataTable/DataTable";
 export * from "./components/DataTable/table-helpers";
 export * from "./components/DataTable/table-reorder";

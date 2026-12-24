@@ -72,3 +72,24 @@ export const Creatable: Story = {
     );
   },
 };
+
+/** Options told apart by code, price and stock: the list is a table wider than the box. Typing searches every column. */
+export const Columns: Story = {
+  render: () => {
+    const [value, setValue] = useState<string | null>(null);
+    return (
+      <Combobox
+        label="Part"
+        placeholder="Code or name"
+        value={value}
+        onChange={setValue}
+        columns={[{ key: "code", header: "Code", mono: true }, { key: "label", header: "Name" }, { key: "unit", header: "Unit" }, { key: "price", header: "Price", align: "end" }, { key: "stock", header: "In stock", align: "end" }]}
+        options={[
+          { value: "p1", label: "Charging port, USB-C", cells: { code: "SP-014", unit: "piece", price: "120,000", stock: 14 } },
+          { value: "p2", label: "Battery, 58 Wh", cells: { code: "SP-020", unit: "piece", price: "890,000", stock: 3 } },
+          { value: "p3", label: "Thermal paste", cells: { code: "SP-031", unit: "gram", price: "15,000", stock: 0 }, disabled: true },
+        ]}
+      />
+    );
+  },
+};

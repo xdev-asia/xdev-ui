@@ -217,7 +217,7 @@ The library targets WCAG 2.2 level AA on macOS, Windows and Linux. The `xdev-ui-
 | Overlays | Menu, Dialog, ConfirmDialog, CommandPalette, PaletteTrigger, Popover, Tooltip, Coachmark, MenuButton, FormDialog, Drawer, AttentionInbox |
 | Brand | BrandMark, Icon, FileIcon |
 | Layout | AppShell, ShellTitle, SiteShell, AuthShell, PageHeader, FormSection, ThemeEditor, Board, BoardColumn, BoardCard, SaveBar, Container, Stack, Grid, SessionBar, ApprovalBar, Composer, LaunchCard, SettingsShell |
-| Data | DescriptionList, StatTile, DataTable, Table, Pagination, FacetFilter, BulkBar, SortableList, ResourceSchedule |
+| Data | RecordHeader, DescriptionList, StatTile, DataTable, ColumnMenu, Table, Pagination, FacetFilter, BulkBar, SortableList, ResourceSchedule |
 | Image (`@xdev-asia/ui/image`, peer `react-easy-crop`) | ImageCropper, ImageField |
 
 Each component folder has its rules in `README.md`; props are the exported `*Props` types.

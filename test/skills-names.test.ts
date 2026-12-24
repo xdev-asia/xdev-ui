@@ -27,7 +27,7 @@ const CLI_FLAGS = new Set(["i18n", "manifest", "contrast", "claude", "codex", "c
 const REACT = new Set(["Fragment", "StrictMode", "Suspense", "Profiler"]);
 const DOM_PROPS = new Set([
   "key", "ref", "id", "className", "style", "role", "tabIndex", "title", "lang", "hidden", "children",
-  "href", "target", "rel", "type", "name", "value", "defaultValue", "checked", "defaultChecked", "disabled", "placeholder", "required",
+  "href", "target", "rel", "type", "name", "value", "defaultValue", "checked", "defaultChecked", "disabled", "placeholder", "required", "rows",
   "autoComplete", "autoFocus", "readOnly", "min", "max", "step", "maxLength", "minLength", "pattern", "htmlFor", "form",
   "spellCheck", "inputMode", "autoCapitalize", "autoCorrect", "enterKeyHint", "translate", "referrerPolicy", "loading",
   "onClick", "onChange", "onInput", "onSubmit", "onKeyDown", "onKeyUp", "onBlur", "onFocus", "onMouseDown", "onMouseEnter", "onMouseLeave",
@@ -46,7 +46,7 @@ const skillDirs = existsSync(join(root, "skills")) ? readdirSync(join(root, "ski
 const mdFiles = walk(join(root, "skills"), (p) => p.endsWith(".md"));
 const sourceFiles = [
   ...skillDirs.flatMap((d) => walk(join(d, "templates"), (p) => /[\\/]src[\\/].*\.(ts|tsx|css)$/.test(p) && !/\.test\.tsx?$/.test(p))),
-  ...walk(join(root, "examples/admin/src"), (p) => /\.(ts|tsx|css)$/.test(p) && !/\.test\.tsx?$/.test(p)),
+  ...["examples/admin/src", "examples/portal/src"].flatMap((d) => walk(join(root, d), (p) => /\.(ts|tsx|css)$/.test(p) && !/\.test\.tsx?$/.test(p))),
 ];
 
 interface Chunk {

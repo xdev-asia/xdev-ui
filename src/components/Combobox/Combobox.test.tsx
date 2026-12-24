@@ -252,3 +252,28 @@ describe("Combobox", () => {
     expect(vi_).not.toContain("Remove");
   });
 });
+
+describe("columns", () => {
+  const parts: Opt[] = [{ value: "p1", label: "Cable", cells: { code: "SP-014", price: 120000 } }, { value: "p2", label: "Pin", cells: { code: "SP-020" } }];
+  const columns = [{ key: "code", header: "Code", mono: true }, { key: "label", header: "Name" }, { key: "price", header: "Price", align: "end" as const }];
+  it("searches the text and numbers of the cells as well as the label", () => {
+    expect(comboboxRows(parts, "sp-014").map((r) => r.id)).toEqual(["p1"]);
+    expect(comboboxRows(parts, "1200").map((r) => r.id)).toEqual(["p1"]);
+    expect(comboboxRows(parts, "pin").map((r) => r.id)).toEqual(["p2"]);
+  });
+  it("keeps the header out of the listbox's tree and names each cell instead", () => {
+    const html = renderToStaticMarkup(<Combobox label="Part" options={parts} columns={columns} value={null} onChange={() => {}} defaultOpen listAlign="end" />);
+    expect(html).toContain('<div class="x-combobox-head" aria-hidden="true">');
+    expect(html).toContain("--x-combobox-cols:max-content minmax(12ch, 1fr) max-content");
+    expect(html).toContain('data-align="end"');
+    expect(html).toContain('<span class="x-combobox-cell-name">Code </span>SP-014');
+    expect(html).not.toContain('<span class="x-combobox-cell-name">Name </span>');
+    // A missing value stays an empty cell, so the grid keeps its columns.
+    expect(html.match(/x-combobox-cell[ "]/g)).toHaveLength(6);
+  });
+  it("is unchanged without columns", () => {
+    const html = renderToStaticMarkup(<Combobox label="Part" options={parts} value={null} onChange={() => {}} defaultOpen />);
+    expect(html).not.toContain("x-combobox-head");
+    expect(html).toContain('<span class="x-list-row-title">Cable</span>');
+  });
+});

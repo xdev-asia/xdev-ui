@@ -322,6 +322,26 @@
 .x-combobox-option[data-disabled] { cursor: default; }
 .x-combobox-check { width: 14px; }
 .x-combobox-check svg { width: 14px; height: 14px; }
+/* `columns`: the list is a table on one grid; the check mark has the first track. */
+.x-combobox-list[data-columns]:not([hidden]) { display: grid; grid-template-columns: 14px var(--x-combobox-cols, minmax(0, 1fr)); align-content: start; column-gap: var(--x-space-3); inset-inline-end: auto; width: max-content; min-width: 100%; max-width: min(720px, calc(100vw - var(--x-space-8))); max-height: 300px; box-sizing: border-box; padding-block-start: 0; }
+.x-combobox-list[data-columns][data-align="end"] { inset-inline: auto 0; }
+/* One gap on every level: a subgrid with its own gap moves the lines of its columns. */
+.x-combobox-list[data-columns] :is(.x-combobox-head, .x-combobox-option, .x-combobox-option > .x-list-row-main) { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; column-gap: var(--x-space-3); }
+.x-combobox-list[data-columns] .x-combobox-option[data-create] .x-list-row-text { grid-column: 2 / -1; }
+.x-combobox-head { position: sticky; top: 0; z-index: var(--x-z-raised); margin-inline: calc(-1 * var(--x-space-1)); padding: var(--x-space-2) calc(var(--x-space-2) + var(--x-space-1)); border-block-end: 1px solid var(--line); background: var(--bg-2); color: var(--text-2); font: var(--type-label); }
+.x-combobox-cell { min-width: 0; overflow-wrap: anywhere; font-size: 13px; font-variant-numeric: tabular-nums; }
+.x-combobox-cell.ws-mono { font: var(--type-mono); }
+:is(.x-combobox-cell, .x-combobox-head > span)[data-align="end"] { text-align: end; }
+.x-combobox-cell-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 639.98px) {
+  .x-combobox-list[data-columns]:not([hidden]) { display: flex; width: auto; inset-inline: 0; }
+  .x-combobox-list[data-columns] .x-combobox-head { display: none; }
+  .x-combobox-list[data-columns] :is(.x-combobox-option, .x-combobox-option > .x-list-row-main) { display: flex; flex-wrap: wrap; gap: 0 var(--x-space-3); }
+  .x-combobox-list[data-columns] .x-combobox-option > .x-list-row-main { flex: 1; padding-block: var(--x-space-1); }
+  .x-combobox-list[data-columns] .x-combobox-check { position: absolute; inset-inline-end: var(--x-space-2); }
+  .x-combobox-cell[data-key="label"] { order: -1; flex: 1 0 100%; font-weight: 600; }
+  .x-combobox-cell-name { position: static; width: auto; height: auto; clip-path: none; color: var(--text-2); font: var(--type-status); }
+}
 .x-combobox-status { font-size: 12px; color: var(--text-2); }
 .x-combobox-status:empty { display: none; }
 /* The box and its popup list; the list opens under the box, above the status and the hint or error line. */

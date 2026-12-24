@@ -973,6 +973,14 @@ export const previews: Record<string, { style: React.CSSProperties; render: (X: 
       h(X.StatTile, { label: "Storage", value: "82 GB" }, h(X.Meter, { value: 82, warnAt: 80, label: "Used" })),
       h(X.StatTile, { label: "Sign-ins", value: "0", loading: true })),
   },
+  "RecordHeader": {
+    style: {"padding": "16px", "width": "640px", "maxWidth": "100%"},
+    render: (X, h) => h(X.RecordHeader, { name: "Nguyễn Hữu Phước", code: "C-000412", avatar: true, facts: [{ term: "Phone", value: "0900 000 412" }, { term: "Device", value: "Laptop, 14 inch" }], alerts: h(X.Badge, { tone: "danger" }, "Credit hold") }),
+  },
+  "ColumnMenu": {
+    style: {"padding": "16px", "minHeight": "220px"},
+    render: (X, h) => h(X.ColumnMenu, { portal: false, defaultOpen: true, placement: "bottom-start", hidden: new Set(["phone"]), onHiddenChange() {}, onReset() {}, columns: [{ key: "code", label: "Code", required: true }, { key: "phone", label: "Phone" }, { key: "due", label: "Due" }] }),
+  },
   "DataTable": {
     style: {"padding": "16px", "width": "520px", "maxWidth": "100%"},
     render: (X, h) => h(X.DataTable, { caption: "Users", rowKey: (r) => r.id, rowLabel: (r) => r.name, sort: { key: "name", dir: "asc" }, selected: new Set(["2"]), onSelectedChange() {},

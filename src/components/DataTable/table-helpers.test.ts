@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nextTableSort, paginateRows, sortTableRows, tableSortFromParam, tableSortToParam } from "./table-helpers";
+import { filterTableRows, nextTableSort, paginateRows, sortTableRows, tableSortFromParam, tableSortToParam } from "./table-helpers";
 
 describe("nextTableSort", () => {
   it("cycles asc, desc, off", () => {
@@ -73,5 +73,21 @@ describe("tableSortToParam and tableSortFromParam", () => {
     expect(tableSortFromParam("a b:asc")).toBeNull();
     expect(tableSortFromParam("email:asc", ["name", "points"])).toBeNull();
     expect(tableSortFromParam("points:asc", ["name", "points"])).toEqual({ key: "points", dir: "asc" });
+  });
+});
+
+describe("filterTableRows", () => {
+  const rows = [{ name: "Đà Nẵng", state: "open", n: 12 }, { name: "Hà Nội", state: "done", n: 120 }];
+  const columns = [{ key: "name", filter: "text" as const }, { key: "state", filter: [{ value: "open", label: "Open" }] }, { key: "n", filter: "text" as const }, { key: "plain" }];
+  const value = (r: (typeof rows)[number], k: string): string | number => r[k as keyof typeof r] ?? "";
+  const names = (f: Record<string, string>): string[] => filterTableRows(rows, columns, f, value).map((r) => r.name);
+  it("matches text without diacritics and choices exactly, all at once", () => {
+    expect(names({ name: " da nang " })).toEqual(["Đà Nẵng"]);
+    expect(names({ n: "12" })).toEqual(["Đà Nẵng", "Hà Nội"]);
+    expect(names({ state: "ope" })).toEqual([]);
+    expect(names({ n: "12", state: "open" })).toEqual(["Đà Nẵng"]);
+  });
+  it("ignores empty filters and columns that have none", () => {
+    expect(names({ name: "  ", plain: "x", other: "y" })).toHaveLength(2);
   });
 });

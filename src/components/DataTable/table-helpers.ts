@@ -1,4 +1,5 @@
-import type { TableSort } from "./DataTable";
+import { foldText } from "../../internal/text";
+import type { DataTableColumn, TableSort } from "./DataTable";
 
 /** Click on a sortable header: a new column starts asc; the same column goes asc, desc, off (null). */
 export function nextTableSort(current: TableSort | null | undefined, key: string): TableSort | null {
@@ -19,6 +20,25 @@ export function sortTableRows<Row>(rows: Row[], sort: TableSort | null | undefin
     .map((row, index) => ({ row, index, v: value(row, sort.key) }))
     .sort((a, b) => sign * compare(a.v, b.v) || a.index - b.index)
     .map((x) => x.row);
+}
+
+/**
+ * Rows that pass every column filter: a "text" filter is a contains match that ignores case and diacritics, a choice
+ * must be equal. `value(row, key)` gives what the column shows. Filters of unknown columns are left out.
+ */
+export function filterTableRows<Row>(
+  rows: Row[],
+  columns: readonly Pick<DataTableColumn<Row>, "key" | "filter">[],
+  filters: Readonly<Record<string, string>>,
+  value: (row: Row, key: string) => string | number,
+): Row[] {
+  const tests = columns.flatMap((c) => {
+    const text = (filters[c.key] ?? "").trim();
+    if (!text || !c.filter) return [];
+    const folded = foldText(text);
+    return [c.filter === "text" ? (row: Row) => foldText(String(value(row, c.key))).includes(folded) : (row: Row) => String(value(row, c.key)) === text];
+  });
+  return tests.length ? rows.filter((row) => tests.every((t) => t(row))) : [...rows];
 }
 
 /** Rows of a 1-based page. The page is clamped into range; a page size below 1 counts as 1. */
