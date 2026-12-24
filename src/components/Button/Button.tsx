@@ -128,7 +128,8 @@ export function Button(props: ButtonProps | ButtonLinkProps): JSX.Element {
       className={cls}
       data-size={dataSize}
       {...rest}
-      disabled={disabled || busy}
+      // A busy button with `aria-disabled` stays focusable, so the keyboard keeps its place (ActionBar).
+      disabled={disabled || (busy && rest["aria-disabled"] !== true)}
       aria-busy={busy ? true : undefined}
       onClick={busy ? undefined : onClick}
     >

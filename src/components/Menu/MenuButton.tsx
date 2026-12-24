@@ -25,12 +25,16 @@ export interface MenuButtonProps {
   /** Renders `href` items through the app's link component (a Next.js `Link`). */
   renderLink?: MenuProps["renderLink"];
   disabled?: boolean;
+  /** Off, but still focusable (`aria-disabled`): the menu does not open. For toolbars, where focus must not be lost. */
+  unavailable?: boolean;
   /** Render the menu into `document.body` (position: fixed, flips above when there is no room below). Default true. */
   portal?: boolean;
   /** The trigger shows this person's avatar instead of an icon or text (AccountMenu); `label` names it. */
   avatar?: { name: string; src?: string | null };
   /** Non-interactive block at the top of the menu, passed to `Menu`. */
   header?: ReactNode;
+  /** Id of a text that describes the trigger; `Tooltip` sets it. */
+  "aria-describedby"?: string;
   className?: string;
 }
 
@@ -46,9 +50,11 @@ export function MenuButton({
   menuLabel,
   renderLink,
   disabled,
+  unavailable,
   portal = true,
   avatar,
   header,
+  "aria-describedby": describedBy,
   className,
 }: MenuButtonProps): JSX.Element {
   const id = useId();
@@ -97,11 +103,12 @@ export function MenuButton({
 
   const onTriggerKey = (e: KeyboardEvent<HTMLButtonElement>): void => {
     const where = menuTriggerKey(e.key);
-    if (!where || disabled) return;
+    if (!where || disabled || unavailable) return;
     e.preventDefault();
     openAt(where);
   };
   const onTriggerClick = (): void => {
+    if (unavailable) return;
     if (open) close(false);
     else openAt("first");
   };
@@ -134,10 +141,12 @@ export function MenuButton({
 
   const aria = {
     id: triggerId,
+    "aria-describedby": describedBy,
     "aria-haspopup": "menu" as const,
     "aria-expanded": open,
     "aria-controls": open ? menuId : undefined,
     disabled,
+    "aria-disabled": unavailable ? true : undefined,
     onKeyDown: onTriggerKey,
     onClick: onTriggerClick,
   };

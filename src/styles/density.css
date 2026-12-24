@@ -1,0 +1,61 @@
+/* ---------- Density and portal fields (opt-in) ----------
+   data-density="compact": sizes for screens people work in all day. The values are tokens (tokens.json, "density").
+   Touch pointers are left out, so the 44px hit areas in responsive.css hold. */
+@media not all and (pointer: coarse) {
+  [data-density="compact"] :is(.btn, .btn-secondary, .btn-danger, .btn-ghost):not([data-size="sm"]) {
+    box-sizing: border-box;
+    min-height: var(--x-control-h);
+    padding: 0 var(--x-space-2);
+    border-radius: var(--radius-m);
+  }
+  [data-density="compact"] .btn:not([data-size="sm"]) { padding-inline: var(--x-space-3); }
+  [data-density="compact"] .ws-icon-btn:not([data-size], .x-combobox-clear, .ws-tag-remove) { width: var(--x-control-h); height: var(--x-control-h); }
+  [data-density="compact"] .ws-field input:not([type="checkbox"], [type="radio"], [type="file"]) { height: var(--x-control-h); box-sizing: border-box; }
+  [data-density="compact"] .x-field-control { height: var(--x-control-h); box-sizing: border-box; }
+  [data-density="compact"] .ws-field .x-field-control input { height: auto; }
+  [data-density="compact"] .lang-select:not([data-size="sm"], [multiple]) { height: var(--x-control-h); min-height: var(--x-control-h); }
+  [data-density="compact"] .x-combobox-box { box-sizing: border-box; min-height: var(--x-control-h); padding-block: 0; }
+  [data-density="compact"] .search-input { height: var(--x-control-h); min-height: var(--x-control-h); }
+  [data-density="compact"] .segmented { padding: 1px; border-radius: var(--radius-m); }
+  [data-density="compact"] .segmented button { min-height: 24px; border-radius: var(--radius-s); }
+  [data-density="compact"] .x-table :is(th, td) { height: var(--x-row-h); padding: var(--x-space-1) var(--x-space-2); box-sizing: border-box; }
+  [data-density="compact"] .x-table :is(th, td):where(:first-child:not(.x-table-empty)) { padding-inline-start: var(--x-panel-pad); }
+  [data-density="compact"] .x-table .x-table-empty { height: auto; padding: var(--x-space-6) var(--x-space-4); }
+}
+/* A 44px control needs a taller top bar. */
+@media (pointer: coarse) {
+  [data-density="compact"] { --h-header: 48px; }
+}
+[data-density="compact"] :is(.lang-select:not([data-size="sm"]), .x-combobox-box, .search-input) { border-radius: var(--radius-m); }
+[data-density="compact"] .lang-select { font-weight: 400; }
+@media not all and (pointer: coarse) {
+  [data-density="compact"] .lang-select:not([data-size="sm"]) { font-size: 13px; }
+}
+[data-density="compact"] .x-table { font-size: 13px; }
+[data-density="compact"] .x-table thead th { background: var(--bg-3); color: var(--text-1); }
+[data-density="compact"] .x-form-section:not([data-layout="aside"]), [data-density="compact"] .x-form-section-body { padding: var(--x-panel-pad); }
+[data-density="compact"] .x-form-section + .x-form-section { margin-top: var(--x-shell-pad); }
+[data-density="compact"] :is(.x-stack, .x-grid) > .x-form-section + .x-form-section { margin-top: 0; } /* the gap spaces them */
+[data-density="compact"] .x-form-section-head { margin-bottom: var(--x-form-gap); }
+[data-density="compact"] .x-form-section-title { font-size: 14px; }
+[data-density="compact"] .x-form-section-fields { gap: var(--x-form-gap) var(--x-space-4); }
+[data-density="compact"] .x-card-head { padding: var(--x-space-2) var(--x-panel-pad); }
+[data-density="compact"] .x-card-body:not([data-flush]) { padding: var(--x-panel-pad); }
+[data-density="compact"] .x-page-header { margin-bottom: var(--x-space-3); }
+[data-density="compact"] .x-pagination { margin: 0; padding: var(--x-space-1) var(--x-panel-pad); }
+
+/* Field looks in compact: a value to read has no box, so it is never taken for a disabled one. */
+[data-density="compact"] .ws-field:not([data-invalid]) :is(input, .kit-textarea)[readonly]:not(:disabled) { padding-inline: 0; border-color: transparent; background: transparent; }
+[data-density="compact"] :is(.ws-field:not([data-invalid]) .x-field-control:has(> input[readonly]:not(:disabled)), .x-combobox[data-readonly]:not([data-invalid]) .x-combobox-box) { padding-inline: 0; border-color: transparent; background: transparent; }
+
+/* data-ground="portal": the page is grey, so panels and fields are white and only a disabled field is grey. */
+[data-ground="portal"] :is(.x-card, .x-combobox-box, .search-input) { background: var(--bg-1); }
+[data-ground="portal"] .lang-select { background-color: var(--bg-1); }
+[data-ground="portal"] :is(.ws-field input, .x-field-control, .kit-textarea) { background: var(--bg-1); }
+[data-ground="portal"] :is(.ws-field .x-field-control input, .ws-field input[readonly]:not(:disabled)) { background: transparent; }
+/* The tint repeats the asterisk while a required field is empty or not valid yet; it never stands alone. With content at
+   the end of the field the wrapper is the box. */
+[data-ground="portal"] .ws-field:not([data-invalid]) .x-field-control:has(> input:required:invalid) { background-color: var(--x-field-required-bg); }
+[data-ground="portal"] .x-field-control:has(> input:disabled) { background-color: var(--bg-3); }
+[data-ground="portal"] .ws-field:not([data-invalid]) :is(input, .kit-textarea, .lang-select):required:invalid { background-color: var(--x-field-required-bg); }
+[data-ground="portal"] :is(.ws-field input, .kit-textarea, .lang-select):disabled { background-color: var(--bg-3); color: var(--text-2); opacity: 1; }

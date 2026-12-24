@@ -73,7 +73,7 @@
 
 /* DataTable `stack`: below a 480px container each row reads as a card of "label: value" lines. */
 @container (max-width: 480px) {
-  .x-table-wrap[data-stack] :is(.x-table, tbody, tr, td) { display: block; }
+  .x-table-wrap[data-stack] :is(.x-table, tbody, tr, td) { display: block; height: auto; }
   .x-table-wrap[data-stack] thead tr { display: flex; align-items: center; gap: var(--x-space-2); }
   .x-table-wrap[data-stack] thead th { border-bottom: 1px solid var(--line); }
   .x-table-wrap[data-stack] thead th:not(.x-table-check) {

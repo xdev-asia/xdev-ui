@@ -31,7 +31,7 @@
   background: var(--bg-1);
 }
 /* A themed sidebar (sideTheme) resets the colour it would otherwise inherit, computed, from the page's theme. */
-.x-shell-side[data-theme] { color: var(--text-1); }
+.x-shell-side[data-theme], .x-shell-top[data-theme] { color: var(--text-1); }
 .x-shell-brand { display: flex; align-items: center; gap: var(--x-space-2); height: var(--h-header); padding: 0 var(--x-space-4); border-bottom: 1px solid var(--line); box-sizing: border-box; font-weight: 700; }
 .x-shell-nav { flex: 1; min-height: 0; overflow-y: auto; }
 .x-shell-nav .settings-nav { width: auto; border-right: 0; }
@@ -44,7 +44,7 @@
 .x-shell[data-titled] .x-shell-actions .ws-icon-btn { width: calc(var(--x-space-8) + var(--x-space-2)); height: calc(var(--x-space-8) + var(--x-space-2)); border-radius: var(--radius-l); }
 .x-shell[data-titled] .x-shell-actions .ws-icon-btn svg { width: 20px; height: 20px; }
 .x-shell-actions .x-theme-toggle, .x-shell[data-titled] .x-shell-actions .x-theme-toggle { border-radius: 50%; }
-.x-shell-main { position: relative; flex: 1; min-height: 0; overflow: auto; padding: var(--x-space-6); }
+.x-shell-main { position: relative; flex: 1; min-height: 0; overflow: auto; padding: var(--x-shell-pad, var(--x-space-6)); }
 .x-shell-main:focus:not(:focus-visible) { outline: none; }
 .x-shell-menu { display: none; }
 .x-shell-collapse { flex: none; }
@@ -149,6 +149,7 @@
    the content read as one. A rule fades in once the page scrolls, so content does not slide under the
    title unmarked. Without scroll-driven animations the bar simply stays ruleless. */
 .x-shell[data-titled] .x-shell-top { background: var(--bg-0); border-bottom-color: transparent; }
+.x-shell[data-titled] .x-shell-top[data-theme] { background: var(--bg-1); } /* its own theme: not the page's surface */
 @supports (animation-timeline: scroll()) {
   .x-shell[data-titled] .x-shell-col { timeline-scope: --x-shell-scroll; }
   .x-shell[data-titled] .x-shell-main { scroll-timeline: --x-shell-scroll block; }
@@ -230,7 +231,7 @@
     padding: 0;
     background: color-mix(in srgb, var(--bg-0) 70%, transparent);
   }
-  .x-shell-main { padding: var(--x-space-4); }
+  .x-shell-main { padding: var(--x-shell-pad, var(--x-space-4)); }
   .x-shell-bottom { display: block; flex: none; }
   .x-shell[data-bottom-nav] .x-shell-toasts { bottom: calc(60px + var(--x-space-4)); }
   .x-shell-toasts { left: var(--x-space-4); }
@@ -252,6 +253,56 @@
 .x-page-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--x-space-2); }
 @container (max-width: 480px) { .x-page-actions { justify-content: flex-start; width: 100%; } }
 
+/* ActionBar (.x-actionbar): feature commands at the start, record commands at the end. Commands that do not fit stay in
+   the row, out of flow and hidden, so their width can still be read; the "More" menu lists them. */
+.x-actionbar {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  overflow-x: clip; /* hidden commands and closed tips never make the page scroll sideways */
+  align-items: center;
+  gap: var(--x-space-2) var(--x-space-4);
+  padding: var(--x-space-2) var(--x-space-3);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-1);
+  box-sizing: border-box;
+  min-width: 0;
+  color: var(--text-1);
+}
+.x-actionbar-start { display: flex; flex: 1 1 0; align-items: center; gap: var(--x-space-1); min-width: 44px; /* the "More" button; with less room the record commands take a second line */ }
+.x-actionbar-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--x-space-1); max-width: 100%; margin-inline-start: auto; }
+.x-actionbar-item { display: inline-flex; flex: none; align-items: center; }
+.x-actionbar-item[data-overflow] { position: absolute; inset-inline-start: 0; visibility: hidden; pointer-events: none; }
+.x-actionbar-item[data-danger] .btn-ghost { color: var(--x-color-danger); }
+.x-actionbar-item .btn-ghost[aria-pressed="true"] { border-color: var(--line-strong); background: var(--bg-3); }
+.x-actionbar-item .ws-icon-btn[aria-disabled="true"] { opacity: 0.6; cursor: default; }
+/* Tips open towards the middle of the bar, so one at an edge is not cut off. */
+.x-actionbar .x-tooltip { inset-inline-start: 0; inset-inline-end: auto; transform: none; }
+.x-actionbar-end .x-tooltip { inset-inline-start: auto; inset-inline-end: 0; }
+@media (forced-colors: active) {
+  .x-actionbar-item .btn-ghost[aria-pressed="true"] { border-color: Highlight; outline: 1px solid Highlight; }
+}
+/* First thing in AppShell's main: spans it edge to edge and stays in view while the page scrolls. */
+.x-actionbar[data-flush] {
+  position: sticky;
+  inset-block-start: calc(-1 * var(--x-shell-pad, var(--x-space-6)));
+  z-index: var(--x-z-sticky);
+  margin: calc(-1 * var(--x-shell-pad, var(--x-space-6)));
+  margin-block-end: var(--x-shell-pad, var(--x-space-6));
+}
+@media (max-width: 767.98px) /* below --x-bp-md */ {
+  .x-actionbar { padding-inline: var(--x-space-2); }
+  /* A tip can be wider than what is left beside its button: line it up with its group instead. */
+  .x-actionbar-start, .x-actionbar-end { position: relative; }
+  .x-actionbar .x-tooltip-anchor { position: static; }
+  .x-actionbar-end .x-icon { display: none; }
+  .x-actionbar[data-flush] {
+    inset-block-start: calc(-1 * var(--x-shell-pad, var(--x-space-4)));
+    margin: calc(-1 * var(--x-shell-pad, var(--x-space-4)));
+    margin-block-end: var(--x-shell-pad, var(--x-space-4));
+  }
+}
+
 /* FormSection (.x-form-section) */
 .x-form-section { container-type: inline-size; padding: var(--x-space-4); border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--bg-1); }
 .x-form-section + .x-form-section { margin-top: var(--x-space-4); }
@@ -262,7 +313,27 @@
 /* `disabled`: the fields sit in a native fieldset; drop its default frame so the layout does not change. */
 fieldset.x-form-section-fields { min-width: 0; margin: 0; padding: 0; border: 0; }
 .x-form-section-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--x-space-2); margin-top: var(--x-space-4); padding-top: var(--x-space-4); border-top: 1px solid var(--line); }
-@container (min-width: 481px) { .x-form-section-fields[data-columns="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (min-width: 481px) { .x-form-section-fields:is([data-columns="2"], [data-columns="3"], [data-columns="4"]):not([data-label-side="start"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (min-width: 721px) { .x-form-section-fields:is([data-columns="3"], [data-columns="4"]):not([data-label-side="start"]) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container (min-width: 961px) { .x-form-section-fields[data-columns="4"]:not([data-label-side="start"]) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* A label beside its control needs a wider column. */
+@container (min-width: 561px) { .x-form-section-fields[data-label-side="start"]:is([data-columns="2"], [data-columns="3"], [data-columns="4"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (min-width: 841px) { .x-form-section-fields[data-label-side="start"]:is([data-columns="3"], [data-columns="4"]) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container (min-width: 1121px) { .x-form-section-fields[data-label-side="start"][data-columns="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Labels in a column at the start of each field (labelSide="start"), once the fields are wide enough for both; the hint
+   or error stays under the control. A checkbox lines up with the controls. */
+@container (min-width: 361px) {
+  .x-form-section-fields[data-label-side="start"] > :is(.ws-field, .x-combobox) {
+    display: grid;
+    grid-template-columns: var(--x-label-w, 8rem) minmax(0, 1fr);
+    align-content: start;
+    gap: var(--x-space-1) var(--x-space-2);
+  }
+  .x-form-section-fields[data-label-side="start"] > :is(.ws-field, .x-combobox) > * { grid-column: 2; min-width: 0; }
+  .x-form-section-fields[data-label-side="start"] > :is(.ws-field, .x-combobox) > :is(label, .x-label, .x-field-label-row):not(.x-sr-only) { grid-column: 1; align-self: center; overflow-wrap: anywhere; }
+  .x-form-section-fields[data-label-side="start"] > .ws-field > .x-label:not(.x-sr-only):has(+ .kit-textarea) { align-self: start; padding-top: calc(var(--x-space-1) * 1.5); }
+  .x-form-section-fields[data-label-side="start"] > .ws-tick { margin-inline-start: calc(var(--x-label-w, 8rem) + var(--x-space-2)); }
+}
 .x-form-section-head-actions { display: flex; flex-wrap: wrap; gap: var(--x-space-2); margin-top: var(--x-space-3); }
 /* layout="aside": the section is only the query container; the fields box carries the frame and is the container for
    `columns`, so two columns follow the width of the fields, not of the whole row. */

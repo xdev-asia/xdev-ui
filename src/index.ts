@@ -98,6 +98,7 @@ export * from "./components/CommitGraph/graphLanes";
 export * from "./components/Disclosure/Disclosure";
 export * from "./components/SplitHandle/SplitHandle";
 export * from "./components/Toolbar/Toolbar";
+export * from "./components/ActionBar/ActionBar";
 export * from "./components/Popover/Popover";
 export * from "./components/Tooltip/Tooltip";
 export * from "./components/Coachmark/Coachmark";

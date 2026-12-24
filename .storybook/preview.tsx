@@ -7,15 +7,22 @@ const preview: Preview = {
   globalTypes: {
     ground: {
       description: "Colour ground (data-ground on <html>)",
-      toolbar: { title: "Ground", icon: "paintbrush", items: [{ value: "", title: "Default" }, { value: "navy", title: "Navy" }, { value: "ocean", title: "Ocean" }], dynamicTitle: true },
+      toolbar: { title: "Ground", icon: "paintbrush", items: [{ value: "", title: "Default" }, { value: "navy", title: "Navy" }, { value: "ocean", title: "Ocean" }, { value: "portal", title: "Portal" }], dynamicTitle: true },
+    },
+    density: {
+      description: "Density (data-density on <html>)",
+      toolbar: { title: "Density", icon: "component", items: [{ value: "", title: "Comfortable" }, { value: "compact", title: "Compact" }], dynamicTitle: true },
     },
   },
-  initialGlobals: { ground: "" },
+  initialGlobals: { ground: "", density: "" },
   decorators: [
     (Story, ctx) => {
       const ground = String(ctx.globals.ground ?? "");
       if (ground) document.documentElement.dataset.ground = ground;
       else delete document.documentElement.dataset.ground;
+      const density = String(ctx.globals.density ?? "");
+      if (density) document.documentElement.dataset.density = density;
+      else delete document.documentElement.dataset.density;
       return <Story />;
     },
     withThemeByDataAttribute({

@@ -58,6 +58,8 @@ export interface AppShellProps {
   navHidden?: boolean;
   /** Draws the sidebar in this theme whatever the page's theme (a dark sidebar on a light page). */
   sideTheme?: "dark" | "light";
+  /** Draws the top bar in this theme whatever the page's theme (a dark bar on a light portal). */
+  topTheme?: "dark" | "light";
   /** id of <main>, target of the skip link. Default "main". */
   mainId?: string;
   /** Override the English defaults (e.g. for vi). */
@@ -65,7 +67,7 @@ export interface AppShellProps {
   className?: string;
 }
 
-export function AppShell({ brand, nav, navFooter, title, crumbs, drawerBelow = "md", actions, bottomNav, children, toasts, navOpen = false, onNavOpenChange, navCollapsed = false, onNavCollapsedChange, chromeHidden = false, navHidden = false, sideTheme, mainId = "main", labels, className }: AppShellProps): JSX.Element {
+export function AppShell({ brand, nav, navFooter, title, crumbs, drawerBelow = "md", actions, bottomNav, children, toasts, navOpen = false, onNavOpenChange, navCollapsed = false, onNavCollapsedChange, chromeHidden = false, navHidden = false, sideTheme, topTheme, mainId = "main", labels, className }: AppShellProps): JSX.Element {
   const l = { ...DEFAULT_LABELS, ...labels };
   const sideId = `x-shell-side-${useId()}`;
   const menuRef = useRef<HTMLButtonElement | null>(null);
@@ -145,7 +147,7 @@ export function AppShell({ brand, nav, navFooter, title, crumbs, drawerBelow = "
         {navFooter ? <div className="x-shell-side-foot">{navFooter}</div> : null}
       </aside>
       <div className="x-shell-col" ref={colRef}>
-        <header className="x-shell-top">
+        <header className="x-shell-top" data-theme={topTheme}>
           <IconButton
             icon="menu"
             label={navOpen ? l.closeNav : l.openNav}

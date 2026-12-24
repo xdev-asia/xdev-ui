@@ -94,6 +94,10 @@
       "hash": "#/settings"
     },
     {
+      "name": "intake",
+      "hash": "#/intake"
+    },
+    {
       "name": "devices",
       "hash": "#/devices"
     },

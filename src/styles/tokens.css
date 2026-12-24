@@ -293,6 +293,82 @@
   --x-shadow-btn: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 1px rgba(0, 0, 0, 0.16), 0 2px 4px rgba(9, 11, 11, 0.1);
   --x-shadow-btn-quiet: inset 0 1px 0 1px #ffffff, inset 0 -1px 0 1px rgba(223, 226, 231, 0.4), 0 1px 2px rgba(223, 226, 231, 0.5);
 }
+[data-ground="portal"],
+[data-ground="portal"] [data-theme="dark"] {
+  --bg-0: #0d1419;
+  --bg-1: #131c23;
+  --bg-2: #18232b;
+  --bg-3: #1c2830;
+  --line: #25323c;
+  --line-strong: #6b7c8c;
+  --text-1: #e6edf3;
+  --text-2: #b4c0cc;
+  --text-3: #8f9dab;
+  --side-tint: #111a21;
+  --term: #0d1419;
+  --accent: #0c8097;
+  --x-color-bg: #0d1419;
+  --x-color-panel: #131c23;
+  --x-color-surface: #18232b;
+  --x-color-surface-2: #1c2830;
+  --x-color-ink: #e6edf3;
+  --x-color-muted: #b4c0cc;
+  --x-color-line: #25323c;
+  --x-color-line-strong: #6b7c8c;
+  --x-color-accent: #0c8097;
+  --x-color-on-accent: #ffffff;
+  --x-color-accent-soft: #0c809724;
+  --x-color-code-bg: #18232b;
+  --x-field-required-bg: #2b2416;
+  --x-radius-sm: 4px;
+  --x-radius-md: 4px;
+  --x-radius-lg: 6px;
+  --radius-m: 4px;
+  --radius-l: 4px;
+}
+[data-theme="light"][data-ground="portal"],
+[data-theme="light"] [data-ground="portal"],
+[data-ground="portal"] [data-theme="light"] {
+  --bg-0: #e6ebf1;
+  --bg-1: #ffffff;
+  --bg-2: #f3f6f9;
+  --bg-3: #e6ebf1;
+  --line: #d5dde7;
+  --line-strong: #75869c;
+  --text-1: #1b2738;
+  --text-2: #3b4a5e;
+  --text-3: #526176;
+  --side-tint: #f3f6f9;
+  --term: #ffffff;
+  --accent: #0b7285;
+  --x-color-bg: #e6ebf1;
+  --x-color-panel: #ffffff;
+  --x-color-surface: #ffffff;
+  --x-color-surface-2: #e6ebf1;
+  --x-color-ink: #1b2738;
+  --x-color-muted: #3b4a5e;
+  --x-color-line: #d5dde7;
+  --x-color-line-strong: #75869c;
+  --x-color-accent: #0b7285;
+  --x-color-on-accent: #ffffff;
+  --x-color-accent-soft: #e3f2f5;
+  --x-color-code-bg: #f3f6f9;
+  --x-field-required-bg: #fff6e5;
+  --x-radius-sm: 4px;
+  --x-radius-md: 4px;
+  --x-radius-lg: 6px;
+  --radius-m: 4px;
+  --radius-l: 4px;
+}
+[data-density="compact"] {
+  --x-control-h: 28px;
+  --x-row-h: 36px;
+  --x-panel-pad: 12px;
+  --x-form-gap: 8px;
+  --x-label-w: 112px;
+  --x-shell-pad: 8px;
+  --h-header: 40px;
+}
 [data-material="glass"],
 [data-material="glass"] [data-theme="dark"] {
   --bg-0: transparent;

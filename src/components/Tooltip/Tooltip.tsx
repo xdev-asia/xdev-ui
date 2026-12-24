@@ -2,7 +2,7 @@ import { cloneElement, useEffect, useId, useState, type JSX, type ReactElement, 
 import { cx } from "../../internal/cx";
 
 export interface TooltipProps {
-  /** Short text that describes the child. Plain text only; no links or buttons. */
+  /** Short text that describes the child. Plain text only; no links or buttons. With null there is no tip, and the child keeps its place in the tree (and its focus) when one comes or goes. */
   content: ReactNode;
   /** One focusable element (a button or link). It gets aria-describedby pointing at the tip. */
   children: ReactElement<{ "aria-describedby"?: string }>;
@@ -24,6 +24,7 @@ export function Tooltip({ content, children, placement = "top", className }: Too
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
+  const empty = content == null;
   const describedBy = cx(children.props["aria-describedby"], tipId);
   return (
     <span
@@ -33,10 +34,10 @@ export function Tooltip({ content, children, placement = "top", className }: Too
       onFocus={() => setOpen(true)}
       onBlur={() => setOpen(false)}
     >
-      {cloneElement(children, { "aria-describedby": describedBy })}
-      <span className={cx("x-tooltip", className)} role="tooltip" id={tipId} data-placement={placement} data-open={open ? "" : undefined}>
+      {empty ? children : cloneElement(children, { "aria-describedby": describedBy })}
+      {empty ? null : <span className={cx("x-tooltip", className)} role="tooltip" id={tipId} data-placement={placement} data-open={open ? "" : undefined}>
         {content}
-      </span>
+      </span>}
     </span>
   );
 }

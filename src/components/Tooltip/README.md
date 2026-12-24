@@ -10,4 +10,5 @@ Short text label that appears on hover or focus of one control and describes it.
 - Plain text, one line, under about 60 characters; a `Kbd` hint is fine. No links or buttons; use a `Popover` for that.
 - Wrap exactly one focusable child; it shows on hover and on keyboard focus, and Escape hides it.
 - The tip is always in the DOM so `aria-describedby` resolves; it fades in with opacity, none under reduced motion.
-- Do not put a tooltip on disabled controls; they cannot take focus.
+- Do not put a tooltip on disabled controls; they cannot take focus. An `aria-disabled` one can.
+- `content={null}` shows no tip and keeps the child mounted, for a tip that comes and goes.

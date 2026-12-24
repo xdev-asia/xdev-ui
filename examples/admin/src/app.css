@@ -27,7 +27,7 @@
 
 /* Shell extras: page tabs, footer, notification bell and list. */
 /* Full width under the top bar, as in react-antd-admin: the strip cancels main's side and top padding. */
-.app-tabs { margin: calc(-1 * var(--x-space-6)) calc(-1 * var(--x-space-6)) var(--x-space-4); padding-right: var(--x-space-2); border-bottom: 1px solid var(--line); background: var(--bg-1); }
+.app-tabs { margin: calc(-1 * var(--x-shell-pad, var(--x-space-6))) calc(-1 * var(--x-shell-pad, var(--x-space-6))) var(--x-shell-pad, var(--x-space-4)); padding-right: var(--x-space-2); border-bottom: 1px solid var(--line); background: var(--bg-1); }
 .app-footer { margin-top: var(--x-space-8); padding-top: var(--x-space-4); border-top: 1px solid var(--line); font: var(--type-status); color: var(--text-2); }
 .app-bell { position: relative; display: inline-flex; }
 .app-bell-count { position: absolute; top: calc(-1 * var(--x-space-1)); right: calc(-1 * var(--x-space-1)); min-width: 2ch; padding: 0 var(--x-space-1); border-radius: var(--radius-l); background: var(--accent); color: var(--x-color-on-accent); font: var(--type-kbd); font-variant-numeric: tabular-nums; text-align: center; pointer-events: none; }
@@ -69,7 +69,7 @@
 @media (max-width: 767.98px) { .app-nav-fold { display: none; } }
 /* Layouts from the preferences (react-antd-admin's navigation styles). Top and mixed: sections in the top bar. */
 /* The console's top bar is 48px, so the 36px search and icon buttons sit inside it with room (the token's 38px is the workspace bar). */
-.x-shell { --h-header: 3rem; }
+html:not([data-density]) .x-shell { --h-header: 3rem; }
 /* Top menu: fits what it can; the rest moves into "More" (see Shell). Hidden items keep their width for measuring. */
 .app-topnav { position: relative; display: flex; align-items: center; gap: var(--x-space-1); min-width: 0; overflow: hidden; }
 .app-topnav > * { flex: none; }
@@ -104,7 +104,7 @@
 /* Fixed footer: stays at the bottom edge of main while the page scrolls under it. */
 /* Fixed footer: main becomes a column so the footer sits at the window's bottom on short pages and sticks there on long ones. */
 .x-shell-main:has(> .app-footer[data-fixed]) { display: flex; flex-direction: column; }
-.app-footer[data-fixed] { margin-top: auto; position: sticky; bottom: calc(-1 * var(--x-space-6)); z-index: var(--x-z-raised); margin-bottom: calc(-1 * var(--x-space-6)); padding-bottom: var(--x-space-4); background: var(--bg-0); }
+.app-footer[data-fixed] { margin-top: auto; position: sticky; bottom: calc(-1 * var(--x-shell-pad, var(--x-space-6))); z-index: var(--x-z-raised); margin-bottom: calc(-1 * var(--x-shell-pad, var(--x-space-6))); padding-bottom: var(--x-space-4); background: var(--bg-0); }
 .app-watermark { position: fixed; inset: 0; z-index: var(--x-z-toast); background: var(--text-3); opacity: 0.18; mask-repeat: repeat; -webkit-mask-repeat: repeat; pointer-events: none; }
 .app-update { margin-bottom: var(--x-space-6); }
 /* Spot illustration (SpotArt): a glyph on a soft disc with a coloured badge, for 403/404/500 and the access pages. */
@@ -150,7 +150,7 @@
   .x-shell-crumbs { display: none; }
   .x-shell-actions { flex: 1; min-width: 0; justify-content: flex-end; }
   .x-shell-actions > .app-top-search { flex: 1 1 auto; width: auto; min-width: 0; }
-  .app-tabs { margin: calc(-1 * var(--x-space-4)) calc(-1 * var(--x-space-4)) var(--x-space-4); }
+  .app-tabs { margin: calc(-1 * var(--x-shell-pad, var(--x-space-4))) calc(-1 * var(--x-shell-pad, var(--x-space-4))) var(--x-shell-pad, var(--x-space-4)); }
   /* On a phone a pinned footer would cover a sixth of the screen; it scrolls with the page instead. */
   .app-footer[data-fixed] { position: static; margin-bottom: 0; }
   /* Embedded pages fill what is left under the top bar and the tab strip, so the page does not scroll as well as the frame. */
@@ -190,3 +190,19 @@
 .app-notices .x-list-row-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; overflow-wrap: anywhere; }
 /* On phones the settings sections sit above the form: no divider on their right. */
 @media (max-width: 767.98px) { .app-roles .settings-nav { width: auto; border-right: 0; } }
+/* Intake desk: forms and services beside a live room list; the list goes under them when the page is narrow. */
+.app-desk > .x-actionbar { margin-bottom: 0; }
+.app-desk { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--x-shell-pad, var(--x-space-4)); container-type: inline-size; }
+.app-desk .x-form-section + .x-form-section { margin-top: 0; }
+.app-desk-body, .app-desk-main, .app-desk-forms { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--x-shell-pad, var(--x-space-4)); align-content: start; min-width: 0; }
+@container (min-width: 60rem) {
+  .app-desk-body { grid-template-columns: minmax(0, 1fr) 15rem; }
+  .app-desk-forms { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+}
+.app-desk .x-table-wrap { border: 0; border-radius: 0; } /* the card already draws the frame */
+.app-desk-total { display: flex; justify-content: flex-end; gap: var(--x-space-4); padding: var(--x-space-2) var(--x-space-3); border-top: 1px solid var(--line); font-weight: 600; font-variant-numeric: tabular-nums; }
+.app-desk-room { display: grid; gap: var(--x-space-1); width: 100%; padding: var(--x-space-2) var(--x-space-3); border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--text-1); font: var(--type-label); text-align: start; cursor: pointer; }
+.app-desk-room:hover { background: var(--bg-2); }
+.app-desk-room[aria-pressed="true"] { background: var(--x-color-accent-soft); }
+.app-desk-room:focus-visible { outline: 2px solid var(--x-color-signal); outline-offset: -2px; }
+.app-desk-room-line { display: flex; align-items: center; justify-content: space-between; gap: var(--x-space-2); font-variant-numeric: tabular-nums; }

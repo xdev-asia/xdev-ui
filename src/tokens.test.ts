@@ -66,6 +66,24 @@ describe("appearance tokens", () => {
       expect(tokensCss).toContain(`[data-ground="${g.id}"] [data-theme="light"] {`);
     }
   });
+  it("emits each density as an opt-in block of sizes that exist only there", () => {
+    for (const d of tokens.density as { id: string; tokens: { name: string; value: string }[] }[]) {
+      const at = tokensCss.indexOf(`[data-density="${d.id}"] {`);
+      expect(at, d.id).toBeGreaterThan(-1);
+      const block = tokensCss.slice(at, tokensCss.indexOf("}", at));
+      for (const t of d.tokens) expect(block).toContain(`--${t.name}: ${t.value};`);
+    }
+    expect(tokensCss.match(/--x-control-h:/g)).toHaveLength(1);
+  });
+  it("keeps every density and portal rule behind its attribute, and control heights away from touch", () => {
+    const css = readFileSync(resolve(src, "styles/density.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    for (const [, sel] of css.matchAll(/([^{};]+)\{/g)) {
+      if (sel!.trim().startsWith("@media")) continue;
+      expect(sel!.trim()).toMatch(/^\[data-(density="compact"|ground="portal")\]/);
+    }
+    const open = css.slice(css.indexOf("\n}\n"));
+    expect(open).not.toContain("--x-control-h");
+  });
   it("sets interface text in Roboto, which carries Vietnamese diacritics, and loads it with fonts.css", () => {
     expect(tokensCss).toMatch(/--font-body:\s*"Roboto", "Segoe UI", system-ui, sans-serif;/);
     expect(tokensCss).not.toContain("Be Vietnam Pro");

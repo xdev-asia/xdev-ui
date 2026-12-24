@@ -356,6 +356,8 @@ export function Shell(p: ShellProps): JSX.Element {
     ) : (
       navList(tree)
     );
+  // The intake desk shows the portal look: a dark frame around the panels (see pages/Intake.tsx).
+  const frame = route.name === "intake" ? "dark" : undefined;
   const year = prefs.copyrightYear.trim();
   const crumbs = [
     ...(here ? [...here.trail.map((b) => ({ label: t(b.label) })), { label: t(here.entry.label), href: here.entry.href }] : []),
@@ -369,7 +371,8 @@ export function Shell(p: ShellProps): JSX.Element {
       onNavOpenChange={setNavOpen}
       navCollapsed={prefs.collapsed && layout !== "two-column"}
       navHidden={sideless}
-      sideTheme={prefs.sideTheme === "auto" ? undefined : prefs.sideTheme}
+      sideTheme={prefs.sideTheme === "auto" ? frame : prefs.sideTheme}
+      topTheme={frame}
       chromeHidden={focusView}
       toasts={p.toasts}
       brand={

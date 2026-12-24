@@ -14,5 +14,7 @@
 @import "./editor.css";
 /* Opt-in material over the layers above (data-material="glass"). */
 @import "./glass.css";
+/* Opt-in: compact sizes (data-density="compact") and the field looks of the portal ground. */
+@import "./density.css";
 /* Last: phone and tablet guards that adjust the layers above. */
 @import "./responsive.css";
