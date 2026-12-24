@@ -1,5 +1,6 @@
 import { useId, type JSX, type KeyboardEvent, type ReactNode } from "react";
 import { cx } from "../../internal/cx";
+import { isComposingKey } from "../../internal/keys";
 import { foldText } from "../../internal/text";
 import { NavList } from "../NavList/NavList";
 import { SearchInput } from "../SearchInput/SearchInput";
@@ -92,7 +93,7 @@ export function SettingsShell({ groups, value, onChange, query, onQuery, childre
     scrollToId(id);
   };
   const onSearchKeyDown = (e: KeyboardEvent<HTMLInputElement>): void => {
-    if (e.key === "Enter" && shown[0]) {
+    if (e.key === "Enter" && shown[0] && !isComposingKey(e)) {
       e.preventDefault();
       const first = shown[0].items[0];
       if (first) choose(first.id);

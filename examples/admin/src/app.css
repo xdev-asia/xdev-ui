@@ -51,6 +51,7 @@
 .app-person, .app-check-row > span:first-child { min-width: 0; overflow-wrap: anywhere; }
 .app-tabs { display: flex; align-items: flex-end; gap: var(--x-space-2); }
 .app-tabs-strip { flex: 1; min-width: 0; }
+.app-tabs-strip .ws-tabstrip:not([data-variant]) { border-bottom: 0; } /* .app-tabs draws one line under the tabs and the tools */
 .app-tabs-tools { display: flex; flex: none; align-items: center; gap: var(--x-space-1); padding-bottom: var(--x-space-1); }
 .app-wide-only { display: inline-flex; }
 @media (max-width: 767.98px) { .app-wide-only { display: none; } }
@@ -200,7 +201,26 @@ html:not([data-density]) .x-shell { --h-header: 3rem; }
   .app-desk-forms { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
 }
 .app-desk .x-table-wrap { border: 0; border-radius: 0; } /* the card already draws the frame */
-.app-desk-total { display: flex; justify-content: flex-end; gap: var(--x-space-4); padding: var(--x-space-2) var(--x-space-3); border-top: 1px solid var(--line); font-weight: 600; font-variant-numeric: tabular-nums; }
+.app-desk-title { display: inline-flex; align-items: center; gap: var(--x-space-3); }
+.app-desk-total { font: var(--type-label); font-variant-numeric: tabular-nums; }
+.app-desk-total strong { margin-inline-start: var(--x-space-2); font: var(--type-body); font-weight: 600; }
+.app-desk :is(input[name="birth"], input[name="phone"]) { max-width: 10rem; } /* the width hints at the value */
+/* On a desktop window the form keeps its height and the services take what is left: the table scrolls inside its card,
+   so the commands, the total and the column names stay in view. Size containment keeps a long table from growing the page. */
+@media (min-width: 1200px) and (min-height: 600px) {
+  .x-shell-main:has(.app-desk) { display: flex; flex-direction: column; }
+  .app-page:has(> .app-desk) { display: flex; flex: 1 0 auto; flex-direction: column; }
+  .app-desk { display: flex; flex: 1 0 auto; flex-direction: column; }
+  .app-desk-body { flex: 1 0 auto; grid-template-rows: minmax(0, 1fr); align-content: stretch; }
+  .app-desk-main { grid-template-rows: auto minmax(0, 1fr); align-content: stretch; }
+  .app-desk-fill { display: flex; flex-direction: column; contain: size; min-height: 11.5rem; }
+  .app-desk-fill > .x-card-body { display: flex; flex: 1; flex-direction: column; min-height: 0; overflow: auto; }
+  .x-shell-main:has(.app-desk) > .app-back-top-room { display: none; } /* the page does not scroll */
+  .app-desk-fill > .x-card-head { align-items: center; }
+  .app-desk-fill .x-table .x-table-empty { padding-block: var(--x-space-2); }
+  .app-desk-fill .x-table-wrap { flex: 1; min-height: 0; overflow: auto; }
+  .app-desk-fill .x-table thead th { position: sticky; top: 0; z-index: var(--x-z-raised); }
+}
 .app-desk-room { display: grid; gap: var(--x-space-1); width: 100%; padding: var(--x-space-2) var(--x-space-3); border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--text-1); font: var(--type-label); text-align: start; cursor: pointer; }
 .app-desk-room:hover { background: var(--bg-2); }
 .app-desk-room[aria-pressed="true"] { background: var(--x-color-accent-soft); }

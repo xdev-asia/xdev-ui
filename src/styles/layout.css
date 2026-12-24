@@ -282,6 +282,12 @@
 @media (forced-colors: active) {
   .x-actionbar-item .btn-ghost[aria-pressed="true"] { border-color: Highlight; outline: 1px solid Highlight; }
 }
+/* The bar stays on top while the page scrolls: a field behind it must scroll into view when it gets focus (SC 2.4.11).
+   Below md the bar can take two lines. */
+:where(html, .x-shell-main):has(.x-actionbar[data-flush]) { scroll-padding-block-start: calc(var(--x-space-8) + var(--x-space-6)); }
+@media (max-width: 767.98px) /* below --x-bp-md */ {
+  :where(html, .x-shell-main):has(.x-actionbar[data-flush]) { scroll-padding-block-start: calc(4 * var(--x-space-8)); }
+}
 /* First thing in AppShell's main: spans it edge to edge and stays in view while the page scrolls. */
 .x-actionbar[data-flush] {
   position: sticky;

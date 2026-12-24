@@ -8,6 +8,7 @@ A screen trained staff keep open all day (intake, billing, approvals, service de
 - A screen
 - Command order
 - Field states
+- Behaviour to build in
 - Screen types
 - What not to do
 
@@ -66,7 +67,7 @@ export function TicketView({ ticket, dirty, saving, errors, onChange, ...on }: T
       />
       <Stack gap={2}>
         <FormSection title="Ticket" columns={4} labelSide="start">
-          <Field label="Number" readOnly value={ticket.number || "Given on save"} />
+          <Field label="Number" readOnly value={ticket.number} placeholder="Given on save" />
           <Field label="Customer" required value={ticket.customer} error={errors.customer} onChange={(e) => onChange({ customer: e.target.value })} />
           <Field label="Phone" type="tel" value={ticket.phone} onChange={(e) => onChange({ phone: e.target.value })} />
           <Field label="Contract" disabled hint="Only when a company pays" value={ticket.contract} />
@@ -92,6 +93,16 @@ export function TicketView({ ticket, dirty, saving, errors, onChange, ...on }: T
 | required | `required` | asterisk; the portal ground also tints it while empty |
 | read-only | `Field readOnly`; many facts: `DescriptionList` | plain text, no box, can be focused and copied |
 | disabled | `disabled` and a `hint` that says why | grey; never for a value people must read |
+
+## Behaviour to build in
+- **Address:** each function and record has its own URL, so reload, Back and a shared link work. No personal data in it.
+- **Failed save:** `Banner tone="danger"` with a retry button above the first panel, until the next save; the values stay. A toast leaves by itself, so it is only for good news.
+- **Validation:** Save focuses the first wrong field and says how many there are; each error goes away once its value is right.
+- **Whose record:** full name plus a second identifier in the first panel of every screen, wrapped rather than cut; a `Drawer` or dialog that writes to the record names it in its title. Rows about people carry two identifiers, and rows that share a name say so.
+- **Values:** store what was typed: the same length and decimals in the box and the store. Unusual but possible: say the usual range by the field and let people keep it. Unknown is a word, not 0 or 01/01/1900.
+- **Undo before confirm:** adding, moving or removing a line runs at once and can be undone; `ConfirmDialog` is for what cannot.
+- **Input methods** (Vietnamese Telex, Chinese, Japanese, Korean): the library's text boxes leave keys alone while a word is being composed. In your own `onKeyDown`, return early when `e.nativeEvent.isComposing || e.keyCode === 229`.
+- **Height:** at 1366 by 650 show at least three rows of the lines. Put the total in the card header, leave out the footer, and let the table scroll inside its card (`.app-desk-fill` in the example's `app.css`).
 
 ## Screen types
 | screen | parts under the bar |

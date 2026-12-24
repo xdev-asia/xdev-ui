@@ -28,6 +28,14 @@ export function rovingIndex(
   return null;
 }
 
+/**
+ * True while an input method composes (Vietnamese Telex or VNI, Chinese, Japanese, Korean): Enter then ends the word
+ * and Backspace edits it, so a text box must not act on the key. 229 is what some browsers send instead of the flag.
+ */
+export function isComposingKey(e: { nativeEvent?: { isComposing?: boolean }; keyCode?: number }): boolean {
+  return Boolean(e.nativeEvent?.isComposing) || e.keyCode === 229;
+}
+
 /** Clamps `v` into [min, max]. */
 export function clamp(v: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, v));

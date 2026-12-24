@@ -1,5 +1,6 @@
 import type { JSX, KeyboardEvent } from "react";
 import { cx } from "../../internal/cx";
+import { isComposingKey } from "../../internal/keys";
 import { Button } from "../Button/Button";
 import { IconButton } from "../IconButton/IconButton";
 import { Select } from "../Select/Select";
@@ -44,7 +45,7 @@ export function Composer({ value, onChange, onSend, model, onModel, onAttach, di
   };
   const onKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>): void => {
     // Enter sends; Shift+Enter keeps the newline; Enter during IME composition is left to the IME.
-    if (e.key !== "Enter" || e.shiftKey || e.nativeEvent.isComposing) return;
+    if (e.key !== "Enter" || e.shiftKey || isComposingKey(e)) return;
     e.preventDefault();
     send();
   };

@@ -1,5 +1,6 @@
 import { useId, useState, type JSX, type KeyboardEvent, type ReactNode } from "react";
 import { cx } from "../../internal/cx";
+import { isComposingKey } from "../../internal/keys";
 import { SearchInput } from "../SearchInput/SearchInput";
 
 export interface SearchPickerItem {
@@ -81,7 +82,7 @@ export function SearchPicker({ value, onValueChange, items, onPick, status, plac
   const optionId = (id: string): string => `${base}-opt-${id}`;
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>): void => {
-    if (!["ArrowDown", "ArrowUp", "Enter", "Escape"].includes(e.key)) return;
+    if (isComposingKey(e) || !["ArrowDown", "ArrowUp", "Enter", "Escape"].includes(e.key)) return;
     const result = searchPickerKey(items, active, e.key, value);
     if (e.key !== "Escape" || result.clear) e.preventDefault();
     if (result.clear) {

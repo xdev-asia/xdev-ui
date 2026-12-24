@@ -35,7 +35,17 @@ describe("Intake", () => {
     expect(render(view({ payer: "company" }))).not.toContain("Only when a company pays");
   });
   it("names an urgent visit in words", () => {
-    expect(render(view({ urgent: true }))).toContain("Customer · Urgent");
-    expect(render(view({ urgent: true }), "vi")).toContain("Khách hàng · Khẩn cấp");
+    const title = (html: string): string => /<h2[^>]*>(.*?)<\/h2>/.exec(html)![1]!.replace(/<[^>]+>/g, "");
+    expect(title(render(view({ urgent: true })))).toBe("Customer Urgent");
+    expect(title(render(view({ urgent: true }), "vi"))).toBe("Khách hàng Khẩn cấp");
+    expect(title(render(view()))).toBe("Customer ");
+  });
+  it("keeps a failed save on the page, with a way to try again", () => {
+    const html = render(<IntakeView saved={EMPTY_VISIT} rooms={ROOMS} onSave={async (v) => v} onNew={noop} onDelete={noop} onClose={noop} onNotice={noop} initialFailed />);
+    expect(html).toMatch(/role="alert".*The visit was not saved.*Try again/);
+    expect(render(view())).not.toContain("The visit was not saved");
+  });
+  it("gives every panel the same heading level", () => {
+    expect(render(view()).match(/<h[2-6]/g)).toEqual(Array(5).fill("<h2"));
   });
 });

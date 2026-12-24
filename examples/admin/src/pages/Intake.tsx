@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type JSX } from "react";
-import { ActionBar, Button, Card, ConfirmDialog, DataTable, EmptyState, Field, FormSection, IconButton, Select, StatusDot, useUnsavedGuard } from "@xdev-asia/ui";
+import { ActionBar, Banner, Button, Card, ConfirmDialog, DataTable, EmptyState, Field, FormSection, IconButton, Select, StatusDot, useUnsavedGuard } from "@xdev-asia/ui";
 import { useI18n, type MessageKey } from "../i18n";
 import { focusFirstInvalid } from "../parts/focus";
 import { navigate, hrefFor } from "../router";
@@ -82,16 +82,18 @@ export interface IntakeViewProps {
   onNew: () => void;
   onDelete: () => void;
   onClose: () => void;
-  onNotice: (key: MessageKey) => void;
+  onNotice: (key: MessageKey, vars?: Record<string, string | number>) => void;
   /** Starting draft, for tests and screenshots. */
   initialDraft?: Visit;
   initialTried?: boolean;
+  initialFailed?: boolean;
 }
 
-export function IntakeView({ saved, rooms, onSave, onNew, onDelete, onClose, onNotice, initialDraft, initialTried = false }: IntakeViewProps): JSX.Element {
+export function IntakeView({ saved, rooms, onSave, onNew, onDelete, onClose, onNotice, initialDraft, initialTried = false, initialFailed = false }: IntakeViewProps): JSX.Element {
   const { t, ui, num } = useI18n();
   const [draft, setDraft] = useState(initialDraft ?? saved);
   const [tried, setTried] = useState(initialTried);
+  const [failed, setFailed] = useState(initialFailed);
   const [busy, setBusy] = useState(false);
   const [asking, setAsking] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -105,12 +107,15 @@ export function IntakeView({ saved, rooms, onSave, onNew, onDelete, onClose, onN
 
   const save = (): void => {
     if (busy) return;
-    if (Object.keys(validateVisit(draft)).length) {
+    const wrong = Object.keys(validateVisit(draft)).length;
+    if (wrong) {
       setTried(true);
+      onNotice(wrong === 1 ? "intake.fixOne" : "intake.fixMany", { count: wrong });
       return focusFirstInvalid(root.current);
     }
     setBusy(true);
-    onSave({ ...draft, name: draft.name.trim() }).then(setDraft, () => onNotice("app.loadFailed")).finally(() => setBusy(false));
+    setFailed(false);
+    onSave({ ...draft, name: draft.name.trim() }).then(setDraft, () => setFailed(true)).finally(() => setBusy(false));
   };
   const create = (): void => {
     if (confirmLeave()) onNew();
@@ -160,7 +165,13 @@ export function IntakeView({ saved, rooms, onSave, onNew, onDelete, onClose, onN
           primary: { label: t("intake.save"), icon: "save", chord: "Ctrl+S", busy, onSelect: save },
         }}
       />
-      <FormSection title={draft.urgent ? <StatusDot tone="danger" label={`${t("intake.customer")} · ${t("intake.urgent")}`} /> : t("intake.customer")} columns={4} labelSide="start">
+      {/* Stays until the next save: a message that leaves by itself can be missed, and the visit would look saved. */}
+      {failed ? (
+        <Banner tone="danger" title={t("intake.saveFailed")} action={<Button variant="secondary" onClick={save}>{t("app.retry")}</Button>}>
+          {t("intake.saveFailedHint")}
+        </Banner>
+      ) : null}
+      <FormSection title={<span className="app-desk-title">{t("intake.customer")} {draft.urgent ? <StatusDot tone="danger" label={t("intake.urgent")} /> : null}</span>} columns={4} labelSide="start">
         <Field ref={scan} label={t("intake.code")} name="code" mono autoComplete="off" spellCheck={false} placeholder={t("intake.codePlaceholder")} value={draft.code} onChange={(e) => set({ code: e.target.value })} />
         <Field label={t("intake.name")} name="name" autoComplete="off" required value={draft.name} onChange={(e) => set({ name: e.target.value })} error={errors.name ? t(errors.name) : undefined} />
         <Field label={t("intake.birth")} name="birth" inputMode="numeric" maxLength={4} autoComplete="off" value={draft.birth} onChange={(e) => set({ birth: e.target.value })} />
@@ -172,7 +183,7 @@ export function IntakeView({ saved, rooms, onSave, onNew, onDelete, onClose, onN
         <div className="app-desk-main">
           <div className="app-desk-forms">
             <FormSection title={t("intake.visit")} labelSide="start">
-              <Field label={t("intake.number")} name="number" readOnly value={draft.number || t("intake.numberEmpty")} />
+              <Field label={t("intake.number")} name="number" readOnly value={draft.number} placeholder={t("intake.numberEmpty")} />
               <Field label={t("intake.reason")} name="reason" autoComplete="off" required value={draft.reason} onChange={(e) => set({ reason: e.target.value })} error={errors.reason ? t(errors.reason) : undefined} />
               <Select
                 label={t("intake.department")}
@@ -183,7 +194,7 @@ export function IntakeView({ saved, rooms, onSave, onNew, onDelete, onClose, onN
                 error={errors.department ? t(errors.department) : undefined}
                 options={[{ value: "", label: t("intake.departmentNone") }, ...DEPARTMENTS.map((d) => ({ value: d, label: t(`intake.departments.${d}`) }))]}
               />
-              <Field label={t("intake.room")} name="room" readOnly value={draft.room || t("intake.roomNone")} />
+              <Field label={t("intake.room")} name="room" readOnly value={draft.room} placeholder={t("intake.roomNone")} />
             </FormSection>
             <FormSection title={t("intake.payment")} labelSide="start">
               <Select label={t("intake.payer")} name="payer" value={draft.payer} onChange={(e) => set({ payer: e.target.value as Visit["payer"] })} options={(["self", "company"] as const).map((p) => ({ value: p, label: t(`intake.payers.${p}`) }))} />
@@ -191,7 +202,17 @@ export function IntakeView({ saved, rooms, onSave, onNew, onDelete, onClose, onN
               <Field label={t("intake.contract")} name="contract" autoComplete="off" disabled={!company} hint={company ? undefined : t("intake.contractOff")} value={draft.contract} onChange={(e) => set({ contract: e.target.value })} />
             </FormSection>
           </div>
-          <Card title={t("intake.services")} flush>
+          <Card
+            title={t("intake.services")}
+            headingLevel={2}
+            flush
+            className="app-desk-fill"
+            actions={
+              <span className="app-desk-total">
+                {t("intake.total")} <strong>{num(totalOf(draft.lines))}</strong>
+              </span>
+            }
+          >
             <DataTable
               caption={t("intake.services")}
               labels={ui.dataTable}
@@ -212,13 +233,9 @@ export function IntakeView({ saved, rooms, onSave, onNew, onDelete, onClose, onN
               ]}
               empty={<EmptyState title={t("intake.noServices")} hint={t("intake.noServicesHint")} actions={<Button size="sm" icon="plus" onClick={() => addService("check")}>{t("intake.names.check")}</Button>} />}
             />
-            <div className="app-desk-total">
-              <span>{t("intake.total")}</span>
-              <span>{num(totalOf(draft.lines))}</span>
-            </div>
           </Card>
         </div>
-        <Card title={t("intake.rooms")} flush>
+        <Card title={t("intake.rooms")} headingLevel={2} flush className="app-desk-fill">
           {rooms.map((r) => {
             const load = roomLoad(r);
             return (
@@ -282,7 +299,7 @@ export function IntakePage(): JSX.Element {
         notify(t("intake.removed"));
       }}
       onClose={() => navigate(hrefFor.dashboard())}
-      onNotice={(key) => notify(t(key))}
+      onNotice={(key, vars) => notify(t(key, vars))}
       onSave={async (visit) => {
         await new Promise((r) => setTimeout(r, 300));
         const stored = { ...visit, number: visit.number || `V-${String(next.current++).padStart(4, "0")}` };
