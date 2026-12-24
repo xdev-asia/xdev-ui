@@ -16,3 +16,4 @@ Text box for one calendar date, typed as `dd/mm/yyyy` or picked from a month cal
 - `today` defaults to the local date; pass it in SSR and tests so the markup is stable.
 - `labels` (`DatePickerLabels`: `openCalendar`, `calendar`, `previousMonth`, `nextMonth`, `today`, `clear`, `invalid`) overrides the English defaults; ship `en` and `vi`.
 - Use `DateRangePicker` for a start and end date, and `Field` for free text.
+- `required` draws the asterisk; a native form does not submit while the box is empty.

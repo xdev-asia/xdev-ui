@@ -168,3 +168,54 @@ button.x-trace-row-inner:focus-visible { outline: 2px solid var(--x-color-signal
   .x-trace-track { grid-column: 1 / -1; grid-row: 2; }
 }
 @media (forced-colors: active) { .x-trace-bar { background: CanvasText; } .x-trace-row[data-status="error"] .x-trace-bar { background: Mark; } }
+
+/* ResourceSchedule (.x-schedule): one day, a row per resource, time across. Colour is the status and nothing else, so the
+   blocks stay neutral and the line at the current time is ink. An hour is at least 64px; below that the board scrolls. */
+.x-schedule { --x-schedule-head: 112px; --x-schedule-line: 44px; min-width: 0; color: var(--text-1); }
+.x-schedule-scroll { overflow-x: auto; scroll-padding-inline-start: var(--x-schedule-head); }
+.x-schedule-board { min-width: calc(var(--x-schedule-head) + var(--x-schedule-hours) * 64px); }
+.x-schedule-row { display: grid; grid-template-columns: var(--x-schedule-head) minmax(0, 1fr); border-top: 1px solid var(--line); }
+.x-schedule-row[data-head] { border-top: 0; background: var(--bg-2); color: var(--text-2); font: var(--type-label); }
+.x-schedule-resource { position: sticky; inset-inline-start: 0; z-index: var(--x-z-sticky); display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: var(--x-space-1) var(--x-space-3); border-inline-end: 1px solid var(--line); background: var(--bg-1); font: var(--type-label); overflow-wrap: anywhere; }
+.x-schedule-row[data-head] .x-schedule-resource { background: var(--bg-2); }
+.x-schedule-resource-meta { color: var(--text-2); font: var(--type-status); }
+.x-schedule-track { position: relative; min-height: calc(var(--x-schedule-lanes, 1) * var(--x-schedule-line) + var(--x-space-1)); background: repeating-linear-gradient(to right, transparent 0 calc(100% / var(--x-schedule-hours) - 1px), var(--line) calc(100% / var(--x-schedule-hours) - 1px) calc(100% / var(--x-schedule-hours))); }
+.x-schedule-row[data-head] .x-schedule-track { min-height: 28px; }
+.x-schedule-hour { position: absolute; inset-block: 0; box-sizing: border-box; display: flex; align-items: center; padding-inline: var(--x-space-1); font-variant-numeric: tabular-nums; }
+.x-schedule-now { position: absolute; inset-block: 0; width: 2px; margin-inline-start: -1px; background: var(--text-1); pointer-events: none; }
+.x-schedule-now-time { position: absolute; top: 50%; padding: 0 var(--x-space-1); border-radius: var(--radius-s); background: var(--text-1); color: var(--bg-1); font: var(--type-badge); font-variant-numeric: tabular-nums; transform: translate(-50%, -50%); }
+.x-schedule-item, .x-schedule-slot { position: absolute; top: calc(var(--x-schedule-lane, 0) * var(--x-schedule-line) + var(--x-space-1)); height: calc(var(--x-schedule-line) - var(--x-space-1)); min-width: 24px; margin: 0; cursor: pointer; }
+.x-schedule-item { container-type: inline-size; z-index: var(--x-z-raised); display: grid; align-content: center; gap: 2px; padding: 0 var(--x-space-2); overflow: hidden; border: 1px solid var(--line-strong); border-radius: var(--radius-m); background: var(--bg-1); color: var(--text-1); font: var(--type-status); text-align: start; white-space: nowrap; }
+.x-schedule-item:hover { background: var(--bg-2); }
+.x-schedule-status { display: flex; align-items: center; gap: var(--x-space-1); min-width: 0; }
+.x-schedule-status svg { flex: none; }
+.x-schedule-item[data-tone="ok"] svg { color: var(--ok); }
+.x-schedule-item[data-tone="warn"] svg { color: var(--warn); }
+.x-schedule-item[data-tone="danger"] svg { color: var(--danger); }
+.x-schedule-item[data-tone="accent"] svg { color: var(--accent); }
+.x-schedule-word, .x-schedule-text { overflow: hidden; text-overflow: ellipsis; }
+.x-schedule-start { display: none; font-variant-numeric: tabular-nums; }
+.x-schedule-item[data-tentative] { border-style: dashed; border-color: var(--text-2); }
+.x-schedule-item[data-dimmed] { border-color: var(--line); color: var(--text-2); }
+.x-schedule-item[data-dimmed] :is(svg, .ws-dot) { opacity: 0.5; }
+.x-schedule-item[data-dimmed] strong { font-weight: 400; }
+.x-schedule-item[data-marked] { border-width: 2px; border-color: var(--text-1); }
+.x-schedule-item[aria-selected="true"] { border-color: var(--accent); background: var(--x-color-accent-soft); }
+.x-schedule-item:focus-visible, .x-schedule-slot:focus-visible { z-index: calc(var(--x-z-raised) + 1); outline: 2px solid var(--x-color-signal); outline-offset: 1px; }
+/* Too narrow for words: the status icon and the start time; the accessible name and the tooltip carry the rest. */
+@container (max-width: 72px) {
+  .x-schedule-word, .x-schedule-text { display: none; }
+  .x-schedule-start { display: inline; }
+  .x-schedule-status { flex-direction: column; }
+}
+.x-schedule-slot { display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--radius-m); background: transparent; color: var(--text-2); }
+.x-schedule-slot svg { opacity: 0; }
+.x-schedule-slot:is(:hover, :focus-visible) { background: var(--bg-2); }
+.x-schedule-slot:is(:hover, :focus-visible) svg { opacity: 1; }
+.x-schedule-unplaced { display: flex; align-items: center; gap: var(--x-space-1); margin: 0; padding: var(--x-space-2) var(--x-space-3); border-top: 1px solid var(--line); font: var(--type-status); }
+.x-schedule-unplaced svg { flex: none; color: var(--warn); }
+@media (forced-colors: active) {
+  .x-schedule-now { background: CanvasText; }
+  .x-schedule-item[data-marked] { border-width: 3px; }
+  .x-schedule-item[aria-selected="true"] { border-width: 2px; border-color: Highlight; }
+}

@@ -37,3 +37,4 @@ export const Vietnamese: Story = {
 };
 export const Invalid: Story = { args: { value: null, error: "Pick a due date." } };
 export const Disabled: Story = { args: { disabled: true } };
+export const Required: Story = { args: { value: null, required: true } };

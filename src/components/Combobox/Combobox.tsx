@@ -45,6 +45,8 @@ export interface ComboboxBaseProps<T extends string> {
   options: ComboboxOption<T>[];
   placeholder?: string;
   disabled?: boolean;
+  /** Asterisk after the label and `aria-required`; a native form does not submit while nothing is chosen. */
+  required?: boolean;
   /** The value is shown and focusable but cannot change: the list does not open, chips have no remove button, there is no clear button. */
   readOnly?: boolean;
   /** The options are still loading: a spinner in the box, `labels.loading` under it, `aria-busy`, and the value cannot change until it ends. */
@@ -177,7 +179,7 @@ export function comboboxKey(s: ComboboxKeyState, key: string): ComboboxKeyResult
 }
 
 export function Combobox<T extends string = string>(props: ComboboxProps<T>): JSX.Element {
-  const { label, hideLabel, options, placeholder, disabled, readOnly, loading, hint, error, onCreate, filter, defaultOpen, labels, className } = props;
+  const { label, hideLabel, options, placeholder, disabled, required, readOnly, loading, hint, error, onCreate, filter, defaultOpen, labels, className } = props;
   const invalid = props.invalid || Boolean(error);
   const l = { ...DEFAULT_LABELS, ...labels };
   const base = `x-combobox-${useId()}`;
@@ -255,6 +257,7 @@ export function Combobox<T extends string = string>(props: ComboboxProps<T>): JS
       {hideLabel ? null : (
         <label className="x-combobox-label" htmlFor={inputId}>
           {label}
+          {required ? <span className="x-label-required" aria-hidden="true">*</span> : null}
         </label>
       )}
       {/* The anchor of the popup list, so it opens under the box and not under the hint. */}
@@ -282,6 +285,9 @@ export function Combobox<T extends string = string>(props: ComboboxProps<T>): JS
             aria-describedby={describedBy}
             placeholder={props.multiple && selected.length > 0 ? undefined : placeholder}
             disabled={disabled}
+            // Chips are not text in the box, so the browser's own check only runs while nothing is chosen.
+            required={(required && selected.length === 0) || undefined}
+            aria-required={required ? true : undefined}
             readOnly={readOnly || loading || undefined}
             value={text}
             onChange={(e) => {

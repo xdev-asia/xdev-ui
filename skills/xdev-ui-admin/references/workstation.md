@@ -90,7 +90,7 @@ export function TicketView({ ticket, dirty, saving, errors, onChange, ...on }: T
 ## Field states
 | state | code | look |
 |---|---|---|
-| required | `required` | asterisk; the portal ground also tints it while empty |
+| required | `required` (also on `Combobox`, `DatePicker`, `RadioGroup`, `NumberField`) | asterisk; the portal ground also tints it while empty |
 | read-only | `Field readOnly`; many facts: `DescriptionList` | plain text, no box, can be focused and copied |
 | disabled | `disabled` and a `hint` that says why | grey; never for a value people must read |
 
@@ -99,6 +99,7 @@ export function TicketView({ ticket, dirty, saving, errors, onChange, ...on }: T
 - **Failed save:** `Banner tone="danger"` with a retry button above the first panel, until the next save; the values stay. A toast leaves by itself, so it is only for good news.
 - **Validation:** Save focuses the first wrong field and says how many there are; each error goes away once its value is right.
 - **Whose record:** full name plus a second identifier in the first panel of every screen, wrapped rather than cut; a `Drawer` or dialog that writes to the record names it in its title. Rows about people carry two identifiers, and rows that share a name say so.
+- **Numbers:** `NumberField` with `decimals`, `min`, `max` and `unit`; do not save while its `problem` is set.
 - **Values:** store what was typed: the same length and decimals in the box and the store. Unusual but possible: say the usual range by the field and let people keep it. Unknown is a word, not 0 or 01/01/1900.
 - **Undo before confirm:** adding, moving or removing a line runs at once and can be undone; `ConfirmDialog` is for what cannot.
 - **Input methods** (Vietnamese Telex, Chinese, Japanese, Korean): the library's text boxes leave keys alone while a word is being composed. In your own `onKeyDown`, return early when `e.nativeEvent.isComposing || e.keyCode === 229`.
@@ -111,6 +112,7 @@ export function TicketView({ ticket, dirty, saving, errors, onChange, ...on }: T
 | Register, or a document with lines | `FormSection` panels, then a `Card flush` with a `DataTable` and the total |
 | One record, many aspects | record header, one row of `Tabs`, panels split by `SplitHandle` |
 | Review and approve | list of `ListRow`, `DescriptionList` detail; `decisions` for Reject, `primary` for Approve |
+| One day, many rooms or people | `Card flush` with a `ResourceSchedule` (`onSlot` opens New filled in), a list view in `DataTable`, one `Drawer` to add, move or extend |
 | Run a report | `NavList` of reports, parameters in a `FormSection`; `primary` is Run report |
 
 ## What not to do
