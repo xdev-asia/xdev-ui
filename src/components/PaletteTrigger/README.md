@@ -10,4 +10,5 @@ A button that looks like a search field, for the top of the sidebar or the top b
 - The app owns the palette's `open` state: `onOpen` sets it, the palette's `onClose` clears it.
 - `hotkey` (default true) binds Ctrl+K and Cmd+K on `document` and sets `aria-keyshortcuts`. Pass `false` when the app binds the key itself; the key hint is then hidden too.
 - The key hint shows ⌘K on a Mac after mount; the server render says Ctrl K.
+- It fills its container. Placed directly in the `actions` of `AppShell` it is 220px wide and shrinks when the bar is short, so it needs no wrapper.
 - `labels.search` overrides the English "Search".

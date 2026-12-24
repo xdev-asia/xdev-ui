@@ -276,9 +276,10 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--x-space-1);
+  box-sizing: border-box;
   min-height: 34px;
   padding: var(--x-space-1) var(--x-space-1) var(--x-space-1) var(--x-space-2);
-  border: 1px solid var(--x-color-line);
+  border: 1px solid var(--x-color-line-strong);
   border-radius: 10px;
   background: var(--x-color-surface);
   cursor: text;
@@ -298,7 +299,7 @@
   font: 400 13px var(--font-body);
 }
 .x-combobox-input::placeholder { color: var(--x-color-muted); }
-.x-combobox-clear { flex: none; width: 22px; height: 22px; }
+.x-combobox-clear { flex: none; width: 24px; height: 24px; } /* the WCAG 2.5.8 minimum target */
 .x-combobox-list {
   position: absolute;
   top: 100%;
@@ -575,6 +576,9 @@
 /* DatePicker, DateRangePicker (.x-date-picker); the popover panel is .x-popover.x-date-popover */
 .x-date-control { display: flex; align-items: center; gap: var(--x-space-1); }
 .x-date-control input { flex: 1 1 auto; min-width: 0; width: 11ch; font-variant-numeric: tabular-nums; }
+/* A line too short for both dates and the button wraps, so a date is not cut. */
+.x-date-range-picker .x-date-control { flex-wrap: wrap; }
+.x-date-range-picker .x-date-control input { box-sizing: border-box; min-width: min(100%, calc(10ch + 2 * var(--x-space-2) + 2px)); }
 .x-date-range-sep { color: var(--x-color-muted); font-weight: 400; }
 .x-date-picker[data-disabled] { opacity: 0.6; }
 /* TimeField (.x-time-field): typed time of day or duration in the mono face */

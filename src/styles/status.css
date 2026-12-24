@@ -143,7 +143,7 @@
 
 /* Skeleton (.x-skeleton) */
 .x-skeleton { display: flex; flex-direction: column; gap: var(--x-space-2); width: 100%; }
-.x-skeleton[data-shape="circle"] { width: auto; }
+.x-skeleton[data-shape="circle"] { flex: none; width: max-content; }
 .x-skeleton-bar {
   display: block;
   height: 0.9em;
@@ -155,7 +155,7 @@
 }
 .x-skeleton-bar[data-last] { width: 60%; }
 .x-skeleton[data-shape="block"] .x-skeleton-bar { height: 96px; border-radius: var(--x-radius-md); }
-.x-skeleton[data-shape="circle"] .x-skeleton-bar { height: 32px; aspect-ratio: 1; width: auto; border-radius: 50%; }
+.x-skeleton[data-shape="circle"] .x-skeleton-bar { height: 32px; width: 32px; border-radius: 50%; }
 @keyframes x-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
 @media (prefers-reduced-motion: reduce) { .x-skeleton-bar { animation: none; } }
 

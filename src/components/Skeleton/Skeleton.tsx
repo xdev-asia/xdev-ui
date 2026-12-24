@@ -26,7 +26,9 @@ export interface SkeletonProps {
 export function Skeleton({ shape = "line", lines = 1, height, width, announce, labels, className }: SkeletonProps): JSX.Element {
   const l = { ...DEFAULT_LABELS, ...labels };
   const count = shape === "line" ? Math.max(1, Math.floor(lines)) : 1;
-  const style = height || width ? { height, width } : undefined;
+  // A circle has one size: either prop sets both sides.
+  const round = shape === "circle";
+  const style = height || width ? { height: height ?? (round ? width : undefined), width: width ?? (round ? height : undefined) } : undefined;
   return (
     <span className={cx("x-skeleton", className)} data-shape={shape} role={announce ? "status" : undefined}>
       {Array.from({ length: count }, (_, i) => (

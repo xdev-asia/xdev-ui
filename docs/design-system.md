@@ -38,7 +38,7 @@ A product people work in all day sets `data-density="<id>"` next to `data-theme`
 
 | density | for | what changes |
 |---|---|---|
-| `compact` | dense operations portals: intake, billing, approvals, service desk | buttons, icon buttons, fields and selects 28px (`--x-control-h`); table header and one-line rows 36px (`--x-row-h`); `Card` and `FormSection` padding 12px (`--x-panel-pad`); form rows 8px apart (`--x-form-gap`) and columns 16px; the label column of `FormSection labelSide="start"` 112px (`--x-label-w`); padding of the `AppShell` main region 8px at every width (`--x-shell-pad`); top bar 40px (`--h-header`) |
+| `compact` | dense operations portals: intake, billing, approvals, service desk | buttons, icon buttons, fields and selects 28px (`--x-control-h`); table header and one-line rows 36px (`--x-row-h`); `Card` and `FormSection` padding 12px (`--x-panel-pad`); `DescriptionList` rows 4px padding and 13px text; `Textarea` 56px or taller; form rows 8px apart (`--x-form-gap`) and columns 16px; the label column of `FormSection labelSide="start"` 112px (`--x-label-w`); padding of the `AppShell` main region 8px at every width (`--x-shell-pad`); top bar 40px (`--h-header`) |
 
 - **Touch keeps 44px.** Under `pointer: coarse` the control and row heights do not apply, so the hit areas in Responsive hold. Paddings and gaps still tighten.
 - A `Button`, `IconButton` or `Select` with `size="sm"` keeps its own size.
