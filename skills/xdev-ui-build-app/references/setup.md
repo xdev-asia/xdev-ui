@@ -18,6 +18,7 @@ import "./app.css";
 
 - `styles.css` carries tokens and every component; import it once, before `app.css`.
 - `fonts.css` is optional; without it the system stack is used.
+- `languages.css` is optional, after `styles.css`: add it when the app ships Thai, Khmer, Arabic, Hindi, Chinese, Japanese or Korean. Rules: `xdevui_get_guidelines topic="languages-and-fonts"`.
 - `index.html` sets `<html lang="en" data-theme="dark">`.
 
 ## App CSS

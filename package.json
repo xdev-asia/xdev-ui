@@ -58,6 +58,10 @@
       "xdev-source": "./src/styles/fonts.css",
       "default": "./dist/fonts.css"
     },
+    "./languages.css": {
+      "xdev-source": "./src/styles/languages.css",
+      "default": "./dist/languages.css"
+    },
     "./tokens.json": {
       "xdev-source": "./tokens/tokens.json",
       "default": "./dist/tokens.json"

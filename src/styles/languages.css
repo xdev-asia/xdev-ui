@@ -1,0 +1,33 @@
+/* Optional: the interface font for Thai, Khmer, Arabic, Hindi, Chinese, Japanese and Korean, chosen by `lang`. Import after styles.css.
+   Vietnamese, English, Russian and Greek need nothing here: Roboto (fonts.css) carries them.
+   It names fonts and does not load the Noto families: link the one your page's language needs, or the reader's system font is used. */
+
+/* Latin letters and figures for Chinese and Japanese pages. “ ” … stay with the Chinese or Japanese font, at full width; the second file keeps Vietnamese names in one font.
+   Downloaded only when a page uses it. To self-host, declare the same two faces with your own files after this sheet. */
+@font-face { font-family: "Roboto for Han"; src: url("https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBA.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0-B6, U+B8-FF, U+131, U+152-153, U+20AC; }
+@font-face { font-family: "Roboto for Han"; src: url("https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3OUBGEe.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+
+/* 1. The font of each language. Custom properties only: `:lang()` matches every element inside, so a `font-family` here would also replace the mono font of codes. */
+:is(html, [lang]):lang(th) { --font-body: "Roboto", "Noto Sans Thai Looped", "Leelawadee UI", Thonburi, sans-serif; }
+:is(html, [lang]):lang(km) { --font-body: "Roboto", "Noto Sans Khmer", "Leelawadee UI", "Khmer Sangam MN", sans-serif; }
+:is(html, [lang]):lang(ar) { --font-body: "Roboto", "Noto Sans Arabic", "Segoe UI", "Geeza Pro", sans-serif; }
+:is(html, [lang]):lang(hi) { --font-body: "Roboto", "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", sans-serif; }
+:is(html, [lang]):is(:lang(zh-Hans), :lang(zh-CN), :lang(zh-SG)) { --font-body: "Roboto for Han", "Noto Sans SC", "PingFang SC", "Microsoft YaHei UI", sans-serif; }
+:is(html, [lang]):is(:lang(zh-Hant), :lang(zh-TW), :lang(zh-HK), :lang(zh-MO)) { --font-body: "Roboto for Han", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei UI", sans-serif; }
+:is(html, [lang]):lang(ja) { --font-body: "Roboto for Han", "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", sans-serif; }
+:is(html, [lang]):lang(ko) { --font-body: "Roboto", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; word-break: keep-all; overflow-wrap: break-word; }
+/* Tailwind's `font-sans` follows the language too. */
+:is(html, [lang]):is(:lang(th), :lang(km), :lang(ar), :lang(hi), :lang(zh), :lang(ja), :lang(ko)) { --font-sans: var(--font-body); }
+/* A passage in another language. No specificity, so codes and components keep their own font. */
+:where([lang]:not(html)) { font-family: var(--font-body); }
+
+/* 2. Room for marks above and below the letters. */
+:is(html, [lang]):is(:lang(th), :lang(km), :lang(ar), :lang(hi)) {
+  --type-body: 400 14px/1.7 var(--font-body);
+  --type-heading: 600 16px/1.5 var(--font-body);
+  --type-page-title: 700 20px/1.5 var(--font-body);
+}
+.x-auth-headline:is(:lang(th), :lang(km), :lang(ar), :lang(hi)) { line-height: 1.6; }
+
+/* 3. No letter-spacing where letters join or carry marks. */
+:is(.dialog-title, .x-auth-headline, .pane-head, .ws-group-head, .settings-nav-title):is(:lang(th), :lang(km), :lang(ar), :lang(hi)) { letter-spacing: 0; }

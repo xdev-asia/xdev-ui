@@ -17,6 +17,7 @@ Each release is also on GitHub Packages (`@xdev-asia:registry=https://npm.pkg.gi
 ```tsx
 import "@xdev-asia/ui/styles.css";      // tokens + all component CSS
 import "@xdev-asia/ui/fonts.css";       // optional: Roboto + JetBrains Mono (Google Fonts)
+import "@xdev-asia/ui/languages.css";   // optional, after styles.css: fonts for Thai, Khmer, Arabic, Hindi, Chinese, Japanese, Korean
 import { Button, TabStrip, BrandMark } from "@xdev-asia/ui";
 
 <html data-theme="dark">                // or "light"
@@ -29,6 +30,7 @@ import { Button, TabStrip, BrandMark } from "@xdev-asia/ui";
 | `@xdev-asia/ui/image` | `ImageCropper`, `ImageField` and crop helpers; needs the optional peer `react-easy-crop` |
 | `@xdev-asia/ui/styles.css` | tokens + component CSS |
 | `@xdev-asia/ui/styles.layered.css` | the same stylesheet inside `@layer xdev`. With Tailwind v4 import it instead of `styles.css` and declare the order first, `@layer theme, base, xdev, components, utilities;`, so Tailwind utilities win over component classes |
+| `@xdev-asia/ui/languages.css` | the interface font and line heights of languages Roboto does not carry, chosen by `lang`; see [Languages and fonts](docs/design-system.md#languages-and-fonts) |
 | `@xdev-asia/ui/tailwind.css` | Tailwind v4 theme: colours, radii, fonts and breakpoints from the tokens |
 | `@xdev-asia/ui/tokens.css` | tokens only (CSS custom properties, dark + light) |
 | `@xdev-asia/ui/tokens.json` | token source |

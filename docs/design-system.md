@@ -70,6 +70,45 @@ A product that wants depth sets `data-material="<id>"` next to `data-theme` (and
 - **Type.** Roboto for interface text (13px controls and menus, 14px body, 18px dialog titles); JetBrains Mono for code, paths, counts and keys (10â€“12px).
 - **Contrast.** `text-3` is the quietest text step (timestamps, counts, placeholders, hints). It is still 4.5:1 on every workspace ground in both themes, so it may carry text a user reads. Use `--line-strong` (at least 3:1) for the edge of a control that has no other boundary; `--line` stays a decorative hairline between regions.
 
+## Languages and fonts
+
+Roboto (`fonts.css`) draws English, Vietnamese, Russian and Greek. It has no Thai, Khmer, Arabic, Hindi, Chinese, Japanese or Korean letters: without `languages.css` the browser picks a font the design never chose.
+
+```tsx
+import "@xdev-asia/ui/fonts.css";
+import "@xdev-asia/ui/styles.css";
+import "@xdev-asia/ui/languages.css";
+```
+
+`languages.css` picks the font by `lang`, gives Thai, Khmer, Arabic and Hindi taller lines, and drops their letter-spacing. It names fonts and does not load the Noto families. Link the one the page's language needs, or leave it out and the reader's system font is used:
+
+```html
+<html lang="th">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai+Looped:wght@400;600;700&display=swap">
+```
+
+| `lang` | font | KB |
+|---|---|---|
+| `th` | Noto Sans Thai Looped | 22 |
+| `km` | Noto Sans Khmer | 33 |
+| `ar` | Noto Sans Arabic | 58 |
+| `hi` | Noto Sans Devanagari | 59 |
+| `ko` | Noto Sans KR | 106 |
+| `ja` | Noto Sans JP | 557 |
+| `zh-Hans`, `zh-CN`, `zh-SG` | Noto Sans SC | 782 |
+| `zh-Hant`, `zh-TW`, `zh-HK`, `zh-MO` | Noto Sans TC | 874 |
+
+KB: one page of 3,000 characters in one weight, from Google Fonts in December 2026. For Chinese and Japanese work tools prefer the system font: no link, no download.
+
+- **Say the language.** `lang` on `<html>`, and again on a passage in another language. Plain `zh` picks no font: name the form, because the same character is drawn differently in each.
+- **Whole pages, not parts.** Components take their font from `<html>`. A `lang` further in changes the font of plain text only.
+- **Another font** for a language: set `--font-body` on `html[lang]:lang(th)`, never `font-family`; `:lang()` matches every element inside, codes included.
+- **Mono is for codes, keys and figures.** JetBrains Mono has no letters for the languages above.
+- **Vietnamese.** Heading line height 1.3 or more, no fixed height or `overflow: hidden` that hugs the letters, and no all capitals: marks stack on them.
+- **Arabic.** Also set `dir="rtl"`. No italics. Wrap codes and prices in `<bdi>`.
+- **Numbers, money and dates** go through `Intl` with the page's locale. Figures that are compared keep `font-variant-numeric: tabular-nums`.
+- **Offline apps.** `languages.css` takes the Latin letters of Chinese and Japanese pages from Google Fonts, under the name `Roboto for Han`. Declare the same two `@font-face` rules with your own files after it.
+
 ## Iconography
 
 - Line icons on a 24 grid, stroke `currentColor` 1.75, round caps and joins, no fills.

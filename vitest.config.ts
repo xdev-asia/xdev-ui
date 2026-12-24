@@ -10,6 +10,7 @@ export default defineConfig({
       { find: /^@xdev-asia\/ui\/styles\.css$/, replacement: src("./src/styles/index.css") },
       { find: /^@xdev-asia\/ui\/tokens\.css$/, replacement: src("./src/styles/tokens.css") },
       { find: /^@xdev-asia\/ui\/fonts\.css$/, replacement: src("./src/styles/fonts.css") },
+      { find: /^@xdev-asia\/ui\/languages\.css$/, replacement: src("./src/styles/languages.css") },
     ],
   },
   test: {
