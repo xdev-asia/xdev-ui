@@ -181,6 +181,7 @@ const manifest = {
     `pnpm add ${pkg.name}   # from npmjs.com, no token needed`,
     `import "${pkg.name}/styles.css";`,
     `import "${pkg.name}/fonts.css"; // optional`,
+    `import "${pkg.name}/languages.css"; // optional, after styles.css: fonts for th, km, ar, hi, zh, ja, ko`,
     `<html data-theme="dark">  // or "light"`,
   ].join("\n"),
   sharedTypes: read("src/types.ts"),

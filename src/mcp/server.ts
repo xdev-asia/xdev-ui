@@ -201,6 +201,7 @@ Topics: ${TOPICS.join(", ")}.
   - setup: install, CSS imports, theme attribute, shared types (SessionState, PrState, ...)
   - content-fundamentals: voice, labels, bilingual en/vi rules
   - visual-foundations: token layers, spacing, radius, accent, motion, type rules
+  - languages-and-fonts: which font each language needs, languages.css, rules for Vietnamese and right-to-left pages
   - iconography, brand: icon grid and logo v12 rules
 Use topic="all" only when you need everything at once.`,
       inputSchema: z.strictObject({
