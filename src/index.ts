@@ -84,6 +84,7 @@ export * from "./components/ModelChip/ModelChip";
 export * from "./components/Emblem/Emblem";
 export * from "./components/Card/Card";
 export * from "./components/EmptyState/EmptyState";
+export * from "./components/StatusPage/StatusPage";
 export * from "./components/SettingRow/SettingRow";
 export * from "./components/CodeBlock/CodeBlock";
 export * from "./components/Spinner/Spinner";

@@ -21,8 +21,8 @@ export type RouteName =
   | "sign-in"
   | "not-found";
 
-/** Status pages the console can show; 404 is also what an unknown path renders. */
-export const EXCEPTIONS = ["403", "404", "500"] as const;
+/** Status pages the console can show (kinds of `StatusPage`); 404 is also what an unknown path renders. */
+export const EXCEPTIONS = ["401", "403", "404", "429", "500", "503", "504", "offline"] as const;
 export type ExceptionCode = (typeof EXCEPTIONS)[number];
 /** Leaves of the nested-menu demo. */
 export const NESTED = ["menu1-1", "menu1-2", "menu2"] as const;
@@ -75,7 +75,7 @@ export function matchRoute(input: string): Route {
   const section = /^\/settings\/([^/]+)$/.exec(path)?.[1];
   const sectionId = section !== undefined ? decode(section) : null;
   if (sectionId !== null) return { name: "settings", params: { section: sectionId }, path };
-  const code = /^\/exception\/(\d{3})$/.exec(path)?.[1];
+  const code = /^\/exception\/(\w+)$/.exec(path)?.[1];
   if (code !== undefined && (EXCEPTIONS as readonly string[]).includes(code)) return { name: "exception", params: { code }, path };
   if (path === "/exception/unknown") return { name: "exception", params: { code: "unknown" }, path };
   const access = /^\/access\/([\w-]+)$/.exec(path)?.[1];

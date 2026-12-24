@@ -9,6 +9,7 @@ Message for a list, pane or view with nothing in it yet, with a hint and an opti
 - `art` replaces the small icon tile with a decorative picture in a centred view (an illustration of a lock for 403); it is `aria-hidden`, so the title must say what happened.
 - `figure` puts a large figure above the title in a whole-page status view (`size="center"`), such as "403", "404" or "500"; it is read before the title, so the title still says what happened.
 - `inline` inside a pane or list: one muted line, no icon. `center` for a whole view.
+- For 401, 403, 404, 429, 5xx and offline use `StatusPage`, which has the pictures and the texts.
 - Title states what is missing ("No worktrees yet"), not an error. Errors use `Banner`.
 - Hint says how to fill it in one line; actions offer that step (one primary at most).
 - No illustrations or emoji; the icon tile uses `--x-color-signal-soft`.

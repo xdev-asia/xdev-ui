@@ -54,6 +54,10 @@
       "hash": "#/outside/docs"
     },
     {
+      "name": "e401",
+      "hash": "#/exception/401"
+    },
+    {
       "name": "e403",
       "hash": "#/exception/403"
     },
@@ -62,8 +66,24 @@
       "hash": "#/exception/404"
     },
     {
+      "name": "e429",
+      "hash": "#/exception/429"
+    },
+    {
       "name": "e500",
       "hash": "#/exception/500"
+    },
+    {
+      "name": "e503",
+      "hash": "#/exception/503"
+    },
+    {
+      "name": "e504",
+      "hash": "#/exception/504"
+    },
+    {
+      "name": "offline",
+      "hash": "#/exception/offline"
     },
     {
       "name": "unknown",
