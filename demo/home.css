@@ -1,13 +1,11 @@
-/* Home, on xdev-ui tokens and the glass material (data-material="glass" on <html>), after Apple's Human Interface
-   Guidelines and their Liquid Glass guidance:
-   - Two layers. Content (cards, code, figures, the window mocks) is the frosted standard material over the backdrop
-     picture, never glass. The functional layer floats above it as glass: the nav capsule, the Docs menu, the phone
-     sheet, the search dialog and the "Run finished" card. No glass on glass.
-   - Shape: capsule buttons and nav; large concentric corners (a child is its parent's radius minus the gap).
-   - Type: semibold headlines with tight tracking, regular body, one accent for the next action.
-   - Motion: one hero entrance, hover lifts on fine pointers, nothing reveals on scroll; reduced motion and reduced
-     transparency honoured.
-   One section per screen on a 12-column grid, as before. */
+/* Home, on the "fold" ground (data-ground="fold" on <html>): colours from the logo, flat planes, no blur.
+   - The logo is two folded blades. The hero art and the closing panel are the same fold, drawn large: a lit half, a
+     shaded half, and the agent's orange blade beside yours. Nothing else on the page uses orange.
+   - Surfaces: a tinted page, white cards (dark: blue ink that gets lighter as it rises). One line round a card, no
+     shadow; only what floats (menus, search, the run card) has one.
+   - Type: headlines in Be Vietnam Pro, the brand's typeface; text in the kit's own font.
+   - Motion: one hero entrance; hover only on fine pointers; nothing reveals on scroll; reduced motion honoured.
+   One section per screen on a 12-column grid. */
 :root {
   --nav: 72px;
   --padt: 120px;
@@ -17,15 +15,18 @@
   --hpadb: 64px;
   --gap: 24px;
   --gutter: var(--gap);
-  --r-lg: 20px;   /* cards, frames, panels */
-  --r-xl: 28px;   /* the hero art and the closing panel */
-  --r-tile: 16px; /* icon tiles */
+  --r-lg: 12px;   /* cards, frames, panels */
+  --r-xl: 16px;   /* the hero art */
+  --r-tile: 10px; /* icon tiles */
+  --display: "Be Vietnam Pro", var(--font-body);
+  /* the fold, from assets/brand: the lit and the shaded half of your blade, and the agent's */
+  --fold-lit: #2f62e6;
+  --fold-shade: #1a3db3;
+  --fold-agent: #ff7a3d;
+  --fold-agent-shade: #d94e14;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
   --link: color-mix(in srgb, var(--x-color-accent) 70%, var(--text-1));
-  /* tasteskill: no shadowed buttons on the page */
-  --x-shadow-btn: none;
-  --x-shadow-btn-quiet: none;
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 0; scroll-behavior: auto; }
@@ -45,8 +46,8 @@ p code { font-size: 0.875em; padding: 1px 6px; border-radius: var(--radius-s); b
 .hp-skip:focus-visible { transform: none; outline: 2px solid var(--x-color-focus); }
 
 /* ---------- type ---------- */
-.hp-hero h1 { font-size: 72px; line-height: 1.02; font-weight: 600; letter-spacing: -0.035em; text-wrap: balance; }
-.hp-sec h2, .hp-close h2 { font-size: 52px; line-height: 1.08; font-weight: 600; letter-spacing: -0.028em; text-wrap: balance; }
+.hp-hero h1 { font-family: var(--display); font-size: 64px; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; }
+.hp-sec h2, .hp-close h2 { font-family: var(--display); font-size: 44px; line-height: 1.15; font-weight: 700; letter-spacing: -0.025em; text-wrap: balance; }
 .hp-lead { margin-top: 24px; max-width: 62ch; font-size: 20px; line-height: 1.5; color: var(--text-2); text-wrap: pretty; }
 .hp-sub { margin-top: 16px; max-width: 62ch; font-size: 16px; color: var(--text-2); text-wrap: pretty; }
 .hp-small, .hp-proof { font-size: 14px; color: var(--text-2); }
@@ -62,25 +63,16 @@ h3 { font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01e
 .hp-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; text-decoration: none; color: var(--text-2); font-size: 15px; font-weight: 400; }
 .hp-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 44px; padding: 0 22px; border-radius: 999px; font-size: 16px; font-weight: 500; text-decoration: none;
+  min-height: 44px; padding: 0 20px; border-radius: 10px; font-size: 16px; font-weight: 600; text-decoration: none;
   transition: transform 150ms var(--ease), background-color 150ms var(--ease);
 }
-.hp-btn-xl { width: min(100%, 640px); min-height: 72px; margin-top: 32px; font-size: 24px; font-weight: 500; letter-spacing: -0.01em; }
+.hp-btn-xl { min-height: 56px; margin-top: 32px; padding-inline: 32px; font-size: 18px; }
 
-/* ---------- nav: a glass capsule floating over the page (functional layer) ---------- */
-.hp-nav { position: fixed; inset: 12px 0 auto; z-index: 40; pointer-events: none; }
-.hp-nav-bar {
-  display: flex; align-items: center; gap: 32px; height: calc(var(--nav) - 16px); padding: 0 6px 0 20px; pointer-events: auto;
-  border: 1px solid var(--line); border-radius: 999px;
-}
-.hp-nav-bar, .hp-mega, .hp-sheet, .hp-run, .hp-pal {
-  background: var(--x-glass-fill);
-  -webkit-backdrop-filter: blur(var(--x-glass-blur)) saturate(var(--x-glass-saturate));
-  backdrop-filter: blur(var(--x-glass-blur)) saturate(var(--x-glass-saturate));
-  box-shadow: inset 0 1px 0 var(--x-glass-highlight), var(--shadow-menu);
-}
-/* Nav items sit on the capsule's glass: no fills or borders of their own; the action is the one tinted capsule. */
-.hp-nav-actions .x-icon-btn, .hp-nav-actions .ws-icon-btn { border-color: transparent; background: transparent; border-radius: 999px; }
+/* ---------- nav: a flat bar on the page's own colour ---------- */
+.hp-nav { position: fixed; inset: 0 0 auto; z-index: 40; border-bottom: 1px solid var(--line); background: var(--bg-0); }
+.hp-nav-bar { display: flex; align-items: center; gap: 32px; height: var(--nav); }
+.hp-mega, .hp-sheet, .hp-run, .hp-pal { background: var(--bg-1); box-shadow: var(--shadow-menu); }
+.hp-nav-actions .x-icon-btn, .hp-nav-actions .ws-icon-btn { border-color: transparent; background: transparent; }
 .hp-brand { display: inline-flex; align-items: center; min-height: 44px; gap: 10px; font-weight: 500; font-size: 17px; text-decoration: none; color: var(--text-1); }
 .hp-nav-links { display: flex; align-items: center; gap: 28px; }
 .hp-link-menu { display: inline-flex; align-items: center; gap: 4px; }
@@ -88,11 +80,11 @@ h3 { font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01e
 .hp-link-menu[aria-expanded="true"] { color: var(--text-1); }
 .hp-link-menu[aria-expanded="true"] .x-icon { transform: rotate(180deg); }
 .hp-nav-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
-.hp-nav-cta { margin-left: 8px; }
+.hp-nav-cta { min-height: 40px; margin-left: 8px; padding: 0 16px; font-size: 15px; }
 .hp-nav-toggle { display: none; }
 .hp-mega {
   position: absolute; inset: calc(100% + 8px) 0 auto; width: min(100% - 2 * var(--gut), 1280px); margin-inline: auto;
-  pointer-events: auto; border: 1px solid var(--line); border-radius: var(--r-lg);
+  border: 1px solid var(--line); border-radius: var(--r-lg);
 }
 .hp-mega > .hp-wrap { width: auto; padding-inline: 32px; }
 .hp-mega[hidden], .hp-sheet[hidden] { display: none; }
@@ -103,10 +95,10 @@ h3 { font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01e
 .hp-mega-name { font-size: 15px; font-weight: 500; color: var(--text-1); }
 .hp-mega-line { font-size: 14px; color: var(--text-2); }
 .hp-mega-card { grid-column: 10 / span 3; align-content: start; padding: 0; }
-.hp-mega-panel { display: block; height: 160px; margin-bottom: 12px; overflow: hidden; border-radius: calc(var(--r-lg) - 8px); background: radial-gradient(80% 90% at 70% 0%, color-mix(in oklab, var(--accent) 22%, transparent), transparent 70%), var(--bg-1); }
+.hp-mega-panel { display: block; height: 160px; margin-bottom: 12px; overflow: hidden; border-radius: calc(var(--r-lg) - 8px); background: var(--fold-lit); }
 .hp-mega-panel img { display: block; width: 140px; height: auto; margin: 24px 0 0 auto; margin-right: 24px; border-radius: 16px 16px 0 0; border: 1px solid var(--line); border-bottom: 0; }
 .hp-sheet {
-  position: fixed; inset: calc(var(--nav) + 4px) 12px 12px; overflow: auto; overscroll-behavior: contain; pointer-events: auto;
+  position: fixed; inset: calc(var(--nav) + 4px) 12px 12px; overflow: auto; overscroll-behavior: contain;
   padding: 8px 0 24px; border: 1px solid var(--line); border-radius: var(--r-lg);
 }
 .hp-sheet > .hp-wrap { width: auto; padding-inline: 20px; }
@@ -117,9 +109,10 @@ h3 { font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01e
 main > section, .hp-closing { position: relative; }
 .hp-hero { height: 100svh; padding: calc(var(--nav) + var(--hgap)) 0 var(--hpadb); overflow: hidden; }
 .hp-sec { height: calc(var(--h, 1) * 100svh); padding: var(--padt) 0 var(--padb); overflow: hidden; }
+#components { height: auto; min-height: 100svh; }
 .hp-sec > .hp-wrap { display: flex; flex-direction: column; height: 100%; }
 .hp-sec > .hp-grid { display: grid; }
-.hp-ground-surface { background: var(--bg-1); }
+.hp-ground-surface { border-block: 1px solid var(--line); background: var(--bg-1); }
 .hp-head { max-width: 760px; }
 
 /* split: text on columns 1-5, the visual on 7-12, top-aligned */
@@ -130,23 +123,23 @@ main > section, .hp-closing { position: relative; }
 /* ---------- hero: collage ---------- */
 .hp-hero > .hp-wrap { height: 100%; }
 .hp-hero-grid { height: 100%; align-items: start; }
-.hp-hero-text { grid-column: 1 / span 5; display: flex; flex-direction: column; align-items: flex-start; }
+.hp-hero-text { grid-column: 1 / span 5; align-self: center; display: flex; flex-direction: column; align-items: flex-start; }
 .hp-mask { display: block; overflow: hidden; padding-bottom: 0.08em; }
 .hp-mask > span { display: block; }
 .hp-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .hp-proof { margin-top: 24px; }
 .hp-art {
   grid-column: 7 / span 6; position: relative; height: 100%; overflow: hidden; container-type: inline-size;
-  border-radius: var(--r-xl);
-  background:
-    radial-gradient(70% 60% at 85% 0%, color-mix(in oklab, var(--accent) 30%, transparent), transparent 70%),
-    radial-gradient(60% 50% at 0% 100%, color-mix(in oklab, var(--signal) 12%, transparent), transparent 70%),
-    var(--bg-1);
+  border-radius: var(--r-xl); background: var(--fold-lit);
 }
-.hp-art-win { position: absolute; inset: 64px 32px 32px 64px; }
+/* the shaded half of your blade, then the agent's blade crossing it at the far edge */
+.hp-art::before, .hp-art::after { content: ""; position: absolute; inset: 0; }
+.hp-art::before { background: var(--fold-shade); clip-path: polygon(0 58%, 100% 30%, 100% 100%, 0 100%); }
+.hp-art::after { background: linear-gradient(var(--fold-agent) 50%, var(--fold-agent-shade) 50%); clip-path: polygon(100% 0, 78% 0, 90% 50%, 78% 100%, 100% 100%); }
+.hp-art-win { position: absolute; inset: 48px 48px 48px 40px; z-index: 1; }
 .hp-art-win > .hp-app { height: 100%; }
 .hp-run {
-  position: absolute; left: 96px; bottom: 208px; z-index: 1; width: 300px; padding: 14px 16px 16px;
+  position: absolute; left: 20px; bottom: 208px; z-index: 2; width: 280px; padding: 14px 16px 16px;
   border: 1px solid var(--line); border-radius: var(--r-lg); color: var(--text-1);
 }
 .hp-run-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; font-size: 14px; }
@@ -200,6 +193,7 @@ main > section, .hp-closing { position: relative; }
 .hp-fit-cover > .hp-fit-in { transform-origin: 0 0; }
 .hp-console { display: grid; grid-template-columns: 232px minmax(0, 1fr); width: 1280px; height: 720px; background: var(--bg-0); text-align: left; }
 .hp-console-side { display: flex; flex-direction: column; gap: 2px; padding: 0 8px; border-right: 1px solid var(--line); background: var(--bg-1); }
+.hp-console-side .settings-nav { width: auto; padding: 0; border-right: 0; }
 .hp-console-brand { display: flex; align-items: center; gap: 8px; height: 52px; padding-inline: 8px; font-weight: 500; }
 .hp-console-group { margin: 14px 8px 4px; font-size: 12px; font-weight: 500; color: var(--text-3); }
 .hp-console-main { display: flex; flex-direction: column; min-width: 0; }
@@ -232,13 +226,13 @@ main > section, .hp-closing { position: relative; }
 .hp-filter-label { flex-basis: 100%; }
 .hp-filter > .search { width: 280px; }
 .hp-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.hp-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; gap: var(--gap); flex: 1; min-height: 0; margin-top: 24px; }
+.hp-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 296px; grid-auto-flow: dense; gap: var(--gap); margin-top: 24px; }
 .hp-card { position: relative; display: flex; flex-direction: column; min-height: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg-1); transition: transform 150ms var(--ease), border-color 150ms var(--ease); }
 .hp-card:has(a:focus-visible) { outline: 2px solid var(--x-color-focus); outline-offset: 2px; }
 .hp-card-stage { position: relative; contain: paint; flex: 1 1 0; min-height: 0; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--bg-0); }
 .hp-card[data-wide] { grid-column: span 2; flex-direction: row; }
 .hp-card[data-wide] .hp-card-stage { flex: 3 1 0; border-bottom: 0; border-right: 1px solid var(--line); }
-.hp-card[data-wide] .hp-card-text { flex: 2 1 0; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 8px; min-width: 0; }
+.hp-card[data-wide] .hp-card-text { flex: 2 1 0; display: flex; flex-direction: column; justify-content: center; padding-bottom: 8px; min-width: 0; }
 .hp-card[data-wide] p { margin-top: 0; }
 .hp-card-none { display: grid; place-items: center; height: 100%; color: var(--text-3); }
 .hp-card h3 { padding: 4px 16px 0; font-size: 18px; }
@@ -267,9 +261,8 @@ main > section, .hp-closing { position: relative; }
 
 /* ---------- themes ---------- */
 .hp-themes { display: grid; gap: var(--gap); }
-/* Each sample carries data-material="glass" too, so it paints its own theme's backdrop (glass.css). */
-.hp-theme { padding: 24px; border: 1px solid var(--line); border-radius: var(--r-lg); color: var(--text-1); }
-.hp-theme .x-card { border-radius: calc(var(--r-lg) - 8px); }
+.hp-theme { padding: 24px; background: var(--bg-0); border: 1px solid var(--line); border-radius: var(--r-lg); color: var(--text-1); }
+.hp-theme .x-card { border-radius: 8px; }
 .hp-theme-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 12px 0; }
 .hp-theme-actions { display: flex; justify-content: flex-end; gap: 8px; }
 
@@ -300,16 +293,15 @@ main > section, .hp-closing { position: relative; }
 /* code on the page wraps: no sideways scroller inside a section */
 .hp-sec .connect-code pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 
-/* ---------- footer.closing: close-type on the lit ground ---------- */
+/* ---------- footer.closing: the fold again, edge to edge ---------- */
 .hp-closing {
-  height: calc(100svh - 8px); margin: 0 8px 8px; padding: var(--padt) 0 var(--padb); overflow: hidden;
-  border-radius: var(--r-xl);
-  background:
-    radial-gradient(70% 70% at 80% 0%, color-mix(in oklab, var(--accent) 22%, transparent), transparent 70%),
-    var(--bg-1);
+  --bg-0: var(--fold-shade); --text-1: #ffffff; --text-2: #ffffff; --x-color-focus: #ffffff;
+  min-height: 80svh; padding: var(--padt) 0 var(--padb); overflow: hidden; color: var(--text-1); background: var(--fold-shade);
 }
-.hp-closing > .hp-wrap { width: min(100% - 2 * var(--gut) + 16px, 1280px); }
-.hp-closing-in { display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
+.hp-closing::before { content: ""; position: absolute; inset: 0; background: var(--fold-lit); clip-path: polygon(0 0, 100% 0, 100% 34%, 0 62%); }
+.hp-closing > .hp-wrap { position: relative; }
+.hp-closing .hp-btn { background: #ffffff; color: var(--fold-shade); }
+.hp-closing-in { display: flex; flex-direction: column; justify-content: space-between; gap: 96px; min-height: calc(80svh - var(--padt) - var(--padb)); }
 .hp-close .hp-small { margin-top: 16px; }
 .hp-foot { display: grid; gap: 32px; }
 .hp-foot-cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
@@ -322,9 +314,8 @@ main > section, .hp-closing { position: relative; }
 
 /* ---------- palette ---------- */
 .hp-pal { width: min(640px, calc(100vw - 24px)); max-height: min(560px, calc(100svh - 48px)); margin-top: 12svh; padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); color: var(--text-1); }
-.hp-pal { box-shadow: inset 0 1px 0 var(--x-glass-highlight), var(--shadow-dialog); }
-/* An interrupting task: glass over a dimming layer. */
-.hp-pal::backdrop { background: color-mix(in oklab, var(--x-glass-base) 55%, transparent); }
+.hp-pal { box-shadow: var(--shadow-dialog); }
+.hp-pal::backdrop { background: rgb(10 15 34 / 0.55); }
 .hp-pal-box { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; max-height: inherit; }
 .hp-pal-input { width: 100%; height: 52px; padding: 0 18px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: inherit; font: inherit; font-size: 16px; }
 .hp-pal-input:focus-visible { outline: none; }
@@ -357,7 +348,7 @@ main > section, .hp-closing { position: relative; }
   .hp-btn:hover { transform: translateY(-1px); }
   .btn.hp-btn:hover { background: color-mix(in srgb, var(--x-color-accent) 86%, var(--text-1)); }
   .btn-secondary.hp-btn:hover { background: var(--bg-3); }
-  .hp-card:hover, .hp-app-frame:hover { transform: translateY(-2px); border-color: color-mix(in oklab, var(--accent) 50%, var(--line)); }
+  .hp-card:hover, .hp-app-frame:hover { transform: translateY(-2px); border-color: color-mix(in oklab, var(--accent) 60%, var(--line)); }
   .hp-mega-col a:hover .hp-mega-name, .hp-mega-card:hover .hp-mega-name { color: var(--link); }
   .hp-mega-card:hover img { transform: scale(1.02); }
   .hp-mega-card img { transition: transform 600ms var(--ease); }
@@ -367,8 +358,8 @@ main > section, .hp-closing { position: relative; }
 /* ---------- 1024 to 1279 ---------- */
 @media (max-width: 1279.98px) {
   .hp-nav-links { gap: 20px; }
-  .hp-hero h1 { font-size: 58px; }
-  .hp-sec h2, .hp-close h2 { font-size: 46px; }
+  .hp-hero h1 { font-size: 52px; }
+  .hp-sec h2, .hp-close h2 { font-size: 40px; }
   .hp-run { display: none; }
   .hp-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
@@ -379,7 +370,7 @@ main > section, .hp-closing { position: relative; }
   .hp-nav-links, .hp-nav-cta { display: none; }
   .hp-nav-toggle { display: inline-flex; }
   /* the tablet: each section exactly one or two screens; the two-screen ones say so */
-  #components, #install { --h: 2; }
+  #install { --h: 2; }
   .hp-hero-grid { display: flex; flex-direction: column; align-items: stretch; gap: 32px; height: 100%; }
   .hp-hero-text, .hp-art { width: 100%; }
   .hp-art { flex: 1; min-height: 220px; height: auto; }
@@ -389,30 +380,26 @@ main > section, .hp-closing { position: relative; }
   .hp-themes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hp-app-frame { flex: none; aspect-ratio: 16 / 10; }
   .hp-device-stage { height: 640px; }
-  .hp-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; flex: none; }
+  .hp-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; }
   .hp-card[data-wide] .hp-card-stage { height: 180px; }
   .hp-card-stage { flex: none; height: 150px; }
   .hp-steps { grid-template-columns: minmax(0, 1fr); }
   .hp-sec .hp-usage { display: grid; grid-template-columns: minmax(0, 1fr); }
   .hp-usage-text, .hp-usage-out { grid-column: 1 / -1; }
-  .hp-closing { height: auto; min-height: calc(100svh - 8px); }
-  .hp-closing-in { gap: 96px; }
 }
 
 /* ---------- phone ---------- */
 @media (max-width: 639.98px) {
   :root { --nav: 64px; --padt: 96px; --padb: 48px; --gut: 20px; --hgap: 40px; --hpadb: 24px; --gap: 12px; }
-  .hp-nav { inset: 8px 0 auto; }
-  .hp-nav-bar { width: calc(100% - 16px); padding-left: 16px; }
-  .hp-hero h1 { font-size: 44px; line-height: 1.04; }
-  .hp-sec h2, .hp-close h2 { font-size: 34px; line-height: 1.1; }
+  .hp-hero h1 { font-size: 40px; line-height: 1.12; }
+  .hp-sec h2, .hp-close h2 { font-size: 30px; line-height: 1.2; }
   .hp-icons { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
   .hp-lead { margin-top: 16px; font-size: 18px; }
   h3 { font-size: 18px; }
   .hp-actions { width: 100%; margin-top: 24px; }
   .hp-actions .hp-btn, .hp-sheet-foot .hp-btn { width: 100%; }
   .hp-proof { margin-top: 16px; }
-  .hp-art-win { top: 16px; left: 16px; right: 16px; }
+  .hp-art-win { inset: 16px 40px 16px 16px; }
   .hp-run { display: none; }
   /* a phone: each section at least its screens, growing with what it holds */
   .hp-sec { height: auto; min-height: calc(var(--hm, 1) * 100lvh); }
@@ -432,30 +419,15 @@ main > section, .hp-closing { position: relative; }
   .hp-device-stage { height: 520px; }
   .hp-filter > .search { width: 100%; }
   .hp-btn-xl { min-height: 48px; font-size: 18px; }
-  .hp-closing { margin: 0; border-radius: 0; min-height: 100svh; }
-  .hp-closing > .hp-wrap { width: min(100% - 2 * var(--gut), 1280px); }
   .hp-foot-brand { grid-column: 1 / -1; margin-bottom: 24px; }
   .hp-foot-cols nav { grid-column: span 6; }
   .hp-pal-list a { grid-template-columns: 1fr auto; }
   .hp-pal-sum { display: none; }
 }
 
-/* ---------- the backdrop picture behind the glass material, per theme (also inside the theme samples) ----------
-   A site variable, not --x-glass-backdrop: the material's own theme blocks set that one with more specificity on a
-   pane that names its theme. */
-[data-theme="dark"] { --hp-backdrop: url("./glass/backdrop-dark.webp"); }
-[data-theme="light"] { --hp-backdrop: url("./glass/backdrop-light.webp"); }
-:root[data-material="glass"] body::before, .hp-theme[data-material="glass"] { background-image: var(--hp-backdrop); }
-
-/* ---------- flat again: reduced transparency, more contrast, no backdrop-filter (the fill is solid there) ---------- */
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .hp-nav-bar, .hp-mega, .hp-sheet, .hp-run, .hp-pal { -webkit-backdrop-filter: none; backdrop-filter: none; }
-  :root[data-material="glass"] body::before, .hp-theme[data-material="glass"] { background-image: none; }
-}
 @media (prefers-contrast: more) {
-  .hp-nav-bar, .hp-mega, .hp-sheet, .hp-run, .hp-pal { border-color: var(--line-strong); }
+  .hp-mega, .hp-sheet, .hp-run, .hp-pal { border-color: var(--line-strong); }
 }
 @media (forced-colors: active) {
-  .hp-theme[data-material="glass"] { background-image: none; }
-  .hp-nav-bar, .hp-mega, .hp-sheet, .hp-run, .hp-pal { -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+  .hp-btn { border: 1px solid ButtonText; }
 }

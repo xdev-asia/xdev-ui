@@ -55,15 +55,15 @@
 [data-density="compact"] .ws-field:not([data-invalid]) :is(input, .kit-textarea)[readonly]:not(:disabled) { padding-inline: 0; border-color: transparent; background: transparent; }
 [data-density="compact"] :is(.ws-field:not([data-invalid]) .x-field-control:has(> input[readonly]:not(:disabled)), .x-combobox[data-readonly]:not([data-invalid]) .x-combobox-box) { padding-inline: 0; border-color: transparent; background: transparent; }
 
-/* data-ground="portal": the page is grey, so panels and fields are white and only a disabled field is grey. */
-[data-ground="portal"] :is(.x-card, .x-combobox-box, .search-input) { background: var(--bg-1); }
-[data-ground="portal"] .lang-select { background-color: var(--bg-1); }
-[data-ground="portal"] :is(.ws-field input, .x-field-control, .kit-textarea) { background: var(--bg-1); }
-[data-ground="portal"] :is(.ws-field .x-field-control input, .ws-field input[readonly]:not(:disabled)) { background: transparent; }
+/* data-ground="portal" and "fold": the page is tinted, so panels and fields are white and only a disabled field is grey. */
+:is([data-ground="portal"], [data-ground="fold"]) :is(.x-card, .x-combobox-box, .search-input) { background: var(--bg-1); }
+:is([data-ground="portal"], [data-ground="fold"]) .lang-select { background-color: var(--bg-1); }
+:is([data-ground="portal"], [data-ground="fold"]) :is(.ws-field input, .x-field-control, .kit-textarea) { background: var(--bg-1); }
+:is([data-ground="portal"], [data-ground="fold"]) :is(.ws-field .x-field-control input, .ws-field input[readonly]:not(:disabled)) { background: transparent; }
 [data-ground="portal"] .x-combobox:not([data-invalid]) .x-combobox-box:has(> .x-combobox-input:required:invalid) { background-color: var(--x-field-required-bg); }
-/* The tint repeats the asterisk while a required field is empty or not valid yet; it never stands alone. With content at
+/* Portal only. The tint repeats the asterisk while a required field is empty or not valid yet; it never stands alone. With content at
    the end of the field the wrapper is the box. */
 [data-ground="portal"] .ws-field:not([data-invalid]) .x-field-control:has(> input:required:invalid) { background-color: var(--x-field-required-bg); }
-[data-ground="portal"] .x-field-control:has(> input:disabled) { background-color: var(--bg-3); }
+:is([data-ground="portal"], [data-ground="fold"]) .x-field-control:has(> input:disabled) { background-color: var(--bg-3); }
 [data-ground="portal"] .ws-field:not([data-invalid]) :is(input, .kit-textarea, .lang-select):required:invalid { background-color: var(--x-field-required-bg); }
-[data-ground="portal"] :is(.ws-field input, .kit-textarea, .lang-select):disabled { background-color: var(--bg-3); color: var(--text-2); opacity: 1; }
+:is([data-ground="portal"], [data-ground="fold"]) :is(.ws-field input, .kit-textarea, .lang-select):disabled { background-color: var(--bg-3); color: var(--text-2); opacity: 1; }

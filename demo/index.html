@@ -1,19 +1,28 @@
 <!doctype html>
-<html lang="en" data-theme="dark" data-ground="ocean" data-material="glass" data-type="software">
+<html lang="en" data-theme="dark" data-ground="fold" data-type="software">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>xdev-ui: React UI kit for developer tools</title>
-    <meta name="description" content="128 React components, design tokens and an MCP server for developer tools and admin consoles. Dark and light, a glass material, English and Vietnamese." />
+    <meta name="description" content="133 React components, design tokens and an MCP server for developer tools and admin consoles. Dark and light, English and Vietnamese." />
     <meta name="page-type" content="software" />
     <meta name="site-kind" content="software" />
     <meta property="og:title" content="xdev-ui: React UI kit for developer tools" />
-    <meta property="og:description" content="128 React components, design tokens and an MCP server for developer tools and admin consoles." />
+    <meta property="og:description" content="133 React components, design tokens and an MCP server for developer tools and admin consoles." />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="./devices/desktop-dark.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0f1214" />
+    <meta name="theme-color" content="#eef1f8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d1226" media="(prefers-color-scheme: dark)" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@700;800&display=swap" />
+    <script>
+      // The theme before the first paint: the choice made here, else the system's.
+      try { var t = localStorage.getItem("xdev-ui-theme"); } catch (e) {}
+      if (t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.dataset.theme = t;
+    </script>
     <link rel="icon" href="./xdev-mark-tile.svg" />
   </head>
   <body>

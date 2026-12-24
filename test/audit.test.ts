@@ -273,7 +273,7 @@ describe("audit: token contrast", () => {
     const failures: string[] = [];
     type Ground = { id: string; tokens: { name: string; value: string | Record<string, string> }[] };
     const all: Ground[] = [{ id: "default", tokens: [] }, ...(json.color.grounds as Ground[])];
-    expect(all.map((g) => g.id)).toEqual(expect.arrayContaining(["default", "navy", "ocean"]));
+    expect(all.map((g) => g.id)).toEqual(expect.arrayContaining(["default", "navy", "fold", "ocean"]));
     for (const g of all) {
       for (const theme of ["dark", "light"]) {
         const set = Object.fromEntries(g.tokens.map((t) => [t.name, typeof t.value === "string" ? t.value : t.value[theme]]));

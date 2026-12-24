@@ -75,11 +75,11 @@ describe("appearance tokens", () => {
     }
     expect(tokensCss.match(/--x-control-h:/g)).toHaveLength(1);
   });
-  it("keeps every density and portal rule behind its attribute, and control heights away from touch", () => {
+  it("keeps every density and ground rule behind its attribute, and control heights away from touch", () => {
     const css = readFileSync(resolve(src, "styles/density.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
     for (const [, sel] of css.matchAll(/([^{};]+)\{/g)) {
       if (sel!.trim().startsWith("@media")) continue;
-      expect(sel!.trim()).toMatch(/^\[data-(density="compact"|ground="portal")\]/);
+      expect(sel!.trim()).toMatch(/^\[data-(density="compact"|ground="portal")\]|^:is\(\[data-ground="portal"\], \[data-ground="fold"\]\)/);
     }
     const open = css.slice(css.indexOf("\n}\n"));
     expect(open).not.toContain("--x-control-h");
