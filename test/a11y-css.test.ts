@@ -73,7 +73,7 @@ describe("accessibility CSS", () => {
     expect(rule).toBeGreaterThan(css.indexOf(".x-shell-actions > :not(.search) { flex: none; }"));
   });
   it("wraps a DateRangePicker that is too narrow instead of cutting its dates", () => {
-    expect(read("inputs.css")).toMatch(/\.x-date-range-picker \.x-date-control \{ flex-wrap: wrap; \}\n\.x-date-range-picker \.x-date-control input \{ box-sizing: border-box; min-width: /);
+    expect(read("inputs.css")).toMatch(/\.x-date-range-picker \.x-date-control \{ flex-wrap: wrap; \}\n\.x-date-range-picker \.x-date-control input \{ box-sizing: border-box; width: calc\(10ch \+ 2 \* var\(--x-space-2\) \+ 2px\); max-width: 100%; \}/);
   });
   it("compact density also tightens DescriptionList and Textarea", () => {
     const css = read("density.css");

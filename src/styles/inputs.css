@@ -578,7 +578,7 @@
 .x-date-control input { flex: 1 1 auto; min-width: 0; width: 11ch; font-variant-numeric: tabular-nums; }
 /* A line too short for both dates and the button wraps, so a date is not cut. */
 .x-date-range-picker .x-date-control { flex-wrap: wrap; }
-.x-date-range-picker .x-date-control input { box-sizing: border-box; min-width: min(100%, calc(10ch + 2 * var(--x-space-2) + 2px)); }
+.x-date-range-picker .x-date-control input { box-sizing: border-box; width: calc(10ch + 2 * var(--x-space-2) + 2px); max-width: 100%; }
 .x-date-range-sep { color: var(--x-color-muted); font-weight: 400; }
 .x-date-picker[data-disabled] { opacity: 0.6; }
 /* TimeField (.x-time-field): typed time of day or duration in the mono face */
