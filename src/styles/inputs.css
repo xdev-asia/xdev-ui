@@ -502,7 +502,7 @@
 /* ColorField (.x-colour-field) */
 .x-colour-field {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 32px 9ch 32px;
+  grid-template-columns: minmax(0, 1fr) 32px auto 32px;
   align-items: center;
   gap: var(--x-space-2);
 }
@@ -516,7 +516,10 @@
   background: none;
   cursor: pointer;
 }
+/* Seven characters and the caret, in the ch of its own mono face: the ch of the page font is narrower. */
 .x-colour-field-hex {
+  box-sizing: border-box;
+  width: calc(8ch + 2 * var(--x-space-2) + 2px);
   min-width: 0;
   min-height: 32px;
   padding: 0 var(--x-space-2);
@@ -533,12 +536,12 @@
 .x-colour-field-error { grid-column: 1 / -1; font-size: 12px; color: var(--x-color-danger); }
 @media (max-width: 639.98px) /* below --x-bp-sm */ {
   .x-colour-field { grid-template-columns: minmax(0, 1fr) 32px 32px; }
-  .x-colour-field-hex { grid-column: 1 / 3; grid-row: 2; }
+  .x-colour-field-hex { grid-column: 1 / 3; grid-row: 2; width: auto; }
   .x-colour-field-reset { grid-column: 3; grid-row: 2; }
 }
 
-/* FileDrop (.x-filedrop) */
-.x-filedrop { display: grid; gap: var(--x-space-2); }
+/* FileDrop (.x-filedrop): minmax(0, 1fr), because an auto column grows to the longest file name */
+.x-filedrop { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--x-space-2); }
 .x-filedrop-zone {
   display: grid;
   justify-items: center;
@@ -556,8 +559,8 @@
 .x-filedrop-zone[data-disabled] { opacity: 0.5; cursor: not-allowed; }
 .x-filedrop-zone small { font-size: 12px; }
 .x-filedrop-browse { color: color-mix(in srgb, var(--x-color-accent) 70%, var(--text-1)); font-weight: 600; text-decoration: underline; }
-.x-filedrop-errors { margin: 0; padding: 0; list-style: none; color: var(--x-color-danger); font-size: 13px; }
-.x-filedrop-list { display: grid; gap: var(--x-space-1); margin: 0; padding: 0; list-style: none; }
+.x-filedrop-errors { margin: 0; padding: 0; list-style: none; color: var(--x-color-danger); font-size: 13px; overflow-wrap: anywhere; }
+.x-filedrop-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--x-space-1); margin: 0; padding: 0; list-style: none; }
 .x-filedrop-item {
   display: flex;
   align-items: center;
@@ -567,7 +570,9 @@
   border-radius: var(--x-radius-sm);
   background: var(--x-color-panel);
 }
-.x-filedrop-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* A name that does not fit beside its size and state takes the whole line; they go under it. */
+.x-filedrop-main { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 0 var(--x-space-2); min-width: 0; }
+.x-filedrop-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
 .x-filedrop-size { color: var(--x-color-muted); font-size: 12px; }
 .x-filedrop-status { color: var(--x-color-muted); font: var(--type-status); white-space: nowrap; }
 .x-filedrop-progress { width: 80px; accent-color: var(--x-color-accent); }
