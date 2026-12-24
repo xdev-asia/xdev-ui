@@ -33,6 +33,7 @@ describe("matchRoute", () => {
     expect(matchRoute(hrefFor.legal("terms"))).toMatchObject({ name: "legal", params: { page: "terms" } });
     expect(matchRoute(hrefFor.unknown())).toMatchObject({ name: "exception", params: { code: "unknown" } });
     expect(matchRoute(hrefFor.exception("403"))).toMatchObject({ name: "exception", params: { code: "403" } });
+    expect(matchRoute(hrefFor.exception("offline"))).toMatchObject({ name: "exception", params: { code: "offline" } });
     expect(matchRoute("#/exception/418").name).toBe("not-found");
     expect(matchRoute(hrefFor.nested("menu1-2"))).toMatchObject({ name: "nested", params: { leaf: "menu1-2" } });
     expect(matchRoute("#/nested/menu9").name).toBe("not-found");

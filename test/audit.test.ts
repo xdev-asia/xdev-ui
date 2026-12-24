@@ -420,6 +420,8 @@ describe("audit: page rules", () => {
         `export const N = () => <Field label={t("pin")} type="password" reveal={false} autoComplete="off" />;`,
         `export const O = () => <Label htmlFor="x">{t("owner")}</Label>;`,
         `export const P = () => <Label htmlFor="x" required>{t("owner")}</Label>;`,
+        `export const Q = () => <StatusPage kind="404" locale={locale} />;`,
+        `export const R = () => <StatusPage kind="404" />;`,
         "",
       ].join("\n"),
       "en.ts": `export const en = { ok: "OK" };\n`,
@@ -437,6 +439,7 @@ describe("audit: page rules", () => {
         [11, "warn", "Spinner has no label"],
         [13, "warn", "Field has no labels;"],
         [16, "warn", "Label has no labels;"],
+        [18, "warn", "StatusPage has no la"],
       ]);
     } finally {
       rmSync(dir, { recursive: true, force: true });

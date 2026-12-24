@@ -710,6 +710,11 @@ export const previews: Record<string, { style: React.CSSProperties; render: (X: 
     style: {"padding": "16px", "width": "360px"},
     render: (X, h) => h(X.EmptyState, { size: "center", icon: "branch", title: "No worktrees yet", hint: "Create one to give an agent its own branch.", actions: h(X.Button, { variant: "primary", icon: "plus" }, "New worktree") }),
   },
+  "StatusPage": {
+    style: {"padding": "0", "width": "560px"},
+    render: (X, h) => h(X.StatusPage, { kind: "500", headingLevel: 2, time: "24 Dec 2026, 17:05", reference: "7f3a-19c2-e804",
+      actions: h(React.Fragment, null, h(X.Button, { variant: "primary" }, "Try again"), h(X.Button, null, "Go to the home page")) }),
+  },
   "FieldMessage": {
     style: {"display": "flex", "flexDirection": "column", "gap": "10px", "padding": "16px"},
     render: (X, h) => h(React.Fragment, null,

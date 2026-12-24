@@ -600,6 +600,8 @@ export function audit(dir, opts = {}) {
         }
         if (name === "Dialog" && p.has("confirmLabel") && p.has("cancelLabel")) return;
         if (name === "Spinner" && p.has("label")) return;
+        // StatusPage brings its words in en and vi.
+        if (name === "StatusPage" && p.has("locale")) return;
         add(file, t.line, "i18n-labels", "warn", `${name} has no labels; its built-in words are English, pass them from the strings files.`);
       });
     }

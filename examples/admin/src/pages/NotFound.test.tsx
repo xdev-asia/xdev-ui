@@ -11,12 +11,12 @@ const render = (locale: Locale) =>
   );
 
 describe("NotFound", () => {
-  it("renders a centered empty state with one action in en and vi", () => {
+  it("renders the 404 status page with one action in en and vi", () => {
     const en = render("en");
-    expect(en).toContain("Page not found");
+    expect(en).toContain("This page does not exist");
     expect(en).toContain("Go to dashboard");
     expect(en.match(/class="btn"/g)).toHaveLength(1);
-    expect(render("vi")).toContain("Không tìm thấy trang");
+    expect(render("vi")).toContain("Trang này không tồn tại");
     expect(render("vi")).toContain("Về trang tổng quan");
   });
 });

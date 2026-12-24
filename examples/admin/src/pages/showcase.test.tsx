@@ -10,6 +10,7 @@ import { EmbedPage, NestedPage } from "./Demo";
 import { AccessView } from "./Access";
 import { DepartmentsView } from "./Departments";
 import { ExceptionPage } from "./Exception";
+import { EXCEPTIONS } from "../router";
 import { MenusView, validateMenu } from "./Menus";
 import { ProfileView, validateProfile } from "./Profile";
 
@@ -108,14 +109,16 @@ describe("Profile", () => {
 });
 
 describe("Status, about and demo pages", () => {
-  it("403 has one primary action, 500 adds a retry", () => {
+  it("every status page has one primary action; 500 adds a retry", () => {
     const forbidden = render(<ExceptionPage code="403" />);
-    expect(forbidden).toContain("You cannot open this page");
+    expect(forbidden).toContain("You do not have access to this page");
     expect(count(forbidden, /class="btn"/g)).toBe(1);
     const failed = render(<ExceptionPage code="500" />, "vi");
-    expect(failed).toContain("Có lỗi ở phía hệ thống");
+    expect(failed).toContain("Hệ thống đang gặp lỗi");
+    expect(failed).toContain("Thử lại");
     expect(count(failed, /class="btn"/g)).toBe(1);
-    expect(render(<ExceptionPage code="404" />)).toContain("Page not found");
+    for (const code of EXCEPTIONS) expect(count(render(<ExceptionPage code={code} />), /class="btn"/g), code).toBe(1);
+    expect(render(<ExceptionPage code="404" />)).toContain("This page does not exist");
   });
   it("about lists the version and opens links in a new tab", () => {
     const html = render(<AboutPage />);
@@ -125,6 +128,6 @@ describe("Status, about and demo pages", () => {
   it("nested and docs pages have a title and a named frame", () => {
     expect(render(<NestedPage leaf="menu1-2" />)).toContain("Menu 1-2");
     expect(render(<EmbedPage id="storybook" />)).toContain('title="Storybook"');
-    expect(render(<ExceptionPage code="unknown" />)).toContain("x-empty-figure\">404");
+    expect(render(<ExceptionPage code="unknown" />)).toContain("<dd>404</dd>");
   });
 });
