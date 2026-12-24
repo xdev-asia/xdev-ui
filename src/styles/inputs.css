@@ -694,3 +694,7 @@
 @media (forced-colors: active) {
   .lang-select:not([multiple]) { appearance: auto; background-image: none; }
 }
+
+/* NumberField (.x-number-field): figures of one width, so digits do not move while typing */
+.x-number-field input { font-variant-numeric: tabular-nums; }
+.x-number-choices { display: flex; flex-wrap: wrap; gap: var(--x-space-1); }

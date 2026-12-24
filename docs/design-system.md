@@ -170,14 +170,14 @@ The library targets WCAG 2.2 level AA on macOS, Windows and Linux. The `xdev-ui-
 | group | components |
 |---|---|
 | Actions | Button, IconButton, CopyButton, DownloadButton, ActionTile, ZoomBar, AudioPreview |
-| Inputs | Segmented, ColorField, SwatchGroup, CodeInput, ThemeSwitch, Select, FontField, Field, Label, Switch, Checkbox, RadioGroup, Textarea, SearchInput, SearchPicker, FilterChip, ToggleButton, FileDrop, Combobox, DatePicker, DateRangePicker, TimeField |
+| Inputs | Segmented, ColorField, SwatchGroup, CodeInput, ThemeSwitch, Select, FontField, Field, Label, Switch, Checkbox, RadioGroup, Textarea, SearchInput, SearchPicker, FilterChip, ToggleButton, FileDrop, Combobox, DatePicker, DateRangePicker, TimeField, NumberField |
 | Display | Kbd, PairingCode, ThemePreview, Avatar, Emblem, Identity, List, Prose, Badge, Tag, AgentChip, DiffStat, Comment, ReactionBar, ListRow, ResourceCard, ModelChip, Card, EmptyState, SettingRow, CodeBlock, Heatmap, TimeSeriesChart, BarChart, DonutChart, CommitGraph, PanZoom, FlowMap, ServiceGraph, NodeEditor, RouteDiagram, EndpointPanel, WorktreeRow, UsageMeterRow, ReviewComment, AgentRow |
 | Status | StatusDot, ServiceStatus, Meter, Banner, Toast, Spinner, FieldMessage, StepDots, Toaster, Skeleton, RunTimeline, TraceWaterfall |
 | Navigation | TabStrip, ActivityBar, StatusBar, Tabs, NavList, Breadcrumb, TreeView, Disclosure, SplitHandle, Toolbar, ActionBar, BottomNav, AccountMenu |
 | Overlays | Menu, Dialog, ConfirmDialog, CommandPalette, PaletteTrigger, Popover, Tooltip, Coachmark, MenuButton, FormDialog, Drawer, AttentionInbox |
 | Brand | BrandMark, Icon, FileIcon |
 | Layout | AppShell, ShellTitle, SiteShell, AuthShell, PageHeader, FormSection, ThemeEditor, Board, BoardColumn, BoardCard, SaveBar, Container, Stack, Grid, SessionBar, ApprovalBar, Composer, LaunchCard, SettingsShell |
-| Data | DescriptionList, StatTile, DataTable, Table, Pagination, FacetFilter, BulkBar, SortableList |
+| Data | DescriptionList, StatTile, DataTable, Table, Pagination, FacetFilter, BulkBar, SortableList, ResourceSchedule |
 | Image (`@xdev-asia/ui/image`, peer `react-easy-crop`) | ImageCropper, ImageField |
 
 Each component folder has its rules in `README.md`; props are the exported `*Props` types.

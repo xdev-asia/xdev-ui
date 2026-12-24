@@ -41,6 +41,8 @@ How to rebuild an admin template made with Ant Design, Ant Design Pro, MUI or sh
 | `Select` | `Select` (short list), `Combobox` (tens to hundreds), `SearchPicker` (server search) |
 | `Radio.Group` of buttons, `Segmented` | `Segmented` |
 | `DatePicker`, `RangePicker` | `DatePicker`, `DateRangePicker`, `TimeField` |
+| `InputNumber`, `ProFormDigit` | `NumberField` (no step buttons; the wheel never changes it) |
+| Resource timeline, day scheduler | `ResourceSchedule` (one day, many rooms or people; no dragging) |
 | `Upload`, avatar upload | `FileDrop`, `ImageField` (`/image`) |
 | `ColorPicker` | `ColorField`, `SwatchGroup` |
 | `Statistic`, count-up cards | `StatTile` (no count-up animation; say what the number is compared with) |

@@ -851,6 +851,12 @@ export const previews: Record<string, { style: React.CSSProperties; render: (X: 
       h(X.TimeField, { label: "Starts at", value: "09:30", onChange: () => {} }),
       h(X.TimeField, { label: "Length", value: "03:45", mode: "duration", onChange: () => {}, hint: "mm:ss" })),
   },
+  "NumberField": {
+    style: {"padding": "16px", "width": "360px", "display": "grid", "gridTemplateColumns": "1fr 1fr", "gap": "12px"},
+    render: (X, h) => h(React.Fragment, null,
+      h(X.NumberField, { label: "Weight", required: true, value: 62.5, decimals: 1, unit: "kg", onChange: () => {} }),
+      h(X.NumberField, { label: "Price", value: 1250000, locale: "vi", unit: "₫", onChange: () => {}, hint: "1.250.000 in vi" })),
+  },
   "DateRangePicker": {
     style: {"padding": "16px", "width": "420px", "minHeight": "420px", "display": "flex", "justifyContent": "flex-end"},
     render: (X, h) => h(X.DateRangePicker, { label: "Period", value: { start: "2026-11-02", end: "2026-11-12" }, onChange: () => {}, today: "2026-11-06", defaultOpen: true, portal: false, presets: [{ label: "Last 7 days", range: { start: "2026-10-31", end: "2026-11-06" } }, { label: "This month", range: { start: "2026-11-01", end: "2026-11-30" } }] }),
@@ -984,6 +990,10 @@ export const previews: Record<string, { style: React.CSSProperties; render: (X: 
     render: (X, h) => h(X.BulkBar, { count: 3, onClear() {} },
       h(X.Button, { variant: "secondary" }, "Suspend"),
       h(X.Button, { variant: "secondary", icon: "trash" }, "Delete")),
+  },
+  "ResourceSchedule": {
+    style: {"padding": "16px", "width": "980px"},
+    render: (X, h) => h(X.ResourceSchedule, { label: "Operating rooms, 24/12/2026", now: "10:12", selected: "c", onSelect: () => {}, onSlot: () => {}, resources: [{ id: "r1", label: "Room 1" }, { id: "r2", label: "Room 2" }, { id: "r3", label: "Room 3" }], items: [{ id: "a", resource: "r1", start: "07:00", end: "08:30", title: "Phạm Quốc Bảo", meta: "Dr Lâm", status: "Done", tone: "ok", icon: "check" }, { id: "b", resource: "r1", start: "09:00", end: "11:30", title: "Lê Thu Hà", meta: "Dr Mai", status: "In progress", tone: "accent", icon: "play" }, { id: "c", resource: "r2", start: "10:30", end: "12:00", title: "Trần Mai Chi", meta: "Dr Hà", status: "Late 10 min", tone: "warn", icon: "alert" }, { id: "d", resource: "r2", start: "13:00", end: "13:30", title: "Bùi Lan", status: "Waiting for approval", icon: "clock", tentative: true }, { id: "e", resource: "r3", start: "11:00", end: "13:00", title: "Nguyễn Văn An", meta: "Dr Sơn", status: "Booked", icon: "calendar" }] }),
   },
   "SortableList": {
     style: {"padding": "16px", "width": "360px", "maxWidth": "100%"},
