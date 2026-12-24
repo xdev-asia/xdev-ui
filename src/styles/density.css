@@ -16,6 +16,7 @@
   [data-density="compact"] .lang-select:not([data-size="sm"], [multiple]) { height: var(--x-control-h); min-height: var(--x-control-h); }
   [data-density="compact"] .x-combobox-box { box-sizing: border-box; min-height: var(--x-control-h); padding-block: 0; }
   [data-density="compact"] .search-input { height: var(--x-control-h); min-height: var(--x-control-h); }
+  [data-density="compact"] .x-palette-trigger { min-height: var(--x-control-h); border-radius: var(--radius-m); }
   [data-density="compact"] .segmented { padding: 1px; border-radius: var(--radius-m); }
   [data-density="compact"] .segmented button { min-height: 24px; border-radius: var(--radius-s); }
   [data-density="compact"] .x-table :is(th, td) { height: var(--x-row-h); padding: var(--x-space-1) var(--x-space-2); box-sizing: border-box; }
@@ -34,6 +35,8 @@
 [data-density="compact"] .x-table { font-size: 13px; }
 [data-density="compact"] .x-table thead th { background: var(--bg-3); color: var(--text-1); }
 [data-density="compact"] .x-form-section:not([data-layout="aside"]), [data-density="compact"] .x-form-section-body { padding: var(--x-panel-pad); }
+/* Less above the heading, so it lines up with a Card title beside it. */
+[data-density="compact"] .x-form-section:not([data-layout="aside"]):has(> .x-form-section-head) { padding-block-start: var(--x-space-2); }
 [data-density="compact"] .x-form-section + .x-form-section { margin-top: var(--x-shell-pad); }
 [data-density="compact"] :is(.x-stack, .x-grid) > .x-form-section + .x-form-section { margin-top: 0; } /* the gap spaces them */
 [data-density="compact"] .x-form-section-head { margin-bottom: var(--x-form-gap); }

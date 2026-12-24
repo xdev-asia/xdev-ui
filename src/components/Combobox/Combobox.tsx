@@ -1,6 +1,6 @@
 import { useId, useState, type JSX, type KeyboardEvent, type ReactNode } from "react";
 import { cx } from "../../internal/cx";
-import { rovingIndex } from "../../internal/keys";
+import { isComposingKey, rovingIndex } from "../../internal/keys";
 import { FieldMessage } from "../FieldMessage/FieldMessage";
 import { Icon } from "../Icon/Icon";
 import { IconButton } from "../IconButton/IconButton";
@@ -230,7 +230,7 @@ export function Combobox<T extends string = string>(props: ComboboxProps<T>): JS
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>): void => {
-    if (locked) return;
+    if (locked || isComposingKey(e)) return;
     const r = comboboxKey({ rows, active, open: expanded, text, multiple: Boolean(props.multiple), hasValue: selected.length > 0 }, e.key);
     if (r.handled) e.preventDefault();
     if (r.stop) e.stopPropagation();

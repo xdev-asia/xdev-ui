@@ -474,7 +474,8 @@ export function Shell(p: ShellProps): JSX.Element {
       </div>
       {/* Room at the end of the page, so the back-to-top button never sits on the last row or the pagination. */}
       {prefs.backToTop ? <div className="app-back-top-room" aria-hidden="true" /> : null}
-      {prefs.footer && !focusView ? (
+      {/* A desk screen needs the height for its rows. */}
+      {prefs.footer && !focusView && route.name !== "intake" ? (
         <footer className="app-footer" data-fixed={prefs.fixedFooter ? "" : undefined}>
           {year || prefs.company ? (
             <span>

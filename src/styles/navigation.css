@@ -25,6 +25,7 @@
   font: var(--type-tab);
   cursor: pointer;
 }
+.ws-tab-main:last-child { padding-inline-end: var(--x-space-3); } /* no close button (a pinned tab) */
 .ws-tab-name { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ws-tab[data-unread] .ws-tab-name { font-weight: 700; color: var(--text-1); }
 .ws-tab-close {

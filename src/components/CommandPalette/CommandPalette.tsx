@@ -1,7 +1,7 @@
 import { useId, useState, type JSX, type KeyboardEvent, type ReactNode } from "react";
 import type { IconName } from "../../icons";
 import type { SessionState } from "../../types";
-import { rovingIndex } from "../../internal/keys";
+import { isComposingKey, rovingIndex } from "../../internal/keys";
 import { focusableIn, trapTarget } from "../../internal/focus";
 import { Icon } from "../Icon/Icon";
 import { Kbd } from "../Kbd/Kbd";
@@ -178,7 +178,7 @@ export function CommandPalette({
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>): void => {
     onInputKeyDown?.(e);
     if (e.defaultPrevented) return;
-    if (e.nativeEvent?.isComposing || e.keyCode === 229) return;
+    if (isComposingKey(e)) return;
     if (e.key === "Enter") {
       if (!onSelect || active < 0) return;
       e.preventDefault();

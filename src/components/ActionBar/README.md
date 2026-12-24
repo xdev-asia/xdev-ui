@@ -19,4 +19,4 @@ The one bar of commands of a dense portal screen: feature commands at the start,
 - Commands move into "More" by the measured width of the bar, last one first. The record commands never do.
 - When the record commands and "More" do not fit on one line, the record commands take a second one. Below 768px they also drop their icons.
 - Focus is kept: when the focused command moves into "More", focus goes to "More", and back to the last command when there is room again. A busy or disabled button stays focusable.
-- `flush` spans `AppShell`'s main and stays in view while the page scrolls.
+- `flush` spans `AppShell`'s main and stays in view while the page scrolls. The stylesheet adds `scroll-padding`, so a field reached with Tab is not left behind the bar.

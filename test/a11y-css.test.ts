@@ -37,6 +37,12 @@ describe("accessibility CSS", () => {
     // A visually hidden input (.x-sr-only, absolute) inside main once pushed the document 371px past the viewport.
     expect(read("layout.css")).toMatch(/\.x-shell-main \{[^}]*overflow: auto;[^}]*position: relative;|\.x-shell-main \{[^}]*position: relative;[^}]*overflow: auto;/);
   });
+  it("keeps a focused field clear of the sticky bars (SC 2.4.11)", () => {
+    // A field that sits behind a sticky bar is inside the scroller, so without this the browser does not scroll to it.
+    const layout = read("layout.css");
+    expect(layout).toMatch(/:where\(html, \.x-shell-main\):has\(\.x-savebar\) \{ scroll-padding-block-end:/);
+    expect(layout).toMatch(/:where\(html, \.x-shell-main\):has\(\.x-actionbar\[data-flush\]\) \{ scroll-padding-block-start:/);
+  });
   it("wraps Card subtitles below md", () => {
     expect(media(responsive, "@media (max-width: 767.98px)")).toMatch(/\.x-card-sub \{[^}]*white-space: normal;/);
   });

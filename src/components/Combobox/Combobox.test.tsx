@@ -161,6 +161,21 @@ describe("Combobox", () => {
     input.props.onKeyDown(ev("Enter"));
     expect(multi).toHaveBeenLastCalledWith(["dn"]);
   });
+  it("leaves every key to the input method while it composes, then picks again", () => {
+    const multi = vi.fn();
+    const input = findAll(Combobox({ label: "Cities", multiple: true, options, value: ["hn", "dn"], onChange: multi, defaultOpen: true }), (e) => e.props.role === "combobox")[0]!;
+    const ev = (key: string, more: object) => ({ key, preventDefault: vi.fn(), stopPropagation: vi.fn(), ...more });
+    for (const more of [{ nativeEvent: { isComposing: true } }, { keyCode: 229 }]) {
+      for (const key of ["Enter", "Backspace"]) {
+        const e = ev(key, more);
+        input.props.onKeyDown(e);
+        expect(e.preventDefault).not.toHaveBeenCalled();
+      }
+    }
+    expect(multi).not.toHaveBeenCalled();
+    input.props.onKeyDown(ev("Enter", { nativeEvent: { isComposing: false } }));
+    expect(multi).toHaveBeenLastCalledWith(["dn"]);
+  });
   it("hint and error render a FieldMessage under the box, linked after the caller's ids", () => {
     const hinted = renderToStaticMarkup(<Combobox label="Workspaces" multiple options={options} value={[]} onChange={() => {}} hint="Leave empty for all." aria-describedby="extra" />);
     expect(hinted).toContain('aria-describedby="extra x-combobox-id-note"');
