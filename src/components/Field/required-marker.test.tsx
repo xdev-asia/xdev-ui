@@ -1,6 +1,9 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { Field } from "./Field";
+import { Combobox } from "../Combobox/Combobox";
+import { DatePicker } from "../DatePicker/DatePicker";
+import { RadioGroup } from "../RadioGroup/RadioGroup";
 import { Select } from "../Select/Select";
 import { Textarea } from "../Textarea/Textarea";
 
@@ -21,6 +24,39 @@ describe("required marker", () => {
   it("draws nothing when not required", () => {
     expect(renderToStaticMarkup(<Field label="Name" />)).not.toContain("x-label-required");
     expect(renderToStaticMarkup(<Textarea label="Notes" />)).not.toContain("x-label-required");
+  });
+});
+
+describe("required on composite inputs", () => {
+  const none = (): void => {};
+  const options = [{ value: "a", label: "A" }, { value: "b", label: "B" }];
+
+  it("Combobox marks the label and blocks a native submit only while nothing is chosen", () => {
+    const empty = renderToStaticMarkup(<Combobox label="Diagnosis" required value={null} onChange={none} options={options} />);
+    expect(empty).toContain(MARK);
+    expect(empty).toMatch(/<input[^>]* required=""[^>]* aria-required="true"/);
+    const chips = renderToStaticMarkup(<Combobox label="Tags" required multiple value={["a"]} onChange={none} options={options} />);
+    expect(chips).toContain('aria-required="true"');
+    expect(chips).not.toContain('required=""');
+  });
+
+  it("DatePicker marks the label and requires the text box", () => {
+    const html = renderToStaticMarkup(<DatePicker label="Due" required value={null} onChange={none} today="2026-12-24" />);
+    expect(html).toContain(MARK);
+    expect(html).toMatch(/<input[^>]* required=""/);
+  });
+
+  it("RadioGroup marks the group and chooses nothing by itself", () => {
+    const html = renderToStaticMarkup(<RadioGroup name="level" label="Level" required options={options} />);
+    expect(html).toContain(MARK);
+    expect(html).toMatch(/role="radiogroup"[^>]*aria-required="true"/);
+    expect(html.match(/type="radio"[^>]*required=""/g)).toHaveLength(2);
+    expect(html).not.toContain("checked");
+  });
+
+  it("draws nothing when not required", () => {
+    const html = renderToStaticMarkup(<><Combobox label="A" value={null} onChange={none} options={options} /><DatePicker label="B" value={null} onChange={none} today="2026-12-24" /><RadioGroup name="c" label="C" options={options} /></>);
+    expect(html).not.toContain("required");
   });
 });
 

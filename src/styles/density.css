@@ -56,6 +56,7 @@
 [data-ground="portal"] .lang-select { background-color: var(--bg-1); }
 [data-ground="portal"] :is(.ws-field input, .x-field-control, .kit-textarea) { background: var(--bg-1); }
 [data-ground="portal"] :is(.ws-field .x-field-control input, .ws-field input[readonly]:not(:disabled)) { background: transparent; }
+[data-ground="portal"] .x-combobox:not([data-invalid]) .x-combobox-box:has(> .x-combobox-input:required:invalid) { background-color: var(--x-field-required-bg); }
 /* The tint repeats the asterisk while a required field is empty or not valid yet; it never stands alone. With content at
    the end of the field the wrapper is the box. */
 [data-ground="portal"] .ws-field:not([data-invalid]) .x-field-control:has(> input:required:invalid) { background-color: var(--x-field-required-bg); }

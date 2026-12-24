@@ -18,3 +18,4 @@ Text box that filters a fixed list of options as you type and picks one value, o
 - `loading` is for options still on their way: a spinner sits in the box, `labels.loading` shows in the status line (announced politely), the root has `aria-busy`, and the value cannot change until it ends.
 - `minSelected` (multiple) keeps the last values: with that many or fewer chosen, chips lose their remove button, chosen options are disabled in the list, and Backspace does nothing. The clear button is never shown while `minSelected` is set. Say why in `hint` ("Keep at least one operation").
 - `labels` (`ComboboxLabels`: `noResults`, `create(text)`, `remove(label)`, `clear`, `loading`) overrides the English defaults; ship `vi` strings.
+- `required` draws the asterisk and sets `aria-required`. A native form does not submit while nothing is chosen; text without a choice is dropped on blur, but Enter can submit before that, so check the value on save too.

@@ -33,6 +33,7 @@ export const Open: Story = { args: { defaultOpen: true } };
 export const Invalid: Story = { args: { invalid: true, "aria-describedby": "city-error" } };
 export const WithHint: Story = { args: { hint: "Where the patient lives." } };
 export const WithError: Story = { args: { hint: "Where the patient lives.", error: "Pick a city from the list." } };
+export const Required: Story = { args: { required: true } };
 export const Disabled: Story = { args: { disabled: true, value: "hn" } };
 export const ReadOnly: Story = { args: { readOnly: true, value: "hn", hint: "Only an owner can change this." } };
 export const Loading: Story = { args: { loading: true, options: [] } };

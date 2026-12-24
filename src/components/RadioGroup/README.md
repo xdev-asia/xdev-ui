@@ -15,3 +15,4 @@ Set of native radios for picking exactly one of a few options, such as the defau
 - Cards sit in a grid of 220px-minimum columns; `columns` (1 to 4) fixes the count from 640px up, and below that there is one column. `orientation="vertical"` is one column too.
 - A checked card has a 1px accent border and the accent tint, never a coloured stripe; hover strengthens the border; the focus ring is drawn around the whole card. A disabled card is dimmed and does not react to hover.
 - To find an option in a test, select its input by value: `input[name="type"][value="workflow"]`.
+- `required` draws the asterisk after `label` and sets `aria-required`; a native form does not submit until one option is chosen. Leave the value empty at the start, and show a suggestion beside the group: a preselected option answers for the person.

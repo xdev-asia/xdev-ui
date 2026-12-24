@@ -74,3 +74,4 @@ export const Controlled: Story = {
     );
   },
 };
+export const Required: Story = { args: { name: "level", label: "Priority", required: true, options: [{ value: "1", label: "1 Now" }, { value: "2", label: "2 Urgent" }, { value: "3", label: "3 Can wait" }] } };

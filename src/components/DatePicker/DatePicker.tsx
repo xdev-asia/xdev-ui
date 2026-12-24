@@ -39,6 +39,8 @@ export interface DatePickerProps {
   /** Latest day that can be picked (ISO). */
   max?: string;
   disabled?: boolean;
+  /** Asterisk after the label; a native form does not submit while the box is empty. */
+  required?: boolean;
   /** Extra days that cannot be picked (weekends, holidays). */
   isDateDisabled?: (iso: string) => boolean;
   /** BCP 47 locale for month and weekday names. Default "en". */
@@ -72,6 +74,7 @@ export function DatePicker({
   min,
   max,
   disabled,
+  required,
   isDateDisabled,
   locale = "en",
   format = "dd/mm/yyyy",
@@ -145,7 +148,10 @@ export function DatePicker({
 
   return (
     <div className={cx("ws-field x-date-picker", className)} data-invalid={invalid ? "" : undefined} data-disabled={disabled ? "" : undefined}>
-      <label htmlFor={inputId} className={hideLabel ? "x-sr-only" : undefined}>{label}</label>
+      <label htmlFor={inputId} className={hideLabel ? "x-sr-only" : undefined}>
+        {label}
+        {required ? <span className="x-label-required" aria-hidden="true">*</span> : null}
+      </label>
       <div className="x-date-control">
         <input
           id={inputId}
@@ -155,6 +161,7 @@ export function DatePicker({
           placeholder={format}
           value={draft ?? formatDate(value, format)}
           disabled={disabled}
+          required={required}
           aria-invalid={invalid ? true : undefined}
           aria-describedby={noteId}
           onChange={(e) => {

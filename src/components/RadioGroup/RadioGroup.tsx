@@ -36,6 +36,8 @@ export interface RadioGroupProps {
   "aria-label"?: string;
   /** Disables every option. */
   disabled?: boolean;
+  /** Asterisk after the group label and `aria-required`; a native form does not submit until one option is chosen. Leave `value` empty at the start: a preselected option answers for the person. */
+  required?: boolean;
   className?: string;
 }
 
@@ -51,6 +53,7 @@ export function RadioGroup({
   label,
   "aria-label": ariaLabel,
   disabled,
+  required,
   className,
 }: RadioGroupProps): JSX.Element {
   const [inner, setInner] = useState(defaultValue);
@@ -65,6 +68,7 @@ export function RadioGroup({
       aria-labelledby={labelId}
       aria-label={labelId ? undefined : ariaLabel}
       aria-disabled={disabled ? true : undefined}
+      aria-required={required ? true : undefined}
       data-orientation={orientation}
       data-variant={card ? "card" : undefined}
       data-columns={card && columns ? columns : undefined}
@@ -72,6 +76,7 @@ export function RadioGroup({
       {label ? (
         <span className="term-radios-label" id={labelId}>
           {label}
+          {required ? <span className="x-label-required" aria-hidden="true">*</span> : null}
         </span>
       ) : null}
       {options.map((o) => {
@@ -88,6 +93,7 @@ export function RadioGroup({
               value={o.value}
               checked={current === o.value}
               disabled={off}
+              required={required}
               aria-describedby={hintId}
               onChange={() => {
                 setInner(o.value);
