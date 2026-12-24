@@ -26,8 +26,9 @@ jobs:
       - run: pnpm test:dist
       - run: pnpm build:demo
       - run: pnpm build:example:admin
+      - run: pnpm build:example:portal
       - run: npm pack --dry-run
-  # Every admin route on each emulated device (size, pixel ratio, touch, mobile user agent), light/dark, en/vi:
+  # Every route of both examples on each emulated device (size, pixel ratio, touch, mobile user agent), light/dark, en/vi:
   # scripts/layout-check.mjs. One short job per device; screenshots and report.json are uploaded either way.
   devices:
     name: devices (${{ matrix.device }})
@@ -46,8 +47,13 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build:example:admin
+      - run: pnpm build:example:portal
       # ubuntu-latest ships Google Chrome (runner-images "Browsers and Drivers").
       - run: node scripts/layout-check.mjs --dir dist-examples/admin --routes examples/admin/layout-routes.json --devices ${{ matrix.device }} --out layout-report
+        env:
+          CHROME_BIN: google-chrome-stable
+      - run: node scripts/layout-check.mjs --dir dist-examples/portal --routes examples/portal/layout-routes.json --devices ${{ matrix.device }} --out layout-report/portal
+        if: ${{ !cancelled() }}
         env:
           CHROME_BIN: google-chrome-stable
       - uses: actions/upload-artifact@v7
@@ -57,5 +63,6 @@ jobs:
           path: |
             layout-report/
             !layout-report/.profile/
+            !layout-report/portal/.profile/
           retention-days: 14
           if-no-files-found: ignore

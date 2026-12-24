@@ -449,12 +449,12 @@ const DEVICES = [
   { id: "desktop", label: "Desktop", size: "1440 × 900", w: 1440, h: 900 },
 ] as const;
 
-/** Real figures from the CI device job (.github/workflows/ci.yml): 30 routes in examples/admin/layout-routes.json,
-    7 device presets in scripts/layout-check.mjs, 2 themes, 2 languages. */
+/** Real figures from the CI device job (.github/workflows/ci.yml): 30 routes in examples/admin/layout-routes.json
+    and 7 in examples/portal/layout-routes.json, 7 device presets in scripts/layout-check.mjs, 2 themes, 2 languages. */
 const CHECK_FIGURES = [
   { n: 7, unit: "device sizes" },
-  { n: 30, unit: "console pages" },
-  { n: 840, unit: "checks on every pull request" },
+  { n: 37, unit: "example pages" },
+  { n: 1036, unit: "checks on every pull request" },
 ];
 
 /** The dealt moment: tasteskill's counter-rolls (demo/public/taste, MIT), mounted by its own loader. The figures are written as they are. */
