@@ -7,7 +7,7 @@ const preview: Preview = {
   globalTypes: {
     ground: {
       description: "Colour ground (data-ground on <html>)",
-      toolbar: { title: "Ground", icon: "paintbrush", items: [{ value: "", title: "Default" }, { value: "navy", title: "Navy" }, { value: "ocean", title: "Ocean" }, { value: "portal", title: "Portal" }], dynamicTitle: true },
+      toolbar: { title: "Ground", icon: "paintbrush", items: [{ value: "", title: "Default" }, { value: "navy", title: "Navy" }, { value: "fold", title: "Fold" }, { value: "ocean", title: "Ocean" }, { value: "portal", title: "Portal" }], dynamicTitle: true },
     },
     density: {
       description: "Density (data-density on <html>)",

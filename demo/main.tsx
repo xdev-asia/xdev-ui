@@ -1,10 +1,7 @@
 /*
-  Home page on the xdev-ui system and its glass material, after Apple's Human Interface Guidelines (see home.css).
+  Home page on the xdev-ui system and its "fold" ground: the logo's cobalt and one orange blade (see home.css).
   Layout first built to tasteskill 2.5 (github.com/Leonxlnx/taste-skill).
   Kind: software (a developer tool: React UI kit, tokens and an MCP server).
-  Deal: hero collage · nav-mega · close-type in footer-statement · rhythm surface-pairs · buttons solid ·
-        moment counter-rolls. Colours and type are the client's own (data-ground="ocean", Roboto),
-        not dealt. Headlines 600, text 400/500; capsule buttons; glass only on the functional layer.
   Screens at 1440x900: hero 1 · console (app-frame) 1 · devices (tabs, the moment) 1 · components 1 ·
         themes 1 · install (steps) 1 · agents 1 · footer.closing 1.
 */
@@ -33,9 +30,9 @@ function readTheme(): Theme {
     const t = localStorage.getItem("xdev-ui-theme");
     if (t === "dark" || t === "light") return t;
   } catch {
-    /* storage blocked: fall back to the default */
+    /* storage blocked: follow the system */
   }
-  return "dark";
+  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
 }
 
 function useTheme() {
@@ -43,13 +40,17 @@ function useTheme() {
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.querySelector('meta[name="color-scheme"]')?.setAttribute("content", theme);
+  }, [theme]);
+  // Stored only when someone picks a theme here, so a visitor who never does keeps following the system.
+  const choose = (next: Theme) => {
+    setTheme(next);
     try {
-      localStorage.setItem("xdev-ui-theme", theme);
+      localStorage.setItem("xdev-ui-theme", next);
     } catch {
       /* ignore */
     }
-  }, [theme]);
-  return [theme, setTheme] as const;
+  };
+  return [theme, choose] as const;
 }
 
 function useReducedMotion(): boolean {
@@ -224,8 +225,8 @@ function AppMock() {
           label="Agent tabs"
           defaultSelected="a"
           tabs={[
-            { id: "a", name: "login-retry", state: "working", profile: "claude", color: 1 },
-            { id: "b", name: "fix-ci-cache", state: "waiting", profile: "codex", color: 4, unread: true },
+            { id: "a", name: "login-retry", state: "working", profile: "claude" },
+            { id: "b", name: "fix-ci-cache", state: "waiting", profile: "codex", unread: true },
           ]}
         />
         <div className="hp-app-crumb">
@@ -447,12 +448,12 @@ const DEVICES = [
   { id: "desktop", label: "Desktop", size: "1440 × 900", w: 1440, h: 900 },
 ] as const;
 
-/** Real figures from the CI device job (.github/workflows/ci.yml): 24 routes in examples/admin/layout-routes.json,
+/** Real figures from the CI device job (.github/workflows/ci.yml): 30 routes in examples/admin/layout-routes.json,
     7 device presets in scripts/layout-check.mjs, 2 themes, 2 languages. */
 const CHECK_FIGURES = [
   { n: 7, unit: "device sizes" },
-  { n: 24, unit: "console pages" },
-  { n: 672, unit: "checks on every pull request" },
+  { n: 30, unit: "console pages" },
+  { n: 840, unit: "checks on every pull request" },
 ];
 
 /** The dealt moment: tasteskill's counter-rolls (demo/public/taste, MIT), mounted by its own loader. The figures are written as they are. */
@@ -636,7 +637,7 @@ function Icons() {
 
 function ThemeSample({ theme }: { theme: Theme }) {
   return (
-    <div className="hp-theme" data-theme={theme} data-material="glass">
+    <div className="hp-theme" data-theme={theme}>
       <X.Card title="Agent settings" subtitle="~/.xdev/profiles/claude.json" monoSubtitle>
         <X.SettingRow label="Notify when done" description="A toast and a sound when a session finishes." control={<X.Switch label="Notify when done" defaultChecked />} />
         <X.SettingRow label="Default shell" control={<X.Segmented label="Default shell" defaultValue="pwsh" options={[{ value: "pwsh", label: "pwsh" }, { value: "bash", label: "bash" }]} />} />
@@ -648,7 +649,7 @@ function ThemeSample({ theme }: { theme: Theme }) {
         </div>
         <div className="hp-theme-actions">
           <X.Button variant="secondary">Cancel</X.Button>
-          <X.Button>Save profile</X.Button>
+          <X.Button variant="primary">Save profile</X.Button>
         </div>
       </X.Card>
     </div>
@@ -665,8 +666,8 @@ function Themes() {
             Set <code>data-theme</code> on any element. Components read only tokens, so a light pane can sit inside a dark app.
           </p>
           <p className="hp-sub">
-            Add <code>data-material="glass"</code> for the glass material this site uses: frosted content over a picture, glass
-            menus, dialogs and bars. It turns solid again for people who ask for less transparency or more contrast.
+            A ground moves the colours of a whole product at once. This site uses <code>data-ground="fold"</code>, the cobalt of
+            the xDev mark; <code>navy</code>, <code>ocean</code> and <code>portal</code> are ready too.
           </p>
         </div>
         <div className="hp-themes" data-ui>
@@ -684,7 +685,7 @@ const INSTALL = "pnpm add @xdev-asia/ui";
 const STEPS = [
   { t: "Add the package", p: "From npmjs.com, no token needed. Components, tokens, icons and the MCP server in one dependency.", lang: "bash", code: INSTALL },
   { t: "Import the styles once", p: "At the root of the app.", lang: "tsx", code: 'import "@xdev-asia/ui/fonts.css";\nimport "@xdev-asia/ui/styles.css";' },
-  { t: "Pick the theme", p: "Dark is the default. Add the ocean ground and the glass material for the look of this site.", lang: "index.html", code: '<html data-theme="dark" data-ground="ocean" data-material="glass">' },
+  { t: "Pick the theme", p: "Dark is the default. Add the fold ground for the look of this site.", lang: "index.html", code: '<html data-theme="dark" data-ground="fold">' },
 ];
 
 const USAGE = `import { Button, StatusDot, Switch } from "@xdev-asia/ui";
@@ -807,7 +808,7 @@ function Closing({ onSearch }: { onSearch: () => void }) {
           <div className="hp-foot-cols">
             <div className="hp-foot-brand">
               <a className="hp-brand" href="#top">
-                <X.BrandMark size={22} />
+                <X.BrandMark variant="tile" size={28} />
                 <span>xdev-ui</span>
               </a>
               <p>The React components, tokens and MCP server behind xDev.</p>

@@ -74,4 +74,4 @@ export const SKILLS = Object.entries(SKILL_LINES)
   .map(([name, s]) => ({ name, ...s }));
 
 /** The gallery opens on these: the parts a new screen reaches for first. "Show all" lists every component. */
-export const FEATURED = ["Button", "DataTable", "CommandPalette", "StatTile", "TimeSeriesChart", "Combobox", "BarChart", "Toast", "TreeView", "FlowMap", "CodeInput", "Dialog"];
+export const FEATURED = ["Button", "DataTable", "Toast", "TreeView", "StatTile", "TimeSeriesChart", "BarChart", "CommandPalette", "Combobox", "FlowMap", "CodeInput", "Dialog"];

@@ -6,6 +6,19 @@ import { LOCALES, useI18n, type Locale, type MessageKey } from "../i18n";
 import { focusFirstInvalid } from "../parts/focus";
 import { CodeSignIn, ForgotPassword, RegisterForm, type SignInMode } from "./SignInModes";
 
+/** The mark's two folded blades, drawn large: yours in white, the agent's in its orange. Decorative. */
+function FoldArt() {
+  return (
+    <svg className="app-fold" viewBox="185 232 654 560" aria-hidden="true">
+      <path data-part="you" d="M185 232H335L575 512H425Z" />
+      <path data-part="you-shade" d="M425 512H575L335 792H185Z" />
+      <path data-part="agent" d="M839 232H689L449 512H599Z" />
+      <path data-part="agent-shade" d="M599 512H449L689 792H839Z" />
+      <path data-part="core" d="M512 438.5L575 512L512 585.5L449 512Z" />
+    </svg>
+  );
+}
+
 export interface SignInErrors {
   email?: MessageKey;
   password?: MessageKey;
@@ -65,6 +78,8 @@ export function SignInPage({ onSignedIn, theme, onThemeChange, initial }: SignIn
 
   return (
     <AuthShell
+      className="app-auth"
+      art={<FoldArt />}
       brand={
         <>
           <BrandMark size={24} label="" />
