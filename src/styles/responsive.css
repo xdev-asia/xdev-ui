@@ -35,6 +35,7 @@
 .x-shell-actions { flex: 0 1 auto; min-width: 0; }
 .x-shell-actions > .search { flex: 1 1 auto; min-width: 0; }
 .x-shell-actions > :not(.search) { flex: none; }
+.x-shell-actions > .x-palette-trigger { flex: 0 1 auto; width: 220px; min-width: calc(var(--x-space-8) + var(--x-space-3)); }
 
 /* Fixed-height IDE strips (TabStrip, StatusBar, header): swipe to see the rest instead of widening the page. */
 .ws-tabstrip, .ws-footer, .ws-header { max-width: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
@@ -181,5 +182,6 @@
   .x-calendar-day { min-width: 40px; min-height: 40px; }
   .ws-tick { align-items: center; }
   /* iOS zooms the page when a focused field's text is under 16px. */
+  .x-combobox-box { min-height: 44px; }
   .search-input, .ws-field input, .lang-select, .kit-textarea, .dialog-input { font-size: 16px; }
 }

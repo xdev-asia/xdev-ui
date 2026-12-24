@@ -54,4 +54,30 @@ describe("accessibility CSS", () => {
     expect(all).toMatch(/\.x-shell-toasts, \.x-toaster \{[^}]*pointer-events: none;/);
     expect(all).toMatch(/\.x-toast-live > \* \{[^}]*pointer-events: auto;/);
   });
+  it("draws the Combobox clear button at 24px and its box with the border of a Field", () => {
+    const css = read("inputs.css");
+    expect(css).toMatch(/\.x-combobox-clear \{[^}]*width: 24px; height: 24px;/);
+    expect(css).toMatch(/\.x-combobox-box \{[^}]*border: 1px solid var\(--x-color-line-strong\);/);
+    // Its height includes the padding (34px beside a 32px Field); touch keeps 44px.
+    expect(css).toMatch(/\.x-combobox-box \{[^}]*box-sizing: border-box;[^}]*min-height: 34px;/);
+    expect(media(responsive, "@media (pointer: coarse) {")).toContain(".x-combobox-box { min-height: 44px; }");
+  });
+  it("folds only the lists in the sidebar to a rail, never a NavList in the page", () => {
+    const rail = read("layout.css").match(/^.*\[data-nav-collapsed\].*(?:settings-nav|ws-group).*$/gm) ?? [];
+    expect(rail.length).toBeGreaterThan(20);
+    for (const line of rail) expect(line).toMatch(/ \.x-shell-side \.(?:settings-nav|ws-group)/);
+  });
+  it("gives a PaletteTrigger in the top bar a width that can shrink, so the bar never pushes the page sideways", () => {
+    const css = read("responsive.css");
+    const rule = css.indexOf(".x-shell-actions > .x-palette-trigger { flex: 0 1 ");
+    expect(rule).toBeGreaterThan(css.indexOf(".x-shell-actions > :not(.search) { flex: none; }"));
+  });
+  it("wraps a DateRangePicker that is too narrow instead of cutting its dates", () => {
+    expect(read("inputs.css")).toMatch(/\.x-date-range-picker \.x-date-control \{ flex-wrap: wrap; \}\n\.x-date-range-picker \.x-date-control input \{ box-sizing: border-box; min-width: /);
+  });
+  it("compact density also tightens DescriptionList and Textarea", () => {
+    const css = read("density.css");
+    expect(css).toMatch(/\[data-density="compact"\] \.x-dl\[data-layout="rows"\] \.x-dl-item \{/);
+    expect(css).toMatch(/\[data-density="compact"\] \.kit-textarea \{/);
+  });
 });
