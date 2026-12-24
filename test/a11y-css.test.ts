@@ -75,6 +75,21 @@ describe("accessibility CSS", () => {
   it("wraps a DateRangePicker that is too narrow instead of cutting its dates", () => {
     expect(read("inputs.css")).toMatch(/\.x-date-range-picker \.x-date-control \{ flex-wrap: wrap; \}\n\.x-date-range-picker \.x-date-control input \{ box-sizing: border-box; width: calc\(10ch \+ 2 \* var\(--x-space-2\) \+ 2px\); max-width: 100%; \}/);
   });
+  it("keeps a FileDrop as wide as its place and wraps a long file name, so the state and the remove button stay in view", () => {
+    const css = read("inputs.css");
+    expect(css).toMatch(/\.x-filedrop \{[^}]*grid-template-columns: minmax\(0, 1fr\);/);
+    expect(css).toMatch(/\.x-filedrop-list \{[^}]*grid-template-columns: minmax\(0, 1fr\);/);
+    expect(css).toMatch(/\.x-filedrop-main \{[^}]*flex-wrap: wrap;[^}]*min-width: 0;/);
+    expect(css).toMatch(/\.x-filedrop-name \{[^}]*overflow-wrap: anywhere;/);
+    expect(css).not.toMatch(/\.x-filedrop-name \{[^}]*(?:white-space: nowrap|text-overflow)/);
+    expect(css).toMatch(/\.x-filedrop-errors \{[^}]*overflow-wrap: anywhere;/);
+  });
+  it("sizes the ColorField code box in its own mono face, so all seven characters show in any page font", () => {
+    const css = read("inputs.css");
+    // ch in the grid would be the ch of the page font, which is narrower than the mono face.
+    expect(css).not.toMatch(/\.x-colour-field \{[^}]*\dch/);
+    expect(css).toMatch(/\.x-colour-field-hex \{[^}]*box-sizing: border-box;[^}]*width: calc\(8ch \+ 2 \* var\(--x-space-2\) \+ 2px\);/);
+  });
   it("compact density also tightens DescriptionList and Textarea", () => {
     const css = read("density.css");
     expect(css).toMatch(/\[data-density="compact"\] \.x-dl\[data-layout="rows"\] \.x-dl-item \{/);

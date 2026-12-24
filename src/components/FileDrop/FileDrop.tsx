@@ -177,13 +177,15 @@ export function FileDrop({ label, accept, maxSize, multiple, maxFiles, disabled,
           {items.map((it) => (
             <li key={it.id} className="x-filedrop-item" data-error={it.error ? "true" : undefined}>
               <Icon name="file" />
-              <span className="x-filedrop-name">{it.name}</span>
-              {it.size != null ? <span className="x-filedrop-size">{formatBytes(it.size)}</span> : null}
-              {it.status != null ? <span className="x-filedrop-status">{it.status}</span> : null}
-              {it.progress != null && it.progress < 100 ? (
-                <progress className="x-filedrop-progress" max={100} value={it.progress} aria-label={l.uploading(Math.round(it.progress))} />
-              ) : null}
-              {it.error ? <span className="x-filedrop-error">{it.error}</span> : null}
+              <div className="x-filedrop-main">
+                <span className="x-filedrop-name">{it.name}</span>
+                {it.size != null ? <span className="x-filedrop-size">{formatBytes(it.size)}</span> : null}
+                {it.status != null ? <span className="x-filedrop-status">{it.status}</span> : null}
+                {it.progress != null && it.progress < 100 ? (
+                  <progress className="x-filedrop-progress" max={100} value={it.progress} aria-label={l.uploading(Math.round(it.progress))} />
+                ) : null}
+                {it.error ? <span className="x-filedrop-error">{it.error}</span> : null}
+              </div>
               {onRemove ? <IconButton icon="close" label={l.remove(it.name)} onClick={() => onRemove(it.id)} /> : null}
             </li>
           ))}
