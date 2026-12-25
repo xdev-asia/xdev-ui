@@ -39,7 +39,7 @@
 }
 
 /* ---- Functional layer: glass ---------------------------------------------------------------------------- */
-[data-material="glass"] :is(.x-menu, .x-menubutton-pop, .x-popover, .x-tooltip, .x-drawer, .dialog, .palette, .ws-toast, .x-bulk-bar, .x-savebar, .x-settings-shell-save, .x-shell-actions) {
+[data-material="glass"] :is(.x-menu, .x-menubutton-pop, .x-popover, .x-tooltip, .x-drawer, .dialog, .palette, .ws-toast, .x-bulk-bar, .x-savebar, .x-settings-shell-save, .x-shell-actions, .x-shell-side) {
   background: var(--x-glass-fill);
   -webkit-backdrop-filter: blur(var(--x-glass-blur)) saturate(var(--x-glass-saturate));
   backdrop-filter: blur(var(--x-glass-blur)) saturate(var(--x-glass-saturate));
@@ -58,20 +58,23 @@
 /* Concentric corners: an item inside a glass menu is the menu's corner minus the menu's 4px padding. */
 [data-material="glass"] :is(.x-menu, .x-menubutton-pop) .x-menu-item { border-radius: calc(var(--x-glass-radius) - 4px); }
 
-/* Sidebar: floats in the glass layer, inset from the window edge (wide layouts only; below 48rem it is a drawer). */
+/* Sidebar: glass at every width, because the drawer lies over the page's text. No glass on glass: the nav list inside
+ * paints nothing of its own; the current item keeps its fill. */
+[data-material="glass"] .x-shell-side :is(.settings-nav, .x-shell-nav) { background: transparent; }
+/* A sidebar with its own theme (sideTheme) cannot count on the page behind it: a dark one on a light page turned mid-grey
+ * under its light text. Its own theme's base goes under the fill, dense enough for the current item to stand out too. */
+[data-material="glass"] .x-shell-side[data-theme] { background: linear-gradient(var(--x-glass-fill), var(--x-glass-fill)), color-mix(in srgb, var(--x-glass-base) 90%, transparent); }
+/* The scrim behind the drawer: --bg-0 is transparent in this material, so it mixes from the base of the picture. */
+[data-material="glass"] .x-shell .x-shell-backdrop { background: color-mix(in srgb, var(--x-glass-base) 70%, transparent); }
+/* It floats, inset from the window edge (wide layouts only; below 48rem it is a drawer). */
 @media (min-width: 48rem) /* --x-bp-md */ {
   [data-material="glass"] .x-shell-side {
     margin: var(--x-space-2);
     border: 1px solid var(--line);
     border-radius: var(--x-glass-radius-sheet);
-    background: var(--x-glass-fill);
-    -webkit-backdrop-filter: blur(var(--x-glass-blur)) saturate(var(--x-glass-saturate));
-    backdrop-filter: blur(var(--x-glass-blur)) saturate(var(--x-glass-saturate));
     box-shadow: inset 0 1px 0 var(--x-glass-highlight);
     overflow: hidden;
   }
-  /* No glass on glass: the nav list inside paints nothing of its own; the current item keeps its fill. */
-  [data-material="glass"] .x-shell-side :is(.settings-nav, .x-shell-nav) { background: transparent; }
 }
 
 /* Top bar: one surface with the page (owner's notes), so the bar itself stays clear; its icon buttons sit on ONE
@@ -123,4 +126,6 @@
 @media (forced-colors: active) {
   :root[data-material="glass"] body::before { display: none; }
   [data-material="glass"] * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; }
+  /* The browser swaps the colour of a background but keeps its alpha: with the blur off, the page read through the drawer. */
+  [data-material="glass"] .x-shell .x-shell-side { background: Canvas; }
 }
