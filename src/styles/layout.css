@@ -198,7 +198,7 @@
 /* drawerBelow="lg": the same drawer as below, from 1024px down. */
 @media (max-width: 1023.98px) /* below --x-bp-lg */ {
   .x-shell[data-drawer="lg"] { grid-template-columns: minmax(0, 1fr); }
-  .x-shell[data-drawer="lg"] .x-shell-menu { display: inline-flex; }
+  .x-shell[data-drawer="lg"] .x-shell-menu { display: grid; } /* what centres the icon of an IconButton */
   .x-shell[data-drawer="lg"] .x-shell-side {
     position: fixed;
     inset-block: 0;
@@ -224,7 +224,7 @@
 @media (max-width: 767.98px) /* below --x-bp-md */ {
   .x-shell[data-titled] .x-shell-top { padding: 0 var(--x-space-4); }
   .x-shell { grid-template-columns: minmax(0, 1fr); }
-  .x-shell-menu { display: inline-flex; }
+  .x-shell-menu { display: grid; }
   .x-shell-side {
     position: fixed;
     inset-block: 0;

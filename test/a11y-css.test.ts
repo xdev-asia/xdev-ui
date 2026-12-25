@@ -33,6 +33,13 @@ describe("accessibility CSS", () => {
     expect(md).toMatch(/\.x-shell-title-text \{[^}]*white-space: normal;[^}]*-webkit-line-clamp: 2;/);
     expect(md).toMatch(/\.x-shell\[data-titled\] \.x-shell-top \{[^}]*height: auto;/);
   });
+  it("shows the AppShell menu button as the grid that centres an icon button's icon", () => {
+    expect(read("actions.css")).toMatch(/\.ws-icon-btn \{\s*display: grid;\s*place-items: center;/);
+    const layout = read("layout.css");
+    const shown = [...layout.matchAll(/\.x-shell-menu \{ display: ([a-z-]+); \}/g)].map((m) => m[1]);
+    // `place-items` centres in a grid only: as a flex box the icon stood at the left edge of the button and its focus ring.
+    expect(shown).toEqual(["none", "grid", "grid"]);
+  });
   it("AppShell main is the containing block of what it scrolls, so an absolute child cannot stretch the page", () => {
     // A visually hidden input (.x-sr-only, absolute) inside main once pushed the document 371px past the viewport.
     expect(read("layout.css")).toMatch(/\.x-shell-main \{[^}]*overflow: auto;[^}]*position: relative;|\.x-shell-main \{[^}]*position: relative;[^}]*overflow: auto;/);
