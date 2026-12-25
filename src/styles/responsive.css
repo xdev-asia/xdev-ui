@@ -196,6 +196,8 @@ body:has(.x-drawer-root[data-modal] > .x-drawer[data-side="bottom"]) :is(.x-toas
   /* Seven 40px day cells still fit a 320px window inside the popover. */
   .x-calendar-day { min-width: 40px; min-height: 40px; }
   .ws-tick, .term-radios:not([data-variant="card"]) .term-radio { align-items: center; }
+  /* With text beside it the box stays on the first line, and the lines as a whole sit in the middle of the 44px. */
+  .ws-tick:has(> .ws-tick-text), .term-radios:not([data-variant="card"]) .term-radio { display: grid; grid-auto-flow: column; grid-template-columns: auto minmax(0, 1fr); align-content: center; align-items: start; }
   /* iOS zooms the page when a focused field's text is under 16px. */
   .x-combobox-box { min-height: 44px; }
   .search-input, .ws-field input, .lang-select, .kit-textarea, .dialog-input { font-size: 16px; }

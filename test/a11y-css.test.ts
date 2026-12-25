@@ -61,6 +61,16 @@ describe("accessibility CSS", () => {
   it("draws the count of a Segmented at the full colour of its segment", () => {
     expect(read("inputs.css")).toMatch(/\.segmented-count \{(?![^}]*opacity)[^}]*\}/);
   });
+  it("keeps the box of a Checkbox or radio on the first line of a long label on touch screens", () => {
+    const touch = media(responsive, "@media (pointer: coarse) {");
+    const rule = /\.ws-tick:has\(> \.ws-tick-text\), \.term-radios:not\(\[data-variant="card"\]\) \.term-radio \{([^}]*)\}/.exec(touch);
+    expect(rule).not.toBeNull();
+    // The rows of text sit in the middle of the 44px, the box at the start of them. The text keeps its own column.
+    expect(rule![1]).toMatch(/display: grid;/);
+    expect(rule![1]).toMatch(/grid-template-columns: auto minmax\(0, 1fr\);/);
+    expect(rule![1]).toMatch(/align-content: center;/);
+    expect(rule![1]).toMatch(/align-items: start;/);
+  });
   it("lets clicks pass through the always-mounted toast regions", () => {
     expect(all).toMatch(/\.x-shell-toasts, \.x-toaster \{[^}]*pointer-events: none;/);
     expect(all).toMatch(/\.x-toast-live > \* \{[^}]*pointer-events: auto;/);
