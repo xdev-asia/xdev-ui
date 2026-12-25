@@ -50,6 +50,17 @@ describe("accessibility CSS", () => {
     for (const v of ["start", "end", "both"]) expect(all).toMatch(new RegExp(String.raw`\.segmented\[data-scroll-fade="${v}"\][^{]*\.kit-tabs\[data-scroll-fade="${v}"\]|\.kit-tabs\[data-scroll-fade="${v}"\][^{]*\.segmented\[data-scroll-fade="${v}"\]`));
     expect(all).toMatch(/:dir\(rtl\)/);
   });
+  it("keeps the hint of a disabled Checkbox readable: it says why the option is off", () => {
+    const css = read("inputs.css");
+    // Opacity on the row reaches the hint too, whatever colour it has; only the box and the label dim.
+    expect(css).not.toMatch(/\.ws-tick\[data-disabled\] \{[^}]*opacity/);
+    expect(css).not.toMatch(/\.ws-tick\[data-disabled\] \.ws-tick-(?:text|hint) \{[^}]*opacity/);
+    expect(css).toMatch(/\.ws-tick\[data-disabled\] input \{[^}]*opacity: 0\.6;/);
+    expect(css).toMatch(/\.ws-tick\[data-disabled\] \.ws-tick-text \{[^}]*color: color-mix\(in srgb, var\(--x-color-ink\) 60%, transparent\);/);
+  });
+  it("draws the count of a Segmented at the full colour of its segment", () => {
+    expect(read("inputs.css")).toMatch(/\.segmented-count \{(?![^}]*opacity)[^}]*\}/);
+  });
   it("lets clicks pass through the always-mounted toast regions", () => {
     expect(all).toMatch(/\.x-shell-toasts, \.x-toaster \{[^}]*pointer-events: none;/);
     expect(all).toMatch(/\.x-toast-live > \* \{[^}]*pointer-events: auto;/);
