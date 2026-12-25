@@ -8,7 +8,7 @@ Modal confirmation over a dimmed backdrop, for decisions that cannot be undone.
 - Actions right-aligned: secondary Cancel, then the primary verb that repeats the title ("Kill session").
 - Use `alert` (`role="alertdialog"`) for destructive confirms.
 - Pass `modal` in an app: the backdrop becomes `position: fixed` (`data-modal`), Esc calls `onCancel`, Tab and Shift+Tab wrap inside the dialog, the rest of the page is `inert` while it is open, focus moves in on mount and returns to the trigger on unmount. Initial focus: a child that already took focus (`autoFocus`) keeps it; otherwise the first control of the body; otherwise the first control in the dialog (so the close button of `dismissible` is not the first stop when there is a field). The trigger is read during the first render, so `autoFocus` in a child does not change where focus returns. Without `modal` it renders the markup only (used for previews inside a card).
-- Opened from inside a `Drawer` or another `Dialog`, only the top layer answers Tab and Esc: one Esc closes one layer. The same holds for `Drawer`, `FormDialog` and `ConfirmDialog`.
+- Opened from inside a `Drawer` or another `Dialog`, only the top layer answers Tab and Esc: one Esc closes one layer. The same holds for `Drawer`, `FormDialog` and `ConfirmDialog`, and an open `Popover`, picker, menu or `CommandPalette` inside one closes first.
 - A string child renders in `p.dialog-body`; an element child (a form) renders in `div.dialog-body`.
 - `confirmDisabled` disables the primary button while saving or while the form is invalid.
 - With `modal` it renders into `document.body` once mounted, so no parent clips it; `portal={false}` keeps it in place. The server render and non-modal previews are always inline.

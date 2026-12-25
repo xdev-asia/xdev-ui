@@ -1,5 +1,6 @@
-import { useEffect, useId, useLayoutEffect, useRef, type JSX, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, type JSX, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { cx } from "../../internal/cx";
+import { focusableIn } from "../../internal/focus";
 import { usePortal } from "../../internal/portal";
 import { onViewportChange, positionPanel } from "../../internal/position";
 
@@ -87,13 +88,26 @@ export function Popover({ open, onClose, trigger, placement = "bottom-start", la
     };
   }, [open, portalled]);
 
+  // React bubbles the keys of the portalled panel to the Dialog or Drawer the trigger sits in, before the document hears
+  // them: that layer would close on Escape, and on Tab pull the focus out of the panel to its own first control.
+  const onKeyDown = (e: ReactKeyboardEvent<HTMLSpanElement>): void => {
+    if (e.key === "Escape") {
+      e.stopPropagation();
+      onClose();
+    } else if (e.key === "Tab" && panel.current?.contains(e.target as Node)) {
+      const items = focusableIn(panel.current);
+      const at = items.indexOf(document.activeElement as HTMLElement);
+      if (e.shiftKey ? at > 0 : at < items.length - 1) e.stopPropagation();
+    }
+  };
+
   const triggerProps: PopoverTriggerProps = {
     "aria-expanded": open,
     "aria-controls": panelId,
     "aria-haspopup": "dialog",
   };
   return (
-    <span className="x-popover-anchor" ref={anchor}>
+    <span className="x-popover-anchor" ref={anchor} onKeyDown={open ? onKeyDown : undefined}>
       {typeof trigger === "function" ? trigger(triggerProps) : trigger}
       {open
         ? inPortal(

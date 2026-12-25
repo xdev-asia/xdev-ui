@@ -1,8 +1,8 @@
-import { useId, useState, type JSX, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type JSX, type KeyboardEvent, type ReactNode } from "react";
 import type { IconName } from "../../icons";
 import type { SessionState } from "../../types";
 import { isComposingKey, rovingIndex } from "../../internal/keys";
-import { focusableIn, trapTarget } from "../../internal/focus";
+import { focusableIn, restoreFocus, trapTarget } from "../../internal/focus";
 import { Icon } from "../Icon/Icon";
 import { Kbd } from "../Kbd/Kbd";
 import { Segmented } from "../Segmented/Segmented";
@@ -125,6 +125,20 @@ function highlight(text: string, query: string): ReactNode {
   );
 }
 
+/** Mounted with the open palette: gives the focus back when it closes, unless the app has put it somewhere by then. */
+function ReturnFocus(): null {
+  // Read while rendering: the input takes the focus (`autoFocus`) before an effect runs.
+  const opener = useRef(typeof document === "undefined" ? null : (document.activeElement as HTMLElement | null));
+  useEffect(
+    () => () => {
+      const now = document.activeElement;
+      if (!now || now === document.body) restoreFocus(opener.current);
+    },
+    [],
+  );
+  return null;
+}
+
 export function CommandPalette({
   title,
   placeholder,
@@ -223,6 +237,8 @@ export function CommandPalette({
       aria-modal={framed ? true : undefined}
       aria-label={title ?? l.dialog}
       onKeyDown={(e) => {
+        // Only the top layer answers these: a Drawer, a Dialog or an open sidebar below would close or take the focus too.
+        if (framed && (e.key === "Escape" || e.key === "Tab")) e.stopPropagation();
         if (e.key === "Escape" && onClose) {
           e.preventDefault();
           onClose();
@@ -333,6 +349,7 @@ export function CommandPalette({
       }}
     >
       {dialog}
+      <ReturnFocus />
     </div>
   );
 }

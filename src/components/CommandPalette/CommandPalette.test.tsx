@@ -5,11 +5,14 @@ import { findAll } from "../../test-utils";
 
 const setAt = vi.fn();
 let calls = 0;
+const effects = vi.hoisted(() => [] as (() => void | (() => void))[]);
 vi.mock("react", async (orig) => {
   const real = await orig<typeof import("react")>();
   return {
     ...real,
     useId: () => "p",
+    useRef: (v: unknown) => ({ current: v }),
+    useEffect: (fn: () => void) => void effects.push(fn),
     // CommandPalette calls useState four times per render: query, filter, active index, scope.
     useState: (v: unknown) => {
       const n = calls++ % 4;
@@ -88,7 +91,7 @@ describe("CommandPalette", () => {
     ];
     const two = [{ title: "One", rows: rows.slice(0, 1) }, { title: "Two", rows: rows.slice(1) }];
     const input = (el: ReturnType<typeof CommandPalette>) => findAll(el, (e) => e.type === "input")[0]!;
-    const key = (k: string) => ({ key: k, preventDefault: vi.fn() });
+    const key = (k: string) => ({ key: k, preventDefault: vi.fn(), stopPropagation: vi.fn() });
 
     it("renders nothing when open is false and a backdrop when open is true", () => {
       expect(renderToStaticMarkup(<CommandPalette sections={two} open={false} />)).toBe("");
@@ -117,6 +120,45 @@ describe("CommandPalette", () => {
       expect(onClose).toHaveBeenCalledTimes(1);
       dialog!.props.onKeyDown(key("Escape"));
       expect(onClose).toHaveBeenCalledTimes(2);
+    });
+    it("over a backdrop keeps Tab and Escape from the layer it was opened from; inline it leaves them", () => {
+      vi.stubGlobal("document", { activeElement: null });
+      const stops = (props: object, k: string) => {
+        const [dialog] = findAll(CommandPalette({ sections: two, ...props })!, (e) => e.props.role === "dialog");
+        const e = { ...key(k), currentTarget: { querySelectorAll: () => [] } };
+        dialog!.props.onKeyDown(e);
+        return e.stopPropagation.mock.calls.length;
+      };
+      try {
+        for (const k of ["Tab", "Escape"]) {
+          expect(stops({ open: true, onClose: vi.fn() }, k), k).toBe(1);
+          expect(stops({}, k), k).toBe(0);
+        }
+        expect(stops({ open: true, onClose: vi.fn() }, "ArrowDown")).toBe(0);
+      } finally {
+        vi.unstubAllGlobals();
+      }
+    });
+    it("gives the focus back when it closes, unless the app already moved it", () => {
+      const opener = { focus: vi.fn() };
+      const doc = { activeElement: opener as unknown, body: {} };
+      vi.stubGlobal("document", doc);
+      try {
+        effects.length = 0;
+        renderToStaticMarkup(<CommandPalette sections={two} />);
+        expect(effects).toHaveLength(0); // inline it never takes the focus
+        renderToStaticMarkup(<CommandPalette sections={two} open onClose={() => {}} />);
+        expect(effects).toHaveLength(1);
+        const closed = effects[0]!() as () => void;
+        doc.activeElement = { name: "editor" };
+        closed();
+        expect(opener.focus).not.toHaveBeenCalled();
+        doc.activeElement = doc.body;
+        closed();
+        expect(opener.focus).toHaveBeenCalledOnce();
+      } finally {
+        vi.unstubAllGlobals();
+      }
     });
     it("selects the active row on Enter and on click, never a disabled row", () => {
       const onSelect = vi.fn();
