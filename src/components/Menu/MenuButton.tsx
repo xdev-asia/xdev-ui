@@ -156,7 +156,7 @@ export function MenuButton({
         <button type="button" className="ws-icon-btn x-menubutton-avatar" aria-label={label} title={label} {...aria}>
           {/* The button is named by `label`; the picture or initials are decoration. */}
           <span aria-hidden="true">
-            <Avatar name={avatar.name} src={avatar.src} size="sm" />
+            <Avatar name={avatar.name} src={avatar.src} size="md" />
           </span>
         </button>
       ) : variant === "icon" ? (

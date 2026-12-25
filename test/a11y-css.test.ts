@@ -116,4 +116,9 @@ describe("accessibility CSS", () => {
     expect(css).toMatch(/\[data-density="compact"\] \.x-dl\[data-layout="rows"\] \.x-dl-item \{/);
     expect(css).toMatch(/\[data-density="compact"\] \.kit-textarea \{/);
   });
+  it("fits the avatar of an AccountMenu in the 28px controls of compact density", () => {
+    const mouse = media(read("density.css"), "@media not all and (pointer: coarse)");
+    expect(mouse).toMatch(/\[data-density="compact"\] \.x-menubutton-avatar \{ padding: 0; \}/);
+    expect(mouse).toMatch(/\[data-density="compact"\] \.x-menubutton-avatar \.x-avatar \{ --x-avatar-size: var\(--x-control-h\); \}/);
+  });
 });

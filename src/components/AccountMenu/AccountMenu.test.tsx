@@ -26,7 +26,8 @@ describe("AccountMenu", () => {
     expect(html).toMatch(/<button[^>]*class="ws-icon-btn x-menubutton-avatar"[^>]*aria-label="Tài khoản"/);
     expect(html).toContain('aria-haspopup="menu"');
     expect(html).toContain('aria-expanded="false"');
-    expect(html).toContain("x-avatar");
+    // `sm` draws the initials at 8px, inside a button that is 40px in a titled top bar and 44px on touch.
+    expect(html).toMatch(/class="x-avatar" data-size="md"/);
     expect(html).not.toContain('role="menu"');
   });
 
