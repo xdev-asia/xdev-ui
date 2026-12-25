@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 vi.mock("react", async (orig) => ({ ...(await orig<typeof import("react")>()), useId: () => "id" }));
@@ -44,5 +45,12 @@ describe("FormSection", () => {
     expect(html).toContain('<div class="x-form-section-actions"><button type="button">Save</button></div></div></div></section>');
     expect(renderToStaticMarkup(<FormSection title="R">x</FormSection>)).not.toContain("data-layout");
     expect(renderToStaticMarkup(<FormSection id="logo" title="R">x</FormSection>)).toContain('<section id="logo" class="x-form-section"');
+  });
+  it("draws its title like a Card title, larger than the labels of its fields, at every density", () => {
+    const read = (f: string): string => readFileSync(new URL(`../../styles/${f}`, import.meta.url), "utf8");
+    const font = (css: string, selector: string): string | undefined => css.match(new RegExp(String.raw`^\.${selector} \{[^}]*font: ([^;]+);`, "m"))?.[1];
+    expect(font(read("layout.css"), "x-form-section-title")).toBe(font(read("display.css"), "x-card-title"));
+    expect(font(read("layout.css"), "x-form-section-title")).not.toContain("--type-label");
+    expect(read("density.css")).not.toContain(".x-form-section-title");
   });
 });

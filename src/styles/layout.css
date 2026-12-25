@@ -327,7 +327,7 @@
 .x-form-section { container-type: inline-size; padding: var(--x-space-4); border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--bg-1); }
 .x-form-section + .x-form-section { margin-top: var(--x-space-4); }
 .x-form-section-head { margin: 0 0 var(--x-space-4); }
-.x-form-section-title { margin: 0; font: var(--type-label); color: var(--text-1); }
+.x-form-section-title { margin: 0; font: 600 14px var(--font-body); color: var(--text-1); } /* as a Card title: it heads the field labels, which are 12px */
 .x-form-section-desc { margin: var(--x-space-1) 0 0; font: var(--type-status); color: var(--text-2); }
 .x-form-section-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--x-space-4); }
 /* `disabled`: the fields sit in a native fieldset; drop its default frame so the layout does not change. */

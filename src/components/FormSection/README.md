@@ -7,6 +7,7 @@ Titled group of fields on a page, with an optional description and end-aligned S
 
 ## Rules
 - `disabled` is the read-only view for a role that may see but not change the form: the fields render in a native `<fieldset disabled>` (every control in it is disabled and leaves the tab order), and `actions` are dropped. Put a `Banner` above that says why. Hide the section instead when the role may not see it at all.
+- The title has the size of a `Card` title (14px), so the two line up on one page and the title stands above the 12px labels of its fields.
 - One topic per section ("Profile", "Access"); a page may hold several sections, each with its own actions.
 - Fields are `Field`, `Select`, `Textarea`, `RadioGroup`, `Switch`. A field that needs the full width (a `Textarea`) goes in a section with `columns={1}`.
 - `columns` (1 to 4, default 1) is the most columns the fields may take, in source order; the width of the fields decides how many show (see Responsive). Use 2 for short pairs; 3 and 4 are for dense portal screens.
