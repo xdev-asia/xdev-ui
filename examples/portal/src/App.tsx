@@ -135,7 +135,7 @@ function Desk(): JSX.Element {
         title={t("app.leaveTitle", { name: leaving ? nameOf(leaving) : "" })}
         message={t("app.leaveBody")}
         confirmLabel={t("app.leaveConfirm")}
-        labels={{ cancel: t("app.cancel") }}
+        labels={{ cancel: t("app.leaveCancel") }}
         onCancel={() => setLeaving(null)}
         onConfirm={() => {
           if (leaving) close(leaving);

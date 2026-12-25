@@ -37,7 +37,7 @@ export const uiLabels = {
   },
   vi: {
     appShell: { openNav: "Mở điều hướng", closeNav: "Đóng điều hướng", skipToContent: "Chuyển đến nội dung", nav: "Điều hướng", collapseNav: "Thu gọn thanh bên", expandNav: "Mở rộng thanh bên" },
-    dialog: { confirm: "Đồng ý", cancel: "Hủy" },
+    dialog: { confirm: "Đồng ý", cancel: "Đóng" },
     toast: { dismiss: "Đóng" },
     themeSwitch: { group: "Chủ đề", system: "Theo hệ thống", dark: "Tối", light: "Sáng", toDark: "Chuyển sang nền tối", toLight: "Chuyển sang nền sáng" },
     dataTable: {
