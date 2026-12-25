@@ -67,6 +67,11 @@ describe("accessibility CSS", () => {
     // `place-items` centres in a grid only: as a flex box the icon stood at the left edge of the button and its focus ring.
     expect(shown).toEqual(["none", "grid", "grid"]);
   });
+  it("dims the icon of a Pagination button that is off but has the focus, and not its focus ring", () => {
+    const css = read("data.css");
+    expect(css).toContain('.x-pagination .ws-icon-btn[aria-disabled="true"] { cursor: default; }');
+    expect(css).toContain('.x-pagination .ws-icon-btn[aria-disabled="true"] > svg { opacity: 0.4; }');
+  });
   it("AppShell main is the containing block of what it scrolls, so an absolute child cannot stretch the page", () => {
     // A visually hidden input (.x-sr-only, absolute) inside main once pushed the document 371px past the viewport.
     expect(read("layout.css")).toMatch(/\.x-shell-main \{[^}]*overflow: auto;[^}]*position: relative;|\.x-shell-main \{[^}]*position: relative;[^}]*overflow: auto;/);

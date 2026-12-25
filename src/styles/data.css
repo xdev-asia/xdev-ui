@@ -113,6 +113,9 @@
 .x-pagination-range { font-variant-numeric: tabular-nums; }
 .x-pagination-step { display: inline-flex; gap: var(--x-space-1); }
 .x-pagination .ws-icon-btn:disabled { opacity: 0.4; cursor: default; }
+/* Off, but it has the focus: only the icon dims, the focus ring stays as strong as anywhere. */
+.x-pagination .ws-icon-btn[aria-disabled="true"] { cursor: default; }
+.x-pagination .ws-icon-btn[aria-disabled="true"] > svg { opacity: 0.4; }
 
 /* DataTable row reorder (.x-table-handle) */
 .x-table-handle-cell { padding-right: 0; }
