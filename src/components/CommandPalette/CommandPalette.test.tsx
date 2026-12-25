@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { findAll } from "../../test-utils";
@@ -299,5 +300,17 @@ describe("CommandPalette", () => {
       expect(html).toContain("pal-foot-extra");
       expect(renderToStaticMarkup(<CommandPalette sections={two} />)).not.toContain("pal-foot-extra");
     });
+  });
+  it("scrolls its rows between the input and the footer when they are taller than the window", () => {
+    // The palette used to grow past the window: `reveal` had no scrolled list, so the active row left the screen.
+    const css = readFileSync(new URL("../../styles/overlays.css", import.meta.url), "utf8");
+    const rule = (selector: string): string => css.split("\n").find((line) => line.startsWith(`${selector} {`)) ?? "";
+    expect(rule(".pal-backdrop > .palette")).toMatch(/display: flex; flex-direction: column; max-height: 100%;/);
+    expect(rule(".pal-backdrop > .palette > :not(.pal-list)")).toContain("flex: none;");
+    expect(rule(".pal-backdrop > .palette > .pal-list")).toMatch(/min-height: 0; overflow-y: auto;/);
+    // Everything but the rows is a sibling of the list, so it stays in view.
+    const html = renderToStaticMarkup(<CommandPalette onClose={() => {}} title="Find" sections={[{ title: "Files", rows: [{ title: "a" }] }]} />);
+    expect(html).toMatch(/^<div class="pal-backdrop"><div class="palette"/);
+    expect(html).toMatch(/<input [^>]*\/><div class="pal-list"[^>]*>.*<\/div><div class="pal-foot">/);
   });
 });
