@@ -28,6 +28,15 @@ describe("accessibility CSS", () => {
     expect(body).toContain("width: max(100%, var(--x-space-6))");
     expect(body).toContain("height: max(100%, var(--x-space-6))");
   });
+  it("grows the hit area of the CodeBlock copy button to 44px on touch screens, and not the button", () => {
+    const touch = media(responsive, "@media (pointer: coarse) {");
+    const rule = /:where\(([^)]*)\)::before \{([^}]*)\}/.exec(touch);
+    expect(rule).not.toBeNull();
+    expect(rule![1]!.split(", ")).toContain(".connect-copy");
+    expect(rule![2]).toContain("width: max(100%, 44px)");
+    expect(rule![2]).toContain("height: max(100%, 44px)");
+    expect(touch.replace(rule![0], "")).not.toContain(".connect-copy");
+  });
   it("wraps a long AppShell title to two lines below md instead of an ellipsis", () => {
     const md = media(responsive, "@media (max-width: 767.98px)");
     expect(md).toMatch(/\.x-shell-title-text \{[^}]*white-space: normal;[^}]*-webkit-line-clamp: 2;/);
