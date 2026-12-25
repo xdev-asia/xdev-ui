@@ -216,5 +216,10 @@ body:has(.x-drawer-root[data-modal] > .x-drawer[data-side="bottom"]) :is(.x-toas
   .x-combobox-box { min-height: 44px; }
   .search-input, .ws-field input, .lang-select, .kit-textarea, .dialog-input { font-size: 16px; }
   /* Drawn small on touch too: the invisible hit area of base.css grows, so nothing on the screen moves. */
-  :where(.connect-copy)::before { width: max(100%, 44px); height: max(100%, 44px); }
+  :where(.agent-switch, .connect-copy)::before { width: max(100%, 44px); height: max(100%, 44px); }
+  /* Of two areas that overlap the later one wins, so in a list of switches each would take taps on the one above it.
+     Upwards those keep the 24px area; the rest of the gap belongs to the switch above. */
+  .agent-switch + .agent-switch::before,
+  .x-switch-row + .x-switch-row > .agent-switch::before,
+  li:has(> .x-switch-row) + li > .x-switch-row > .agent-switch::before { top: calc(50% - var(--x-space-3)); height: calc(var(--x-space-3) + 22px); transform: translateX(-50%); }
 }

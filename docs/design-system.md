@@ -157,7 +157,7 @@ A page built from the library has no horizontal page scroll from 320px up, and l
 | every width | `DataTable` scrolls inside `.x-table-wrap`; the select column and `sticky` columns stay pinned. `stack` turns rows into label/value cards below a 480px container. |
 | below 768px (`--x-bp-md`) | The AppShell sidebar is a drawer. `Tabs` and `Segmented` scroll sideways inside themselves and fade the edge that hides more. A long `ShellTitle` wraps to two lines and `Card` subtitles wrap. |
 | below 640px (`--x-bp-sm`) | Modal `Dialog` and `FormDialog` open as a bottom sheet with stacked actions, primary on top. `Drawer` takes the full width. Toasts span the width, and move to the top of the screen while such a sheet is open. An empty top-bar `SearchInput` collapses to an icon. |
-| `pointer: coarse` | Buttons, icon buttons, tabs, segments, menu items and inputs get a 44px hit area; inputs use 16px text so iOS does not zoom. |
+| `pointer: coarse` | Buttons, icon buttons, tabs, segments, menu items, switches and inputs get a 44px hit area; inputs use 16px text so iOS does not zoom. |
 
 **What the app must still do**
 

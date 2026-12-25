@@ -37,6 +37,14 @@ describe("accessibility CSS", () => {
     expect(rule![2]).toContain("height: max(100%, 44px)");
     expect(touch.replace(rule![0], "")).not.toContain(".connect-copy");
   });
+  it("grows the hit area of a Switch to 44px on touch screens, but not over the switch above it", () => {
+    const touch = media(responsive, "@media (pointer: coarse) {");
+    expect(/:where\(([^)]*)\)::before \{([^}]*)\}/.exec(touch)?.[1]?.split(", ")).toContain(".agent-switch");
+    // Two areas that overlap: the later one wins. In a list with 8px between the switches it took 44% of the one above.
+    const near = /((?:[^{}]|\n)*)\{ top: calc\(50% - var\(--x-space-3\)\); height: calc\(var\(--x-space-3\) \+ 22px\); transform: translateX\(-50%\); \}/.exec(touch);
+    expect(near).not.toBeNull();
+    for (const s of [".agent-switch + .agent-switch::before", ".x-switch-row + .x-switch-row > .agent-switch::before", "li:has(> .x-switch-row) + li > .x-switch-row > .agent-switch::before"]) expect(near![1]).toContain(s);
+  });
   it("wraps a long AppShell title to two lines below md instead of an ellipsis", () => {
     const md = media(responsive, "@media (max-width: 767.98px)");
     expect(md).toMatch(/\.x-shell-title-text \{[^}]*white-space: normal;[^}]*-webkit-line-clamp: 2;/);

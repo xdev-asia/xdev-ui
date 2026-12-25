@@ -25,7 +25,7 @@ Import `@xdev-asia/ui/styles.css` and these come with it; do not re-implement th
 | `DataTable` | Scrolls inside its wrapper; select column pinned; `sticky`, `stack`, `hideNarrow` (below). |
 | `Menu`, `Popover`, `DateRangePicker` | Stay inside the window. |
 | `.ws-mono` text | Breaks anywhere, so long ids and URLs do not widen the page. |
-| touch (`pointer: coarse`) | 44px hit areas on buttons, icon buttons, tabs, segments, menu items and inputs; 16px input text so iOS does not zoom. |
+| touch (`pointer: coarse`) | 44px hit areas on buttons, icon buttons, tabs, segments, menu items, switches and inputs; 16px input text so iOS does not zoom. |
 
 ## What the app must still do
 - **No fixed widths.** No `width` or `min-width` over 320px in app CSS. Use `max-width`, `min(30rem, 100%)`, `%`, `ch`, or a `Grid`. The audit warns (`fixed-width`).
