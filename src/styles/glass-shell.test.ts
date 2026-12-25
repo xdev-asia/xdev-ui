@@ -51,3 +51,14 @@ describe("AppShell on the glass material", () => {
     expect(capsule).toContain("padding-block: 0;");
   });
 });
+
+describe("overlays on the glass material", () => {
+  const scrim = body(everyWidth, /:is\(\.dialog-backdrop, \.pal-backdrop, \.x-drawer-backdrop\)$/);
+  it("dims the page behind a dialog, the palette and a drawer: --x-color-bg is transparent here", () => {
+    expect(scrim).toMatch(/background: color-mix\(in srgb, var\(--x-glass-base\) 70%, transparent\);/);
+  });
+  it("puts no blur on the scrim: the blur of the dialog inside it would see the scrim only, not the page", () => {
+    expect(scrim).toMatch(/-webkit-backdrop-filter: none;/);
+    expect(scrim).toMatch(/[^-]backdrop-filter: none;/);
+  });
+});

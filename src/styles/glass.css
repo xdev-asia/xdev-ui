@@ -58,6 +58,15 @@
 /* Concentric corners: an item inside a glass menu is the menu's corner minus the menu's 4px padding. */
 [data-material="glass"] :is(.x-menu, .x-menubutton-pop) .x-menu-item { border-radius: calc(var(--x-glass-radius) - 4px); }
 
+/* The scrim behind them: --x-color-bg is transparent in this material, so it mixes from the base of the picture, or the page
+ * would not step back at all. And it has no blur: an element with one is where the blur of a box inside it stops looking,
+ * so the dialog blurred the scrim only and the page's text could be read under its own. */
+[data-material="glass"] :is(.dialog-backdrop, .pal-backdrop, .x-drawer-backdrop) {
+  background: color-mix(in srgb, var(--x-glass-base) 70%, transparent);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
 /* Sidebar: glass at every width, because the drawer lies over the page's text. No glass on glass: the nav list inside
  * paints nothing of its own; the current item keeps its fill. */
 [data-material="glass"] .x-shell-side :is(.settings-nav, .x-shell-nav) { background: transparent; }
