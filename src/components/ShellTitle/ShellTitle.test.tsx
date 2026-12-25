@@ -37,6 +37,32 @@ describe("ShellTitle", () => {
     expect(html).toContain('<nav aria-label="Đường dẫn"');
   });
 
+  describe("a title with a parent", () => {
+    const css = readFileSync(new URL("../../styles/layout.css", import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    const rule = (from: string, selector: string): string => from.slice(from.indexOf(`${selector} {`)).match(/\{([^}]*)\}/)?.[1] ?? "";
+    const wide = css.slice(css.indexOf(".x-shell-title {"));
+    const narrow = css.slice(css.indexOf("@container (max-width: 22rem)"));
+
+    it("cuts the parent before the page's own name", () => {
+      const parent = rule(wide, ".x-shell-title-parent");
+      expect(parent).toMatch(/flex: 0 9999 auto;/);
+      expect(parent).toMatch(/min-width: 0;[^}]*white-space: nowrap;[^}]*overflow: hidden;[^}]*text-overflow: ellipsis;/);
+      // The name leaves the parent 4rem, so the link never shrinks to nothing.
+      expect(rule(wide, ".x-shell-title-parent ~ .x-shell-title-body")).toMatch(/max-width: calc\(100% - 4rem - /);
+    });
+    it("puts the parent on the line of the name, not between the name and the description", () => {
+      const lg = css.slice(css.indexOf(".x-shell-title-desc { display: block; }"));
+      expect(rule(lg, ".x-shell-title:has(.x-shell-title-desc) > .x-shell-title-parent")).toMatch(/align-self: flex-start; line-height: var\(--x-space-8\);/);
+      expect(rule(lg, ".x-shell-title:has(.x-shell-title-desc) > .x-shell-title-sep")).toMatch(/align-self: flex-start;/);
+    });
+    it("gives the name a line of its own where the bar is short of room", () => {
+      expect(rule(css, ".x-shell-heading")).toContain("container-type: inline-size;");
+      expect(rule(narrow, ".x-shell-title:has(> .x-shell-title-parent)")).toContain("flex-wrap: wrap;");
+      expect(rule(narrow, ".x-shell-title-parent ~ .x-shell-title-body")).toMatch(/flex: 1 0 100%;[^}]*max-width: 100%;/);
+      expect(rule(narrow, ".x-shell-title-parent ~ .x-shell-title-body .x-shell-title-desc")).toContain("display: none;");
+    });
+  });
+
   it("lets a long title take two smaller lines on a phone instead of cutting it", () => {
     const css = readFileSync(new URL("../../styles/layout.css", import.meta.url), "utf8");
     const phone = css.match(/@media \(max-width: 639\.98px\)[^{]*\{\s*\.x-shell-title-text \{([^}]*)\}/)?.[1] ?? "";
