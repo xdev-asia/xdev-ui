@@ -62,3 +62,28 @@ describe("overlays on the glass material", () => {
     expect(scrim).toMatch(/[^-]backdrop-filter: none;/);
   });
 });
+
+describe("Coachmark on the glass material", () => {
+  const shape = body(everyWidth, /\.x-coachmark::before$/);
+  it("frosts the card and its arrow as one shape, so no seam shows where they meet", () => {
+    expect(shape).toContain("background: var(--x-glass-fill);");
+    expect(shape).toMatch(/-webkit-backdrop-filter: blur\(var\(--x-glass-blur\)\)/);
+    expect(shape).toMatch(/[^-]backdrop-filter: blur\(var\(--x-glass-blur\)\)/);
+    // The card is the content box of the mask, the arrow a triangle beside it.
+    expect(shape).toMatch(/mask: conic-gradient\([^;]*, linear-gradient\(black, black\) content-box;/);
+    for (const side of ["top", "bottom", "start", "end"]) expect(body(everyWidth, new RegExp(String.raw`\.x-coachmark\[data-placement="${side}"\]$`))).toMatch(/--x-arrow-turn: [^;]+; --x-arrow-at: [^;]*var\(--coachmark-arrow\)[^;]*; --x-arrow-gap: [^;]*var\(--coachmark-arrow\)/);
+  });
+  it("paints nothing else: a second translucent layer would be denser where the two overlap", () => {
+    expect(body(everyWidth, /\.x-coachmark$/)).toMatch(/border-color: transparent;[^}]*background: none;/);
+    expect(body(everyWidth, /\.x-coachmark-arrow$/)).toContain("background: none;");
+    // The edge of the card is open at the foot of the arrow.
+    expect(body(everyWidth, /\.x-coachmark::after$/)).toMatch(/mask: linear-gradient\(black, black\) var\(--x-arrow-gap\) no-repeat[^;]*;\s*mask-composite: exclude;/);
+  });
+  it("does not fade in: an opacity on the card keeps the blur inside it from seeing the page", () => {
+    expect(body(everyWidth, /\.x-coachmark$/)).toContain("animation-name: none;");
+  });
+  it("goes flat with the rest: `*` does not reach a pseudo-element", () => {
+    for (const q of ["prefers-reduced-transparency: reduce", "prefers-contrast: more", "forced-colors: active"]) expect(body(media(q), /\*::before/), q).toMatch(/[^-]backdrop-filter: none !important;/);
+    expect(body(media("prefers-contrast: more"), /\.x-coachmark::after$/)).toContain("border-color: var(--line-strong);");
+  });
+});
