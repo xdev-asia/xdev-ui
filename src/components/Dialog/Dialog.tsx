@@ -87,6 +87,8 @@ export function Dialog({ title, children, confirmLabel, cancelLabel, onConfirm, 
           e.stopPropagation();
           if (!busy) onCancel?.();
         } else if (e.key === "Tab") {
+          // React bubbles the key to the Drawer or Dialog this one was opened from, whose trap would answer it too.
+          e.stopPropagation();
           const target = trapTarget(focusableIn(ref.current), document.activeElement, e.shiftKey);
           if (target) {
             e.preventDefault();

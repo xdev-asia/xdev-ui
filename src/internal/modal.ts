@@ -4,7 +4,8 @@ import { focusFirst, focusableIn, inertOutside, restoreFocus, trapTarget } from 
 /**
  * Modal behaviour shared by Drawer and FormDialog (Dialog keeps its own copy): on mount the page outside `root`
  * becomes inert and focus moves into `panel`; on unmount both are undone. The returned handler, put on `root`,
- * calls `onEscape` on Esc and keeps Tab inside `panel`. A change of `remount` (the root moved into a portal) runs the
+ * calls `onEscape` on Esc and keeps Tab inside `panel`. Both keys stop there: React bubbles them to the layer this one was
+ * opened from, whose trap would move focus into the page this one made inert. A change of `remount` (the root moved into a portal) runs the
  * effect again on the new nodes.
  */
 export function useModal(
@@ -30,6 +31,7 @@ export function useModal(
       e.stopPropagation();
       onEscape();
     } else if (e.key === "Tab") {
+      e.stopPropagation();
       const target = trapTarget(focusableIn(panel.current), document.activeElement, e.shiftKey);
       if (target) {
         e.preventDefault();

@@ -197,9 +197,15 @@ describe("Dialog", () => {
     });
     it("Tab between controls is left to the browser", () => {
       const { tree, first } = setup();
-      const e = { key: "Tab", shiftKey: false, preventDefault: vi.fn() };
+      const e = { key: "Tab", shiftKey: false, preventDefault: vi.fn(), stopPropagation: vi.fn() };
       withDocument(first, () => tree.props.onKeyDown(e));
       expect(e.preventDefault).not.toHaveBeenCalled();
+    });
+    it("keeps Tab to itself, so a Drawer or Dialog it was opened from does not pull focus into its inert page", () => {
+      const { tree, first } = setup();
+      const e = { key: "Tab", shiftKey: false, preventDefault: vi.fn(), stopPropagation: vi.fn() };
+      withDocument(first, () => tree.props.onKeyDown(e));
+      expect(e.stopPropagation).toHaveBeenCalledOnce();
     });
   });
   describe("portal", () => {
