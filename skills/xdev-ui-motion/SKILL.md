@@ -29,21 +29,27 @@ Skip it for colour, layout or copy changes with no motion, and for charts that d
 | `Tooltip` | fade; hidden after the fade | 150ms |
 | `Toast` | fade and 6px rise | 160ms ease-out |
 | `Drawer` | slide 24px from its side, fade | 180ms ease-out |
-| `AppShell` off-canvas nav | slide | 180ms ease |
-| `Switch` thumb | `transform` | 120ms ease-out |
+| `AppShell` off-canvas nav; folding sidebar | slide | 180ms ease; 180ms `--x-motion-ease` |
+| `Switch` thumb; chevron of `Disclosure` and `AgentRow` | `transform` | 120ms |
+| rows of a list with `useRowTravel` | close up or make room; a new row fades in | 180ms `--x-motion-ease` |
+| `SettingRow` `flash` | a tint that fades once | 1.6s |
 | `StatusDot` `pulse`, `Spinner`, `Skeleton` | loops for "working" only | 0.8 to 1.4s |
 
-Under `prefers-reduced-motion: reduce` every one of them stops, except `Spinner`, which pulses instead of turning. Do not add a second entrance on top of a part that already has one, and do not animate a library part from the app.
+Under `prefers-reduced-motion: reduce` every one of them stops, except `Spinner`, which pulses instead of turning. `Popover`, `MenuButton`, `Drawer` and `Toast` leave at once, and `Dialog`, `Tabs`, `DataTable` and `SortableList` change at once: that is the design, so do not wrap them to add an exit. Do not add a second entrance on top of a part that already has one, and do not animate a library part from the app.
 
 ## 2. The budget
 
 - Animate only `transform` and `opacity`. Colour or border transitions are allowed on small parts (a row, a chip), never on a page or panel.
-- Interaction feedback finishes within 200ms; entrances 120 to 200ms with `ease-out`; exits can be instant. Do not invent easing curves; the library uses `ease` and `ease-out`.
+- Interaction feedback finishes within 200ms; entrances 120 to 200ms with `ease-out`; exits can be instant. Do not invent times or curves: use `--x-motion-small` (120ms), `--x-motion-panel` (180ms) and `--x-motion-mark` (1600ms, a fading tint only) with `ease-out`, or `--x-motion-ease` for what travels from place to place.
+- State changes are instant: typing, choosing, tabs, sorting, filtering, and anything opened by a shortcut all day.
+- Every move can be interrupted: two states and a `transition`, so a second click starts from where the part is. No `isAnimating` lock, and never wait for `transitionend` to change data.
+- Rows that arrive by themselves wait while a pointer is down, the mouse moves over the list or focus is in it; a button shows their number.
+- A value that changed by itself is marked with a fading tint, never counted up.
 - No motion that carries meaning on its own, no bounce, no parallax, no decoration that loops. A loop means "working" and stops when the work stops (`mot-pulse-working-only`).
 - Guard every move, scale or spin:
 
 ```css
-.app-panel { transition: transform 0.18s ease-out; }
+.app-panel { transition: transform var(--x-motion-panel) ease-out; }
 @media (prefers-reduced-motion: reduce) {
   .app-panel { transition: none; }
 }

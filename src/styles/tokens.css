@@ -85,6 +85,10 @@
   --x-bp-lg: 1024px;
   --x-bp-xl: 1280px;
   --x-bp-2xl: 1536px;
+  --x-motion-small: 120ms;
+  --x-motion-panel: 180ms;
+  --x-motion-mark: 1600ms;
+  --x-motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 :root,
 [data-theme="dark"] {

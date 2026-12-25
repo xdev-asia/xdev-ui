@@ -193,9 +193,9 @@
     width: min(max(var(--w-side), 17.5rem), 85vw); /* the drawer keeps room for long labels even when the desktop sidebar is narrow */
     transform: translateX(-100%);
     visibility: hidden;
-    transition: transform 0.18s ease, visibility 0s linear 0.18s;
+    transition: transform var(--x-motion-panel) ease, visibility 0s linear var(--x-motion-panel);
   }
-  .x-shell[data-drawer="lg"][data-nav-open] .x-shell-side { transform: none; visibility: visible; transition: transform 0.18s ease; }
+  .x-shell[data-drawer="lg"][data-nav-open] .x-shell-side { transform: none; visibility: visible; transition: transform var(--x-motion-panel) ease; }
   .x-shell[data-drawer="lg"] .x-shell-backdrop {
     display: block;
     position: fixed;
@@ -219,9 +219,9 @@
     width: min(max(var(--w-side), 17.5rem), 85vw); /* the drawer keeps room for long labels even when the desktop sidebar is narrow */
     transform: translateX(-100%);
     visibility: hidden;
-    transition: transform 0.18s ease, visibility 0s linear 0.18s;
+    transition: transform var(--x-motion-panel) ease, visibility 0s linear var(--x-motion-panel);
   }
-  .x-shell[data-nav-open] .x-shell-side { transform: none; visibility: visible; transition: transform 0.18s ease; }
+  .x-shell[data-nav-open] .x-shell-side { transform: none; visibility: visible; transition: transform var(--x-motion-panel) ease; }
   .x-shell-backdrop {
     display: block;
     position: fixed;
