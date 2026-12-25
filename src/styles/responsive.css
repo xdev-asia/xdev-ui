@@ -91,7 +91,12 @@
   .x-table-wrap[data-stack] thead th.x-table-check { flex: 1; padding: var(--x-space-2) var(--x-space-3); }
   .x-table-wrap[data-stack] tbody tr { position: relative; padding: var(--x-space-2) var(--x-space-3); border-bottom: 1px solid var(--line); }
   .x-table-wrap[data-stack] tbody tr:last-child { border-bottom: 0; }
-  .x-table-wrap[data-stack] tbody td { padding: var(--x-space-1) 0; border: 0; text-align: start; overflow-wrap: anywhere; }
+  .x-table-wrap[data-stack] tbody td { padding: var(--x-space-1) 0; border: 0; text-align: start; white-space: normal; overflow-wrap: anywhere; }
+  /* What a cell holds stays inside the card: a row of buttons, badges or tags wraps, and a badge or tag breaks once it is
+     wider than the whole column. */
+  .x-table-wrap[data-stack] tbody td > * { max-width: 100%; }
+  .x-table-wrap[data-stack] tbody td :has(> :is(.btn, .btn-secondary, .btn-danger, .btn-ghost, .badge, .ws-tag)) { flex-wrap: wrap; }
+  .x-table-wrap[data-stack] tbody td :is(.badge, .ws-tag) { white-space: normal; }
   /* justify-items: start keeps a Tag, Button or Badge at its own width instead of stretching across the value column. */
   .x-table-wrap[data-stack] tbody td[data-label] { display: grid; grid-template-columns: minmax(6rem, 35%) minmax(0, 1fr); justify-items: start; gap: var(--x-space-3); }
   .x-table-wrap[data-stack] tbody td[data-label]::before { content: attr(data-label); font: var(--type-label); color: var(--text-2); }

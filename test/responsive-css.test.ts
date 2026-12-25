@@ -52,6 +52,16 @@ describe("responsive.css", () => {
     expect(data).toContain('.x-table-wrap[data-bare]:not([data-scroll]) .x-table th { background: transparent; }');
     expect(data).not.toMatch(/\[data-bare\] \.x-table th \{/);
   });
+  it("keeps what a stacked cell holds inside the card", () => {
+    const stack = css.slice(css.indexOf("@container (max-width: 480px)"), css.indexOf("@media"));
+    // Mono and "min" cells do not wrap in a wide table; in a card a long key or address breaks.
+    expect(stack).toMatch(/\.x-table-wrap\[data-stack\] tbody td \{[^}]*white-space: normal;[^}]*overflow-wrap: anywhere;/);
+    // max-width only: a min-width: 0 here would beat the 44px of an icon button on touch screens.
+    expect(stack).toMatch(/\.x-table-wrap\[data-stack\] tbody td > \* \{ max-width: 100%; \}/);
+    // A button keeps its label on one line; the row around it wraps instead.
+    expect(stack).toMatch(/\.x-table-wrap\[data-stack\] tbody td :has\(> :is\(\.btn, [^{]*\) \{ flex-wrap: wrap; \}/);
+    expect(stack).toMatch(/\.x-table-wrap\[data-stack\] tbody td :is\(\.badge, \.ws-tag\) \{ white-space: normal; \}/);
+  });
   it("DataTable stack mode is a container query on [data-stack]", () => {
     expect(css).toMatch(/@container \(max-width: 480px\) \{\s*\.x-table-wrap\[data-stack\]/);
     expect(css).toContain("content: attr(data-label)");
