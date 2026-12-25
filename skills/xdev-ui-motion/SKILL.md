@@ -26,7 +26,7 @@ Skip it for colour, layout or copy changes with no motion, and for charts that d
 | part | motion | length |
 |---|---|---|
 | `Popover`, `MenuButton`, `Coachmark` | fade and 4px rise on open | 120ms ease-out |
-| `Tooltip` | fade; hidden after the fade | 150ms |
+| `Tooltip` | waits 400ms on hover, or not at all right after another tip; then fades; hidden after the fade | 150ms |
 | `Toast` | fade and 6px rise | 160ms ease-out |
 | `Drawer` | slide 24px from its side, fade | 180ms ease-out |
 | `AppShell` off-canvas nav; folding sidebar | slide | 180ms ease; 180ms `--x-motion-ease` |

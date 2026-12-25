@@ -96,4 +96,33 @@ describe("FacetFilter", () => {
     expect(h.sets[0]).toHaveBeenCalledWith(false);
     expect(h.sets[1]).toHaveBeenCalledWith("");
   });
+  const many = Array.from({ length: 9 }, (_, i) => ({ value: `v${i}`, label: `Option ${i}` }));
+  const order = (html: string): string[] => [...html.matchAll(/>Option (\d)</g)].map((m) => m[1]!);
+  it("a long list opens with the picked options on top, each group in its own order", () => {
+    reset();
+    const html = renderToStaticMarkup(<FacetFilter {...base} options={many} selected={["v7", "v3"]} defaultOpen />);
+    expect(order(html)).toEqual(["3", "7", "0", "1", "2", "4", "5", "6", "8"]);
+    expect(html.match(/data-picked-end=""/g)).toHaveLength(1);
+    expect(html).toMatch(/<li data-picked-end="">(?:(?!<li).)*Option 7/);
+  });
+  it("an option checked or unchecked in an open list keeps its place", () => {
+    reset([true, "", ["v7"]]); // opened with v7 picked
+    expect(order(renderToStaticMarkup(<FacetFilter {...base} options={many} selected={["v2"]} />))).toEqual(["7", "0", "1", "2", "3", "4", "5", "6", "8"]);
+  });
+  it("opening takes the order from what is picked then", () => {
+    reset();
+    const tree = FacetFilter({ ...base, options: many, selected: ["v5"] });
+    tree.props.trigger({}).props.onClick();
+    expect(h.sets[2]).toHaveBeenCalledWith(["v5"]);
+  });
+  it("a short list stays in its own order", () => {
+    reset();
+    const html = renderToStaticMarkup(<FacetFilter {...base} selected={["suspended"]} defaultOpen />);
+    expect([...html.matchAll(/>(Active|Invited|Suspended)</g)].map((m) => m[1])).toEqual(["Active", "Invited", "Suspended"]);
+    expect(html).not.toContain("data-picked-end");
+  });
+  it("draws no line when every option shown is picked", () => {
+    reset([true, "Option 3", ["v3"]]);
+    expect(renderToStaticMarkup(<FacetFilter {...base} options={many} selected={["v3"]} />)).not.toContain("data-picked-end");
+  });
 });

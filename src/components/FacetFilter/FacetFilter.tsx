@@ -70,10 +70,20 @@ export function FacetFilter({
   const l = { ...DEFAULT_LABELS, ...labels };
   const [open, setOpen] = useState(defaultOpen);
   const [query, setQuery] = useState("");
+  // What was picked when the list opened. The order comes from this, so a row does not move while you check it.
+  const [onTop, setOnTop] = useState<readonly string[]>(selected);
   const picked = new Set(selected);
   const count = options.filter((o) => picked.has(o.value)).length;
-  const showSearch = searchable ?? options.length > 7;
-  const shown = showSearch ? filterFacetOptions(options, query) : options;
+  const long = options.length > 7;
+  const showSearch = searchable ?? long;
+  const found = showSearch ? filterFacetOptions(options, query) : options;
+  // A long list scrolls and would hide what is picked. A short one is all in view, so it keeps its own order.
+  const top = long ? found.filter((o) => onTop.includes(o.value)) : [];
+  const shown = top.length ? [...top, ...found.filter((o) => !top.includes(o))] : found;
+  const show = (): void => {
+    setOnTop(selected);
+    setOpen(true);
+  };
   const close = (): void => {
     setOpen(false);
     setQuery("");
@@ -87,7 +97,7 @@ export function FacetFilter({
       portal={portal}
       className={cx("x-facet", className)}
       trigger={(t) => (
-        <button type="button" className="task-chip x-facet-trigger" data-active={count ? "" : undefined} onClick={() => (open ? close() : setOpen(true))} {...t}>
+        <button type="button" className="task-chip x-facet-trigger" data-active={count ? "" : undefined} onClick={() => (open ? close() : show())} {...t}>
           <span className="task-chip-label">{label}</span>
           {count ? (
             <>
@@ -110,8 +120,8 @@ export function FacetFilter({
       ) : null}
       {shown.length ? (
         <ul className="x-facet-list">
-          {shown.map((o) => (
-            <li key={o.value}>
+          {shown.map((o, i) => (
+            <li key={o.value} data-picked-end={i === top.length - 1 && i < shown.length - 1 ? "" : undefined}>
               <Checkbox
                 checked={picked.has(o.value)}
                 onChange={() => onChange(toggleFacetValue(selected, o.value, options))}
