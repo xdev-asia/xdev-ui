@@ -1,6 +1,6 @@
 # Dense portal screens
 
-A screen trained staff keep open all day (intake, billing, approvals, service desk): many fields, many rows, several functions open at once. `examples/admin/src/pages/Intake.tsx` in the library repository is a full one, with shortcuts, validation and a side list.
+A screen trained staff keep open all day (intake, billing, approvals, service desk): many fields, many rows, several functions open at once. In the library repository, `examples/admin/src/pages/Intake.tsx` is one full screen, and `examples/portal` is a whole portal: worklist, record, payment and approval on one store, with function tabs that keep what was typed.
 
 ## Contents
 - When to use it
@@ -98,7 +98,8 @@ export function TicketView({ ticket, dirty, saving, errors, onChange, ...on }: T
 - **Address:** each function and record has its own URL, so reload, Back and a shared link work. No personal data in it.
 - **Failed save:** `Banner tone="danger"` with a retry button above the first panel, until the next save; the values stay. A toast leaves by itself, so it is only for good news.
 - **Validation:** Save focuses the first wrong field and says how many there are; each error goes away once its value is right.
-- **Whose record:** full name plus a second identifier in the first panel of every screen, wrapped rather than cut; a `Drawer` or dialog that writes to the record names it in its title. Rows about people carry two identifiers, and rows that share a name say so.
+- **Whose record:** `RecordHeader` first on every screen about one record: full name plus a second identifier, the same facts in the same order, alerts in words; a `Drawer` or dialog that writes to the record names it in its title. Rows about people carry two identifiers, and rows that share a name say so.
+- **Picking a part or service:** `Combobox` with `columns` (code, name, unit, price, stock) and `value={null}`; `onChange` adds the line and the box stays ready for the next one.
 - **Numbers:** `NumberField` with `decimals`, `min`, `max` and `unit`; do not save while its `problem` is set.
 - **Values:** store what was typed: the same length and decimals in the box and the store. Unusual but possible: say the usual range by the field and let people keep it. Unknown is a word, not 0 or 01/01/1900.
 - **Undo before confirm:** adding, moving or removing a line runs at once and can be undone; `ConfirmDialog` is for what cannot.
@@ -108,9 +109,9 @@ export function TicketView({ ticket, dirty, saving, errors, onChange, ...on }: T
 ## Screen types
 | screen | parts under the bar |
 |---|---|
-| Find a record, work a queue | filter fields with their own solid Search `Button` and no `primary` in the bar; `FilterChip` with `count` per status; `DataTable`; `Pagination` |
+| Find a record, work a queue | filter fields with their own solid Search `Button` and no `primary` in the bar; `FilterChip` with `count` per status; `DataTable` with `maxHeight="fill"`, `current` for the row the commands act on, column `filter`s and `resizable` widths; `ColumnMenu`; `Pagination` |
 | Register, or a document with lines | `FormSection` panels, then a `Card flush` with a `DataTable` and the total |
-| One record, many aspects | record header, one row of `Tabs`, panels split by `SplitHandle` |
+| One record, many aspects | `RecordHeader`, one row of `Tabs`, panels split by `SplitHandle` |
 | Review and approve | list of `ListRow`, `DescriptionList` detail; `decisions` for Reject, `primary` for Approve |
 | One day, many rooms or people | `Card flush` with a `ResourceSchedule` (`onSlot` opens New filled in), a list view in `DataTable`, one `Drawer` to add, move or extend |
 | Run a report | `NavList` of reports, parameters in a `FormSection`; `primary` is Run report |

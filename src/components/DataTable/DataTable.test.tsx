@@ -152,4 +152,55 @@ describe("DataTable", () => {
       expect(html).toContain(">role giảm<");
     });
   });
+  it("draws a filter row only with onFiltersChange, and reports one filter at a time", () => {
+    const cols: DataTableColumn<Row>[] = [{ ...columns[0]!, filter: "text" }, { ...columns[1]!, filter: [{ value: "Owner", label: "Owner" }] }];
+    expect(renderToStaticMarkup(<DataTable {...base} columns={cols} />)).not.toContain("x-table-filters");
+    const onFiltersChange = vi.fn();
+    const props = { ...base, columns: cols, filters: { name: "a" }, onFiltersChange, selected: new Set<string>() };
+    const html = renderToStaticMarkup(<DataTable {...props} />);
+    expect(html).toContain('aria-label="Filter Name"');
+    expect(html).toContain('<option value="" selected="">All</option><option value="Owner">');
+    expect(/<tr class="x-table-filters">(.*?)<\/tr>/.exec(html)![1]!.match(/<td/g)).toHaveLength(3);
+    const boxes = findAll(DataTable(props), (e) => e.props.className === "x-table-filter");
+    boxes[1]!.props.onChange({ target: { value: "Owner" } });
+    expect(onFiltersChange).toHaveBeenLastCalledWith({ name: "a", role: "Owner" });
+    boxes[0]!.props.onChange({ target: { value: "" } });
+    expect(onFiltersChange).toHaveBeenLastCalledWith({});
+  });
+  it("leaves hidden columns out of the header, the rows and the empty row", () => {
+    const html = renderToStaticMarkup(<DataTable {...base} hiddenColumns={new Set(["role"])} />);
+    expect(html).not.toContain("Role");
+    expect(html).not.toContain("Owner");
+    expect(renderToStaticMarkup(<DataTable {...base} rows={[]} hiddenColumns={new Set(["role"])} />)).toContain('colSpan="1"');
+  });
+  it("sizes columns by content until a width is set, then fixes them all", () => {
+    const cols = columns.map((c) => ({ ...c, resizable: true }));
+    const auto = renderToStaticMarkup(<DataTable {...base} columns={cols} widths={{}} onWidthsChange={() => {}} />);
+    expect(auto).toContain('role="separator"');
+    expect(auto).toContain('aria-label="Resize Name"');
+    expect(auto).not.toContain("<colgroup>");
+    const set = renderToStaticMarkup(<DataTable {...base} columns={cols} widths={{ name: 200, role: 100 }} onWidthsChange={() => {}} selected={new Set()} />);
+    expect(set).toContain('style="width:340px"');
+    expect(set).toContain('<col style="width:40px"/><col style="width:200px"/><col style="width:100px"/>');
+    expect(set).toContain('aria-valuenow="200"');
+    expect(renderToStaticMarkup(<DataTable {...base} columns={cols} />)).not.toContain('role="separator"');
+  });
+  it("is a named, focusable region when its rows scroll", () => {
+    const html = renderToStaticMarkup(<DataTable {...base} maxHeight="20rem" />);
+    expect(html).toContain('data-scroll="" style="max-height:20rem" role="region" aria-label="Users" tabindex="0"');
+    expect(renderToStaticMarkup(<DataTable {...base} maxHeight="fill" bare />)).toMatch(/data-bare="" data-scroll="fill" role="region"/);
+    expect(renderToStaticMarkup(<DataTable {...base} />)).not.toContain("tabindex");
+  });
+  it("marks the current row, and a click on a control in the row does not change it", () => {
+    vi.stubGlobal("window", { getSelection: () => ({ toString: () => "" }) });
+    const onCurrentChange = vi.fn();
+    const props = { ...base, current: "2", onCurrentChange };
+    expect(renderToStaticMarkup(<DataTable {...props} />).match(/aria-current="true"/g)).toHaveLength(1);
+    const row = findAll(DataTable(props), (e) => e.type === "tr" && e.props["data-clickable"] === "")[0]!;
+    row.props.onClick({ target: { closest: () => ({}) } });
+    expect(onCurrentChange).not.toHaveBeenCalled();
+    row.props.onClick({ target: { closest: () => null } });
+    expect(onCurrentChange).toHaveBeenCalledWith("1");
+    vi.unstubAllGlobals();
+  });
 });

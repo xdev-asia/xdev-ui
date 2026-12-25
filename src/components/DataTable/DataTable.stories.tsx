@@ -4,7 +4,8 @@ import { Avatar } from "../Avatar/Avatar";
 import { EmptyState } from "../EmptyState/EmptyState";
 import { StatusDot } from "../StatusDot/StatusDot";
 import { DataTable, type DataTableColumn, type TableSort } from "./DataTable";
-import { sortTableRows } from "./table-helpers";
+import { ColumnMenu } from "../ColumnMenu/ColumnMenu";
+import { filterTableRows, sortTableRows } from "./table-helpers";
 import { moveItem } from "./table-reorder";
 
 interface Row { id: string; name: string; email: string; status: "ok" | "warn" }
@@ -54,6 +55,52 @@ export const Reorderable: Story = {
         reorderable
         onReorder={(from, to) => setRows((prev) => moveItem(prev, from, to))}
       />
+    );
+  },
+};
+
+interface Ticket { id: string; customer: string; phone: string; device: string; state: string; due: string }
+const STATES = [{ value: "waiting", label: "Waiting" }, { value: "working", label: "In progress" }, { value: "done", label: "Done" }];
+const tickets: Ticket[] = Array.from({ length: 60 }, (_, i) => ({
+  id: `T-${String(1001 + i)}`,
+  customer: ["Lan Trần", "Nguyễn Hữu Phước", "Grace Hopper", "Đặng Thuỵ Vy"][i % 4]!,
+  phone: `0900 000 ${String(100 + i)}`,
+  device: ["Laptop, 14 inch", "Phone", "Receipt printer"][i % 3]!,
+  state: STATES[i % 3]!.value,
+  due: `${String(1 + (i % 28)).padStart(2, "0")}/12/2026`,
+}));
+/** A long, wide list: the header stays, each column has a filter, widths can be changed and columns hidden. */
+export const LongList: StoryObj = {
+  render: () => {
+    const [filters, setFilters] = useState<Record<string, string>>({});
+    const [widths, setWidths] = useState<Record<string, number>>({});
+    const [hidden, setHidden] = useState<Set<string>>(new Set());
+    const [current, setCurrent] = useState<string | null>("T-1002");
+    const cols: DataTableColumn<Ticket>[] = [
+      { key: "id", header: "Ticket", mono: true, sticky: "start", filter: "text", resizable: true, cell: (r) => r.id },
+      { key: "customer", header: "Customer", filter: "text", resizable: true, cell: (r) => r.customer },
+      { key: "phone", header: "Phone", filter: "text", resizable: true, cell: (r) => r.phone },
+      { key: "device", header: "Device", filter: "text", resizable: true, cell: (r) => r.device },
+      { key: "state", header: "Status", filter: STATES, resizable: true, cell: (r) => <StatusDot tone={r.state === "done" ? "ok" : r.state === "working" ? "accent" : "neutral"} label={STATES.find((s) => s.value === r.state)!.label} /> },
+      { key: "due", header: "Due", align: "end", resizable: true, cell: (r) => r.due },
+    ];
+    const rows = filterTableRows(tickets, cols, filters, (r, k) => r[k as keyof Ticket]);
+    return (
+      <div style={{ display: "grid", gap: 8 }}>
+        <div>
+          <ColumnMenu
+            placement="bottom-start"
+            columns={cols.map((c) => ({ key: c.key, label: String(c.header), required: c.key === "id" || c.key === "customer" }))}
+            hidden={hidden}
+            onHiddenChange={setHidden}
+            onReset={() => {
+              setHidden(new Set());
+              setWidths({});
+            }}
+          />
+        </div>
+        <DataTable caption="Tickets" rows={rows} rowKey={(r) => r.id} columns={cols} maxHeight="24rem" filters={filters} onFiltersChange={setFilters} widths={widths} onWidthsChange={setWidths} hiddenColumns={hidden} current={current} onCurrentChange={setCurrent} empty={<EmptyState title="No ticket matches" hint="Change or clear the filters." />} />
+      </div>
     );
   },
 };

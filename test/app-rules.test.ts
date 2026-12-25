@@ -13,8 +13,8 @@ const show = (f: Finding[]): string => f.map((x) => `${x.file}:${x.line} ${x.rul
 describe("the rules audit on shipped apps", () => {
   // primary-count counts per file, but an empty state and the page it replaces are different surfaces
   // (Users, UserDetail), so that one warning is allowed; every other finding fails the test.
-  it("examples/admin has no errors and no warnings except primary-count", () => {
-    const src = resolve(here, "../examples/admin/src");
+  it.each(["admin", "portal"])("examples/%s has no errors and no warnings except primary-count", (app) => {
+    const src = resolve(here, `../examples/${app}/src`);
     const { findings } = audit(src, { manifest, i18n: resolve(src, "i18n") }) as { findings: Finding[] };
     expect(show(findings.filter((x) => x.level === "error" || x.rule !== "primary-count"))).toBe("");
   });

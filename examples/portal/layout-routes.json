@@ -1,0 +1,14 @@
+{
+  "signIn": false,
+  "storage": { "theme": "acme-desk-theme", "locale": "acme-desk-locale", "reset": ["acme-desk-columns"] },
+  "locales": ["en", "vi"],
+  "routes": [
+    { "name": "worklist", "hash": "#/worklist" },
+    { "name": "record-empty", "hash": "#/record" },
+    { "name": "record", "hash": "#/record/T-1002" },
+    { "name": "billing-empty", "hash": "#/billing" },
+    { "name": "billing", "hash": "#/billing/T-1005" },
+    { "name": "approvals", "hash": "#/approvals" },
+    { "name": "not-found", "hash": "#/nowhere" }
+  ]
+}

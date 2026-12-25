@@ -61,6 +61,14 @@ const components = readdirSync(resolve(root, "src/components"), { withFileTypes:
       .sort()
       .map((f) => read(`src/components/${name}/${f}`));
     const tsx = [read(`src/components/${name}/${name}.tsx`), ...siblings].join("\n");
+    // Props a component takes over from a helper beside it (NumberField extends NumberTextOptions in number-text.ts).
+    const helpers = readdirSync(resolve(root, `src/components/${name}`))
+      .filter((f) => f.endsWith(".ts") && !f.endsWith(".test.ts"))
+      .map((f) => exportedDeclarations(read(`src/components/${name}/${f}`)))
+      .join("\n\n");
+    const inherited = [...tsx.matchAll(/^export interface \w+ extends (\w+)/gm)]
+      .map((m) => helpers.split("\n\n").find((d) => new RegExp(`export interface ${m[1]}\\b`).test(d)))
+      .filter(Boolean);
     const summary = readme.split("\n").find((l) => l.trim() && !l.startsWith("#"))?.trim() ?? "";
     const classes = [
       ...new Set([
@@ -73,7 +81,7 @@ const components = readdirSync(resolve(root, "src/components"), { withFileTypes:
       group: groupOf[name] ?? "Other",
       summary,
       import: `import { ${name} } from "${pkg.name}";`,
-      types: exportedDeclarations(tsx),
+      types: [exportedDeclarations(tsx), ...inherited].join("\n\n"),
       classes,
       readme,
     };

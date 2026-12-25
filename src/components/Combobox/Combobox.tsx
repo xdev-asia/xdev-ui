@@ -1,4 +1,4 @@
-import { useId, useState, type JSX, type KeyboardEvent, type ReactNode } from "react";
+import { useId, useState, type CSSProperties, type JSX, type KeyboardEvent, type ReactNode } from "react";
 import { cx } from "../../internal/cx";
 import { isComposingKey, rovingIndex } from "../../internal/keys";
 import { FieldMessage } from "../FieldMessage/FieldMessage";
@@ -14,6 +14,20 @@ export interface ComboboxOption<T extends string = string> {
   meta?: string;
   /** Shown but skipped by the arrow keys and ignored by Enter and click. */
   disabled?: boolean;
+  /** Values of the other `columns`, by column key. Text and numbers are also searched. */
+  cells?: Record<string, ReactNode>;
+}
+
+/** A column of the popup list. The key "label" is the option's own label; the others read `option.cells`. */
+export interface ComboboxColumn {
+  key: string;
+  header: string;
+  /** "end" for numbers. */
+  align?: "start" | "end";
+  /** Set the cell in the mono face (codes). */
+  mono?: boolean;
+  /** CSS grid track, e.g. "10ch". Default: the content; the label column takes the rest. */
+  width?: string;
 }
 
 export interface ComboboxLabels {
@@ -59,6 +73,10 @@ export interface ComboboxBaseProps<T extends string> {
   invalid?: boolean;
   /** Ids of more descriptions; the `hint` or `error` line is added to them. */
   "aria-describedby"?: string;
+  /** Draws the list as a table with a header, for options told apart by a code, a unit, a price or stock. */
+  columns?: ComboboxColumn[];
+  /** Which edge of the box a list wider than the box lines up with (with `columns`). Default "start". */
+  listAlign?: "start" | "end";
   /** Adds a "Create “text”" option when the text matches no option exactly. */
   onCreate?: (text: string) => void;
   /** Whether `option` matches the typed `query`. Default: case- and diacritic-insensitive contains on the label. */
@@ -88,9 +106,10 @@ export type ComboboxProps<T extends string = string> = ComboboxSingleProps<T> | 
 
 export { foldText };
 
-/** Default filter: the folded label contains the folded, trimmed query. */
-export function comboboxFilter(option: { label: string }, query: string): boolean {
-  return foldText(option.label).includes(foldText(query.trim()));
+/** Default filter: the folded label, or a text or number in `cells`, contains the folded, trimmed query. */
+export function comboboxFilter(option: { label: string; cells?: Record<string, ReactNode> }, query: string): boolean {
+  const q = foldText(query.trim());
+  return [option.label, ...Object.values(option.cells ?? {})].some((v) => (typeof v === "string" || typeof v === "number") && foldText(String(v)).includes(q));
 }
 
 /** Id of the "Create" row; option values never collide with it because rows of options use their value. */
@@ -179,7 +198,7 @@ export function comboboxKey(s: ComboboxKeyState, key: string): ComboboxKeyResult
 }
 
 export function Combobox<T extends string = string>(props: ComboboxProps<T>): JSX.Element {
-  const { label, hideLabel, options, placeholder, disabled, required, readOnly, loading, hint, error, onCreate, filter, defaultOpen, labels, className } = props;
+  const { label, hideLabel, options, placeholder, disabled, required, readOnly, loading, hint, error, onCreate, filter, defaultOpen, columns, listAlign = "start", labels, className } = props;
   const invalid = props.invalid || Boolean(error);
   const l = { ...DEFAULT_LABELS, ...labels };
   const base = `x-combobox-${useId()}`;
@@ -209,6 +228,7 @@ export function Combobox<T extends string = string>(props: ComboboxProps<T>): JS
   const optionId = (id: string): string => `${base}-opt-${rowIndex(id)}`;
   const expanded = open && !locked;
   const showList = expanded && rows.length > 0;
+  const tracks = columns?.map((c) => c.width ?? (c.key === "label" ? "minmax(12ch, 1fr)" : "max-content")).join(" ");
   const removable = !locked && !atMin;
   const clearable = selected.length > 0 && !locked && (!props.multiple || !props.minSelected);
 
@@ -322,7 +342,18 @@ export function Combobox<T extends string = string>(props: ComboboxProps<T>): JS
             />
           ) : null}
         </div>
-        <div id={listId} className="x-combobox-list" role="listbox" aria-label={label} aria-multiselectable={props.multiple ? true : undefined} hidden={!showList}>
+        <div id={listId} className="x-combobox-list" role="listbox" aria-label={label} aria-multiselectable={props.multiple ? true : undefined} hidden={!showList} data-columns={columns ? "" : undefined} data-align={columns && listAlign === "end" ? "end" : undefined} style={tracks ? ({ "--x-combobox-cols": tracks } as CSSProperties) : undefined}>
+          {/* Seen only: a listbox may hold nothing but options, so each cell repeats its header for screen readers. */}
+          {columns ? (
+            <div className="x-combobox-head" aria-hidden="true">
+              <span />
+              {columns.map((c) => (
+                <span key={c.key} data-align={c.align === "end" ? "end" : undefined}>
+                  {c.header}
+                </span>
+              ))}
+            </div>
+          ) : null}
           {rows.map((row, i) => {
             const isActive = row.id === active;
             const isChosen = row.kind === "option" && selected.includes(row.id);
@@ -344,10 +375,22 @@ export function Combobox<T extends string = string>(props: ComboboxProps<T>): JS
               >
                 <span className="x-list-row-main">
                   <span className="x-list-row-lead x-combobox-check">{row.kind === "create" ? <Icon name="plus" /> : isChosen ? <Icon name="check" /> : null}</span>
-                  <span className="x-list-row-text">
-                    <span className="x-list-row-title">{row.kind === "create" ? l.create(row.text) : row.option.label}</span>
-                    {row.kind === "option" && row.option.meta ? <span className="x-list-row-meta">{row.option.meta}</span> : null}
-                  </span>
+                  {columns && row.kind === "option" ? (
+                    columns.map((c) => {
+                      const value = c.key === "label" ? row.option.label : row.option.cells?.[c.key];
+                      return (
+                        <span key={c.key} className={cx("x-combobox-cell", c.mono && "ws-mono")} data-key={c.key === "label" ? "label" : undefined} data-align={c.align === "end" ? "end" : undefined}>
+                          {c.key === "label" || value == null ? null : <span className="x-combobox-cell-name">{`${c.header} `}</span>}
+                          {value}
+                        </span>
+                      );
+                    })
+                  ) : (
+                    <span className="x-list-row-text">
+                      <span className="x-list-row-title">{row.kind === "create" ? l.create(row.text) : row.option.label}</span>
+                      {row.kind === "option" && row.option.meta ? <span className="x-list-row-meta">{row.option.meta}</span> : null}
+                    </span>
+                  )}
                 </span>
               </div>
             );

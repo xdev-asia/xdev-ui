@@ -18,7 +18,7 @@ Read the design system through the bundled MCP server instead of guessing props 
 | tool | use it to |
 |---|---|
 | `xdevui_get_guidelines` `topic="setup"` | install, CSS imports, `data-theme`, shared types |
-| `xdevui_list_components` | pick parts for a screen (133, grouped) |
+| `xdevui_list_components` | pick parts for a screen (135, grouped) |
 | `xdevui_get_component` | README rules + exported props + CSS classes of one part |
 | `xdevui_search_tokens` | find the token for a colour, space, radius or type size |
 | `xdevui_list_icons` | valid `IconName` values |
@@ -46,7 +46,7 @@ Prompt `xdevui_build_ui` runs those steps in order; `xdevui_build_app` and `xdev
 corepack pnpm install
 corepack pnpm dev         # demo, http://localhost:5173
 corepack pnpm build       # tokens -> ai manifest -> lib -> mcp.js -> d.ts
-corepack pnpm test        # SSR smoke (133 components) + MCP smoke (all tools)
+corepack pnpm test        # SSR smoke (135 components) + MCP smoke (all tools)
 corepack pnpm check:layout  # admin example: every route on phone-small, phone, tablet, desktop, light/dark, en/vi (screenshots + report.json in layout-report/)
 corepack pnpm check:devices # the same on all 7 device presets, as CI does (one job per device); `--devices`, `--only`, `--widths` in scripts/layout-check.mjs
 # both fail on sideways scroll, a hidden current tab, content past the right edge, tap targets under 24px on touch devices; text under 12px is a warning
@@ -58,6 +58,7 @@ corepack pnpm check:devices # the same on all 7 device presets, as CI does (one 
 | token | `tokens/tokens.json` only; `tokens.css` and the AI manifest are generated |
 | skill or template | `skills/<name>/SKILL.md` (frontmatter `name`, `description`, `license`; body at most 150 lines), `references/`, `templates/`; every name it uses must exist (`test/skills-names.test.ts`); dotfiles in templates are `_npmrc`, `_gitignore`, `_mcp.json` |
 | admin example | `examples/admin`; `test/app-rules.test.ts` runs the audit on it, and `pnpm build:example:admin` runs in CI. A new route also goes in `examples/admin/layout-routes.json`; run `pnpm check:layout` (headless Chrome: `$CHROME_BIN`, or Playwright's shell) after layout changes and look at the screenshots |
+| portal example | `examples/portal`, a dense workstation app: worklist, record, payment and approval on one store. Same rules as the admin example; run `pnpm check:layout:portal` |
 | icon | `src/icons.ts` (24 grid, stroke 1.75, no fills) |
 | rule or voice | `docs/design-system.md`; the MCP `xdevui_get_guidelines` reads its `##` sections |
 

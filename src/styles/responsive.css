@@ -71,6 +71,7 @@
 .x-table tbody tr:hover > :is(.x-table-check, [data-sticky]) { background: var(--bg-2); }
 .x-table tbody tr:has(.x-table-empty):hover > :is(.x-table-check, [data-sticky]) { background: var(--bg-1); }
 .x-table tbody tr:is([data-selected], [data-lifted], [data-dragging]) > :is(.x-table-check, [data-sticky]) { background: var(--bg-3); }
+.x-table tbody tr[aria-current="true"] > :is(.x-table-check, [data-sticky]) { background: linear-gradient(var(--x-color-accent-soft), var(--x-color-accent-soft)) var(--bg-1); }
 
 /* DataTable `stack`: below a 480px container each row reads as a card of "label: value" lines. */
 @container (max-width: 480px) {
@@ -170,7 +171,7 @@
     min-height: 44px;
   }
   .btn, .btn-secondary, .btn-danger, .btn-ghost, .lang-select, .segmented button, .kit-tab, .x-menu-item,
-  .settings-nav-item, .task-chip, .x-calendar-preset, .ws-tick, .search-input, .ws-field input, .dialog-input {
+  .settings-nav-item, .task-chip, .x-calendar-preset, .ws-tick, .term-radios:not([data-variant="card"]) .term-radio, .search-input, .ws-field input, .dialog-input {
     min-height: 44px;
   }
   /* Field with end content: the wrapper is the 44px box; the input inside fills it. */
@@ -180,7 +181,7 @@
   .btn { box-sizing: border-box; }
   /* Seven 40px day cells still fit a 320px window inside the popover. */
   .x-calendar-day { min-width: 40px; min-height: 40px; }
-  .ws-tick { align-items: center; }
+  .ws-tick, .term-radios:not([data-variant="card"]) .term-radio { align-items: center; }
   /* iOS zooms the page when a focused field's text is under 16px. */
   .x-combobox-box { min-height: 44px; }
   .search-input, .ws-field input, .lang-select, .kit-textarea, .dialog-input { font-size: 16px; }

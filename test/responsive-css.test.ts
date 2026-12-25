@@ -36,6 +36,11 @@ describe("responsive.css", () => {
     expect(css).toMatch(/\.pane-head \{ flex-wrap: wrap;/);
     expect(css).toMatch(/\.x-savebar \{ flex-wrap: wrap;/);
   });
+  it("a header that stays is never see-through, in a bare table either", () => {
+    const data = readFileSync(resolve(__dirname, "../src/styles/data.css"), "utf8");
+    expect(data).toContain('.x-table-wrap[data-bare]:not([data-scroll]) .x-table th { background: transparent; }');
+    expect(data).not.toMatch(/\[data-bare\] \.x-table th \{/);
+  });
   it("DataTable stack mode is a container query on [data-stack]", () => {
     expect(css).toMatch(/@container \(max-width: 480px\) \{\s*\.x-table-wrap\[data-stack\]/);
     expect(css).toContain("content: attr(data-label)");

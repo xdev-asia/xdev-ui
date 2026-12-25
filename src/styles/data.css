@@ -10,6 +10,21 @@
 .x-dl-value.ws-mono { font: var(--type-mono); }
 @container (max-width: 480px) { .x-dl[data-layout="rows"] .x-dl-item { grid-template-columns: minmax(0, 1fr); gap: var(--x-space-1); } }
 
+/* RecordHeader (.x-record) */
+.x-record { display: flex; flex-wrap: wrap; align-items: center; gap: var(--x-space-2) var(--x-space-6); min-width: 0; padding: var(--x-panel-pad, var(--x-space-4)); border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--bg-1); }
+.x-record-finder { flex: 0 1 220px; min-width: 0; }
+.x-record-who { display: flex; align-items: center; gap: var(--x-space-2); min-width: 0; max-width: 100%; }
+.x-record-avatar { display: inline-flex; flex: none; }
+.x-record-id { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--x-space-2); min-width: 0; }
+.x-record-name { margin: 0; min-width: 0; font: var(--type-heading); color: var(--text-1); overflow-wrap: anywhere; }
+.x-record-code { font: var(--type-mono); color: var(--text-2); white-space: nowrap; }
+.x-record-facts { display: flex; flex-wrap: wrap; gap: var(--x-space-1) var(--x-space-6); min-width: 0; margin: 0; }
+.x-record-facts > div { display: flex; gap: var(--x-space-2); min-width: 0; }
+.x-record-facts dt { flex: none; font: var(--type-status); line-height: 1.5; color: var(--text-2); }
+.x-record-facts dd { min-width: 0; margin: 0; font: var(--type-label); line-height: 1.5; color: var(--text-1); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.x-record-alerts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--x-space-2); }
+.x-record-end { margin-inline-start: auto; }
+
 /* StatTile (.x-stat) */
 .x-stat { position: relative; display: flex; flex-direction: column; gap: var(--x-space-1); min-width: 0; padding: var(--x-space-4); border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--bg-1); }
 .x-stat-icon { position: absolute; top: var(--x-space-4); right: var(--x-space-4); display: grid; place-items: center; width: var(--x-space-8); height: var(--x-space-8); border-radius: var(--radius-m); background: var(--x-color-accent-soft); color: var(--accent); }
@@ -48,12 +63,50 @@
 .x-table-empty { padding: var(--x-space-8) var(--x-space-4); text-align: center; }
 .x-table tbody tr:has(.x-table-empty):hover { background: transparent; }
 @container (max-width: 480px) { .x-table [data-hide-narrow] { display: none; } }
+@container (max-width: 480px) { .x-table-wrap[data-stack] .x-table .x-table-filters { display: none; } }
 
 /* Table (hand-written rows on the same frame): row headers in the body, and `bare` inside a Card or a Dialog */
 .x-table tbody th { background: transparent; }
 .x-table tbody tr:last-child th { border-bottom: 0; }
 .x-table-wrap[data-bare] { border: 0; border-radius: 0; background: transparent; }
-.x-table-wrap[data-bare] .x-table th { background: transparent; }
+.x-table-wrap[data-bare]:not([data-scroll]) .x-table th { background: transparent; } /* a header that stays must cover the rows under it */
+
+/* DataTable for long, wide lists: rows that scroll under the header, a filter row, column widths, one current row */
+.x-table-wrap[data-scroll] { overflow: auto; }
+.x-table-wrap[data-scroll="fill"] { flex: 1 1 auto; min-height: 0; height: 100%; box-sizing: border-box; }
+.x-table-wrap[data-scroll]:focus-visible { outline: 2px solid var(--x-color-signal); outline-offset: -2px; }
+.x-table-wrap[data-scroll] > .x-table > thead { position: sticky; top: 0; z-index: calc(var(--x-z-raised) + 1); }
+/* Collapsed borders stay behind when the header sticks, so its line is a shadow. */
+/* Low specificity, so the compact header keeps its tint. */
+:where(.x-table-wrap[data-scroll]) .x-table thead th { background: var(--bg-1); }
+.x-table-wrap[data-scroll] > .x-table > thead > tr:last-child > :is(th, td) { border-bottom-color: transparent; box-shadow: inset 0 -1px 0 var(--line-strong); }
+.x-table .x-table-filters td { padding-block: 0 var(--x-space-2); border-bottom: 1px solid var(--line); background: var(--bg-1); }
+.x-table thead tr:has(+ .x-table-filters) th { border-bottom-color: transparent; }
+.x-table-filter { box-sizing: border-box; width: 100%; min-width: 4rem; height: 28px; padding: 0 var(--x-space-2); border: 1px solid var(--line-strong); border-radius: var(--radius-m); background: var(--bg-1); color: var(--text-1); font: 400 13px var(--font-body); }
+.x-table-filter[data-on] { border-color: var(--accent); background: var(--x-color-accent-soft); }
+.x-table-filter:focus-visible { outline: 2px solid var(--x-color-signal); outline-offset: 1px; }
+.x-table th[data-resizable] { position: relative; padding-inline-end: calc(var(--x-space-4) + var(--x-space-1)); }
+.x-table-resize { position: absolute; inset-block: 0; inset-inline-end: 0; width: 12px; cursor: col-resize; touch-action: none; user-select: none; }
+.x-table-resize::before { content: ""; position: absolute; inset-block: 25%; inset-inline-end: 0; width: 1px; background: var(--line-strong); }
+.x-table-resize:is(:hover, :active)::before { inset-block: 0; width: 2px; background: var(--accent); }
+.x-table-resize:focus-visible { outline: 2px solid var(--x-color-signal); outline-offset: -2px; }
+.x-table-wrap[data-fixed] > .x-table { table-layout: fixed; }
+.x-table-wrap[data-fixed] > .x-table :is(th, td), .x-table-wrap[data-fixed] > .x-table td.ws-mono { white-space: normal; overflow-wrap: anywhere; }
+.x-table tbody tr[data-clickable] { cursor: pointer; }
+.x-table tbody tr[aria-current="true"] { background: var(--x-color-accent-soft); }
+@media (forced-colors: active) {
+  .x-table tbody tr[aria-current="true"] > td { border-block: 2px solid Highlight; }
+}
+/* A finger cannot hit a 12px edge, and columns fit their content by themselves. */
+@media (pointer: coarse) {
+  .x-table-resize { display: none; }
+  .x-table-filter { height: 44px; font-size: 16px; }
+}
+
+/* ColumnMenu (.x-column-menu) */
+.x-column-menu { width: max-content; min-width: 200px; max-width: min(320px, calc(100vw - var(--x-space-8))); }
+.x-column-menu-list { display: grid; gap: var(--x-space-1); max-height: 320px; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+.x-column-menu-foot { display: flex; justify-content: flex-end; margin-block-start: var(--x-space-2); padding-block-start: var(--x-space-2); border-block-start: 1px solid var(--line); }
 
 /* Pagination (.x-pagination) */
 .x-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--x-space-3); margin-top: var(--x-space-3); font: var(--type-status); color: var(--text-2); }

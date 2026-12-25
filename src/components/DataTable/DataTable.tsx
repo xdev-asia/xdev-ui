@@ -1,11 +1,13 @@
-import { useEffect, useRef, useState, type JSX, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type JSX, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
 import { cx } from "../../internal/cx";
 import { Checkbox } from "../Checkbox/Checkbox";
 import { Icon } from "../Icon/Icon";
 import { Select } from "../Select/Select";
 import { Spinner } from "../Spinner/Spinner";
+import { ColumnResizer } from "./ColumnResizer";
 import { nextTableSort, tableSortFromParam, tableSortToParam } from "./table-helpers";
 import { moveItem, reorderKeyStep, reorderSlot, slotToIndex, type ReorderKeyState } from "./table-reorder";
+import { COLUMN_DEFAULT, LEAD_WIDTH, tableWidth, type TableWidths } from "./table-widths";
 
 export type TableSortDir = "asc" | "desc";
 export interface TableSort {
@@ -27,8 +29,12 @@ export interface DataTableColumn<Row> {
   width?: "auto" | "min";
   /** Pin the column to an edge while the table scrolls sideways. "end" keeps a row-actions column reachable on a phone. */
   sticky?: "start" | "end";
-  /** Text label of the cell in `stack` mode. Default: `header` when it is a string. */
+  /** The column's name in words: the cell label in `stack` mode, and the name of its filter and its resize handle. Default: `header` when it is a string. */
   label?: string;
+  /** A filter under the header (with `onFiltersChange`): "text" for a text box, or the choices of a select. */
+  filter?: "text" | { value: string; label: string }[];
+  /** A handle on the header's edge (with `onWidthsChange`). */
+  resizable?: boolean;
 }
 
 export interface DataTableLabels {
@@ -55,6 +61,12 @@ export interface DataTableLabels {
   sortNone: string;
   /** One sort select option: a column name and a direction ("Name, ascending"). */
   sortOption: (column: string, dir: TableSortDir) => string;
+  /** Accessible name of a column filter. */
+  filter: (column: string) => string;
+  /** The choice of a select filter that filters nothing. */
+  filterAll: string;
+  /** Accessible name of a column's resize handle. */
+  resize: (column: string) => string;
 }
 
 const DEFAULT_LABELS: DataTableLabels = {
@@ -72,6 +84,9 @@ const DEFAULT_LABELS: DataTableLabels = {
   sortBy: "Sort by",
   sortNone: "Default order",
   sortOption: (column, dir) => `${column}, ${dir === "asc" ? "ascending" : "descending"}`,
+  filter: (column) => `Filter ${column}`,
+  filterAll: "All",
+  resize: (column) => `Resize ${column}`,
 };
 
 export interface DataTableProps<Row> {
@@ -102,6 +117,27 @@ export interface DataTableProps<Row> {
    * place of the sort headers there (it is hidden at wider sizes).
    */
   stack?: boolean;
+  /** Text or choice of each column filter, by column key. */
+  filters?: Readonly<Record<string, string>>;
+  /** Shows the filter row for columns with `filter`. The caller filters the rows (`filterTableRows`) and goes back to page 1. */
+  onFiltersChange?: (next: Record<string, string>) => void;
+  /** Keys of columns left out, usually set by a `ColumnMenu`. */
+  hiddenColumns?: ReadonlySet<string>;
+  /** Column widths in px, by column key. Empty: sized by the content. */
+  widths?: TableWidths;
+  /** Shows the resize handles of columns with `resizable`. */
+  onWidthsChange?: (next: Record<string, number>) => void;
+  /**
+   * The rows scroll inside the table under a header that stays: a CSS length ("24rem"), or "fill" for the height the
+   * parent leaves (a flex column, or a parent with a height).
+   */
+  maxHeight?: string;
+  /** Drops the frame when the table already sits in a Card or a panel. */
+  bare?: boolean;
+  /** Key of the one row that is open or that the commands act on. Not the checkbox selection. */
+  current?: string | null;
+  /** A click anywhere on a row. Mouse shortcut only: also put a button or a link in the name cell for the keyboard. */
+  onCurrentChange?: (key: string) => void;
   className?: string;
 }
 
@@ -114,12 +150,18 @@ interface ReorderParts<Row> {
   live: ReactNode;
 }
 
+/** Clicks on a control in a row, and the end of a text selection, are not clicks on the row. */
+function isRowClick(e: MouseEvent<HTMLElement>): boolean {
+  if ((e.target as Element).closest("a, button, input, select, textarea, label, summary, [role=menu], [role=menuitem]")) return false;
+  return !window.getSelection()?.toString();
+}
+
 export function DataTable<Row>(props: DataTableProps<Row>): JSX.Element {
   return props.reorderable ? <ReorderableTable<Row> {...props} /> : renderTable(props);
 }
 
 function renderTable<Row>({
-  columns,
+  columns: allColumns,
   rows,
   rowKey,
   caption,
@@ -132,6 +174,15 @@ function renderTable<Row>({
   empty,
   labels,
   stack,
+  filters,
+  onFiltersChange,
+  hiddenColumns,
+  widths,
+  onWidthsChange,
+  maxHeight,
+  bare,
+  current,
+  onCurrentChange,
   className,
 }: DataTableProps<Row>, reorder?: ReorderParts<Row>): JSX.Element {
   const l = { ...DEFAULT_LABELS, ...labels };
@@ -154,7 +205,17 @@ function renderTable<Row>({
     else next.add(k);
     onSelectedChange?.(next);
   };
-  const colSpan = columns.length + (selectable ? 1 : 0) + (reorder ? 1 : 0);
+  const columns = hiddenColumns?.size ? allColumns.filter((c) => !hiddenColumns.has(c.key)) : allColumns;
+  const lead = (selectable ? 1 : 0) + (reorder ? 1 : 0);
+  const colSpan = columns.length + lead;
+  const filterRow = Boolean(onFiltersChange) && columns.some((c) => c.filter);
+  const fixed = widths && Object.keys(widths).length ? widths : null;
+  const setFilter = (key: string, value: string): void => {
+    const next = { ...filters };
+    if (value) next[key] = value;
+    else delete next[key];
+    onFiltersChange?.(next);
+  };
   const cellAttrs = (c: DataTableColumn<Row>) => ({
     "data-align": c.align === "end" ? "end" : undefined,
     "data-width": c.width === "min" ? "min" : undefined,
@@ -166,9 +227,18 @@ function renderTable<Row>({
   const labelOf = (c: DataTableColumn<Row>): string | undefined => (stack ? (c.label ?? (typeof c.header === "string" ? c.header : undefined)) : undefined);
   // Stack mode hides the sort headers, so the sort moves into a select shown only while the rows are stacked.
   const sortable = stack && onSortChange ? columns.filter((c) => c.sortable) : [];
-  const sortName = (c: DataTableColumn<Row>): string => c.label ?? (typeof c.header === "string" ? c.header : c.key);
+  const nameOf = (c: DataTableColumn<Row>): string => c.label ?? (typeof c.header === "string" ? c.header : c.key);
   return (
-    <div className={cx("x-table-wrap", className)} aria-busy={loading ? true : undefined} data-loading={loading && rows.length ? "" : undefined} data-stack={stack ? "" : undefined}>
+    <div
+      className={cx("x-table-wrap", className)}
+      aria-busy={loading ? true : undefined}
+      data-loading={loading && rows.length ? "" : undefined}
+      data-stack={stack ? "" : undefined}
+      data-bare={bare ? "" : undefined}
+      data-fixed={fixed ? "" : undefined}
+      // A region that scrolls takes the focus, so the arrow keys scroll it (Safari does not do this by itself).
+      {...(maxHeight ? { "data-scroll": maxHeight === "fill" ? "fill" : "", style: maxHeight === "fill" ? undefined : { maxHeight }, role: "region", "aria-label": caption, tabIndex: 0 } : null)}
+    >
       {sortable.length ? (
         <div className="x-table-stack-sort">
           <Select
@@ -177,13 +247,23 @@ function renderTable<Row>({
             onChange={(e) => onSortChange?.(tableSortFromParam(e.target.value, sortable.map((c) => c.key)))}
             options={[
               { value: "", label: l.sortNone },
-              ...sortable.flatMap((c) => (["asc", "desc"] as const).map((dir) => ({ value: `${c.key}:${dir}`, label: l.sortOption(sortName(c), dir) }))),
+              ...sortable.flatMap((c) => (["asc", "desc"] as const).map((dir) => ({ value: `${c.key}:${dir}`, label: l.sortOption(nameOf(c), dir) }))),
             ]}
           />
         </div>
       ) : null}
-      <table className="x-table" role={role("table")}>
+      <table className="x-table" role={role("table")} style={fixed ? { width: tableWidth(fixed, columns.map((c) => c.key), lead) } : undefined}>
         <caption className="x-sr-only">{caption}</caption>
+        {fixed ? (
+          <colgroup>
+            {Array.from({ length: lead }, (_, i) => (
+              <col key={i} style={{ width: LEAD_WIDTH }} />
+            ))}
+            {columns.map((c) => (
+              <col key={c.key} style={{ width: fixed[c.key] ?? COLUMN_DEFAULT }} />
+            ))}
+          </colgroup>
+        ) : null}
         <thead role={role("rowgroup")}>
           <tr role={role("row")}>
             {reorder ? (
@@ -203,6 +283,8 @@ function renderTable<Row>({
                   role={role("columnheader")}
                   key={c.key}
                   scope="col"
+                  data-col={onWidthsChange ? c.key : undefined}
+                  data-resizable={onWidthsChange && c.resizable ? "" : undefined}
                   {...cellAttrs(c)}
                   aria-sort={c.sortable ? (dir === "asc" ? "ascending" : dir === "desc" ? "descending" : "none") : undefined}
                 >
@@ -215,10 +297,37 @@ function renderTable<Row>({
                   ) : (
                     c.header
                   )}
+                  {onWidthsChange && c.resizable ? <ColumnResizer columnKey={c.key} label={l.resize(nameOf(c))} widths={widths ?? {}} onWidthsChange={onWidthsChange} /> : null}
                 </th>
               );
             })}
           </tr>
+          {filterRow ? (
+            <tr role={role("row")} className="x-table-filters">
+              {Array.from({ length: lead }, (_, i) => (
+                <td key={i} role={role("cell")} className={selectable && i === lead - 1 ? "x-table-check" : "x-table-handle-cell"} />
+              ))}
+              {columns.map((c) => {
+                const value = filters?.[c.key] ?? "";
+                return (
+                  <td key={c.key} role={role("cell")} {...cellAttrs(c)}>
+                    {c.filter === "text" ? (
+                      <input type="search" className="x-table-filter" aria-label={l.filter(nameOf(c))} autoComplete="off" value={value} data-on={value ? "" : undefined} onChange={(e) => setFilter(c.key, e.target.value)} />
+                    ) : c.filter ? (
+                      <select className="x-table-filter" aria-label={l.filter(nameOf(c))} value={value} data-on={value ? "" : undefined} onChange={(e) => setFilter(c.key, e.target.value)}>
+                        <option value="">{l.filterAll}</option>
+                        {c.filter.map((o) => (
+                          <option key={o.value} value={o.value}>
+                            {o.label}
+                          </option>
+                        ))}
+                      </select>
+                    ) : null}
+                  </td>
+                );
+              })}
+            </tr>
+          ) : null}
         </thead>
         <tbody role={role("rowgroup")}>
           {loading && !rows.length ? (
@@ -238,7 +347,16 @@ function renderTable<Row>({
               const k = rowKey(row);
               const isSel = selectable ? selected.has(k) : undefined;
               return (
-                <tr key={k} role={role("row")} aria-selected={isSel ? true : undefined} data-selected={isSel ? "" : undefined} {...reorder?.rowAttrs(row, index)}>
+                <tr
+                  key={k}
+                  role={role("row")}
+                  aria-selected={isSel ? true : undefined}
+                  aria-current={current === k ? true : undefined}
+                  data-selected={isSel ? "" : undefined}
+                  data-clickable={onCurrentChange ? "" : undefined}
+                  onClick={onCurrentChange ? (e) => (isRowClick(e) ? onCurrentChange(k) : undefined) : undefined}
+                  {...reorder?.rowAttrs(row, index)}
+                >
                   {reorder ? (
                     <td role={role("cell")} className="x-table-handle-cell" data-width="min">
                       {reorder.handle(row, index)}

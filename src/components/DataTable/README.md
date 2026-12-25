@@ -10,6 +10,7 @@ Controlled table for lists of records: sortable headers, optional row selection,
 - `sortTableRows(rows, sort, value)` returns a stable sorted copy; `value(row, key)` gives a string or number. Numbers compare numerically, strings with `localeCompare` (numeric).
 - `paginateRows(rows, page, pageSize)` returns the rows of a 1-based page; the page is clamped into range.
 - `tableSortToParam(sort)` and `tableSortFromParam(param, allowed?)` turn a `TableSort` into the `field:dir` text a URL or a server-paged API takes, and back (unknown or malformed gives null). Use them to keep the sort in the URL.
+- `filterTableRows(rows, columns, filters, value)` returns the rows that pass every column filter; text ignores case and diacritics.
 - `moveItem(array, from, to)` returns a copy with one item moved (`to` clamped); use it in `onReorder`.
 - `reorderKeyStep(state, key, index, count)` is the keyboard reorder reducer: it returns the next lift state, the event to announce (`lift`, `move`, `drop`, `cancel`) and whether the key was handled. `reorderSlot(y, mids)` and `slotToIndex(from, slot)` map a pointer position to the drop index.
 
@@ -25,7 +26,13 @@ Controlled table for lists of records: sortable headers, optional row selection,
 - Sortable headers are buttons with `aria-sort` on the `th`. Only one column is sorted at a time. Each sort button (`.x-table-sort`) has a hit area of at least 24 x 24 px (WCAG 2.5.8) without changing the header height.
 - `reorderable` adds a leading drag handle per row, named `labels.reorderHandle(rowLabel)`. Pointer: drag the handle; a 2px accent line shows where the row lands. Keyboard: Space or Enter lifts the row, ArrowUp/ArrowDown (Home/End) move it, Space or Enter drops it, Escape cancels; each step is announced politely. `onReorder(fromIndex, toIndex)` gets indexes into `rows`; apply them with `moveItem` and save the order.
 - Reorder is disabled while a sort is active (`sort` set), while `loading`, and with fewer than two rows: the handles stay in place, disabled. A manual order and a sorted view do not mix; clear the sort to reorder. Reorder the full list, not one page of it, or map the page indexes back yourself.
-- `labels` (`DataTableLabels`: `selectAll`, `selectRow(rowLabel)`, `sortedAsc`, `sortedDesc`, `loading`, `reorderColumn`, `reorderHandle(rowLabel)`, `lifted(rowLabel)`, `moved(pos, total)`, `dropped(pos, total)`, `cancelled`, `sortBy`, `sortNone`, `sortOption(column, dir)`) overrides the English defaults.
+- `maxHeight` makes the rows scroll inside the table while the header stays: a CSS length, or `"fill"` for the height the parent leaves. The wrapper is then a named region that takes the focus, so the arrow keys scroll it.
+- `columns[].filter` with `filters` and `onFiltersChange` puts a filter under the header: `"text"`, or a list of choices. Filter the rows with `filterTableRows(rows, columns, filters, value)`, go back to page 1, and show the active filters outside the table too (`FilterChip` or a line with "Clear filters"). The filter row is hidden while `stack` shows cards: give phones a filter above the table.
+- `hiddenColumns` leaves columns out; pair it with `ColumnMenu`, which says how many are hidden. Clear the filter of a column you hide.
+- `columns[].resizable` with `widths` and `onWidthsChange` puts a handle on the header's edge: drag it, use the arrow keys (Shift for bigger steps, Home and End for the limits), or click it (Enter) to fit the column to its longest value, so dragging is never needed (WCAG 2.5.7). The first change fixes every column at its present width; long values then wrap. Offer "Reset columns" and remember the widths. Touch screens show no handles.
+- `current` marks the one row that is open or that the commands act on (`aria-current`, an accent tint); it is not the checkbox selection. `onCurrentChange` runs on a click anywhere on the row. Give the name cell a button or a link that does the same, since a row cannot be reached by keyboard.
+- `bare` drops the frame inside a `Card flush` or a panel.
+- `labels` (`DataTableLabels`: `selectAll`, `selectRow(rowLabel)`, `sortedAsc`, `sortedDesc`, `loading`, `reorderColumn`, `reorderHandle(rowLabel)`, `lifted(rowLabel)`, `moved(pos, total)`, `dropped(pos, total)`, `cancelled`, `sortBy`, `sortNone`, `sortOption(column, dir)`, `filter(column)`, `filterAll`, `resize(column)`) overrides the English defaults.
 
 ## Responsive
 - The table scrolls inside `.x-table-wrap`, never the page. The select column stays pinned at the start while it scrolls.

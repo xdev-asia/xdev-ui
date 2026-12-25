@@ -34,6 +34,7 @@
 }
 [data-density="compact"] .x-table { font-size: 13px; }
 [data-density="compact"] .x-table thead th { background: var(--bg-3); color: var(--text-1); }
+[data-density="compact"] .x-table .x-table-filters td { background: var(--bg-3); }
 [data-density="compact"] .x-form-section:not([data-layout="aside"]), [data-density="compact"] .x-form-section-body { padding: var(--x-panel-pad); }
 /* Less above the heading, so it lines up with a Card title beside it. */
 [data-density="compact"] .x-form-section:not([data-layout="aside"]):has(> .x-form-section-head) { padding-block-start: var(--x-space-2); }
