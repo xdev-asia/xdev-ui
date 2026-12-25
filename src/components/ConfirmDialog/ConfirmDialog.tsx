@@ -118,7 +118,8 @@ function ConfirmDialogPanel({
       onCancel={cancel}
       actions={
         <>
-          <Button variant="secondary" disabled={busy} onClick={cancel}>
+          {/* Dialog starts on the first control of its body, which would be a link in the message. */}
+          <Button variant="secondary" disabled={busy} onClick={cancel} autoFocus={modal && requireText === undefined}>
             {l.cancel}
           </Button>
           <Button variant={danger ? "danger" : "primary"} icon={icon} busy={busy} disabled={locked} onClick={() => void run()}>
@@ -139,6 +140,7 @@ function ConfirmDialogPanel({
             label={requireLabel ?? l.typeToConfirm(requireText)}
             value={typed}
             disabled={busy}
+            autoFocus={modal}
             autoComplete="off"
             autoCapitalize="none"
             autoCorrect="off"
