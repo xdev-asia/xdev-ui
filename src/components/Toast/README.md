@@ -7,6 +7,7 @@ Short-lived confirmation stacked at the bottom-right in `.ws-toasts`.
 - At most one action, usually Undo.
 - Standalone it has `role="status"`, so screen readers announce it without moving focus. Inside `AppShell` `toasts` or the `Toaster` it has no role: those mount live regions before any toast arrives (WCAG 4.1.3), polite for most tones and assertive for `danger`, so each toast is announced once.
 - Never put errors that need a decision in a toast: use a `Dialog` or `Banner`.
+- Toasts stay off the buttons of an open modal: above the footer of a `Drawer`, and at the top of the screen over a bottom sheet (`Drawer side="bottom"`, and every modal `Dialog` or `FormDialog` below 640px). Until the modal closes they are inert, like the rest of the page behind it.
 - `labels` (`ToastLabels`: `dismiss`) overrides the English default.
 - `tone` (`ok` | `warn` | `danger` | `info`) adds an icon and `data-tone`; `danger` uses `role="alert"` standalone and the assertive region inside a shell or `Toaster`. `description` adds a quieter second line.
 

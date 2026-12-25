@@ -101,6 +101,12 @@
   .x-table-wrap[data-stack] > .x-table-stack-sort { display: block; }
 }
 
+/* Toasts keep clear of the buttons of an open modal: a drawer pins them to its bottom edge, at every width. While a modal
+   is open the toasts are inert like the rest of the page, so a tap on one would press the button it hides. */
+body:has(.x-drawer-root[data-modal] .x-drawer:not([data-side="bottom"]) > .x-drawer-foot) :is(.x-toaster, .x-shell-toasts) { bottom: calc(80px + var(--x-space-4) + env(safe-area-inset-bottom, 0px)); } /* 80px: a one-row footer */
+body:has(.x-drawer-root[data-modal] > .x-drawer:not([data-side="bottom"])) .x-toaster[data-position^="top"] { top: calc(80px + var(--x-space-4)); bottom: auto; } /* below the header and its close button */
+body:has(.x-drawer-root[data-modal] > .x-drawer[data-side="bottom"]) :is(.x-toaster, .x-shell-toasts) { top: calc(var(--x-space-4) + env(safe-area-inset-top, 0px)); bottom: auto; }
+
 /* ---- Below md (767.98px): tab rows and segmented controls scroll inside themselves ---- */
 @media (max-width: 767.98px) /* below --x-bp-md */ {
   /* Underline tabs: the bottom rule moves to an inset shadow so the row can clip its overflow
@@ -160,6 +166,10 @@
   /* Toasts span the width. */
   .x-toaster { left: var(--x-space-4); right: var(--x-space-4); width: auto; transform: none; }
   .x-toaster .ws-toasts, .x-toaster.ws-toasts { width: auto; }
+  /* A modal Dialog or FormDialog is a sheet at the bottom here, so the toasts go to the top until it closes. */
+  body:has(.dialog-backdrop[data-modal]) :is(.x-toaster, .x-shell-toasts) { top: calc(var(--x-space-4) + env(safe-area-inset-top, 0px)); bottom: auto; }
+  /* A sheet nearly as tall as the screen leaves them that room, but only while there is a toast. */
+  body:has(.x-toast-live:not(:empty)) .dialog-backdrop[data-modal] .dialog { max-height: calc(100dvh - var(--x-space-8) * 4); }
 
   .x-flowmap, .x-nodeeditor { height: calc(var(--x-space-8) * 11); }
 }
