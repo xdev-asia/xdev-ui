@@ -19,6 +19,18 @@ export function focusFirst(root: (FocusRoot & { focus: () => void }) | null | un
 }
 
 /**
+ * Focus for a layer that just opened. A control of `root` that already took it (`autoFocus`) keeps it; otherwise `start`
+ * runs. `auto` remembers that control: React's StrictMode closes and opens every effect once, and closing gives the
+ * focus back to the opener.
+ */
+export function openFocus(root: HTMLElement | null | undefined, auto: { current: HTMLElement | null }, start: () => void): void {
+  const now = document.activeElement as HTMLElement | null;
+  if (root?.contains(now)) auto.current = now;
+  else if (auto.current && root?.contains(auto.current)) auto.current.focus();
+  else start();
+}
+
+/**
  * Where Tab (or Shift+Tab with `shift`) should go to stay inside a trap.
  * Returns the element to focus, or null when the browser's default move is fine.
  */

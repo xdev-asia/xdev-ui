@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, type JSX, type KeyboardEvent, type ReactNode } from "react";
-import { focusFirst, focusableIn, inertOutside, restoreFocus, trapTarget } from "../../internal/focus";
+import { focusFirst, focusableIn, inertOutside, openFocus, restoreFocus, trapTarget } from "../../internal/focus";
 import { usePortal } from "../../internal/portal";
 import { Button } from "../Button/Button";
 import { IconButton } from "../IconButton/IconButton";
@@ -63,6 +63,7 @@ export function Dialog({ title, children, confirmLabel, cancelLabel, onConfirm, 
   // has already taken focus by the time an effect runs, and reading it there would "restore" focus
   // into the closed dialog.
   const triggerRef = useRef<HTMLElement | null>(typeof document === "undefined" ? null : (document.activeElement as HTMLElement | null));
+  const autoRef = useRef<HTMLElement | null>(null);
   useEffect(() => {
     if (!modal) return;
     const trigger = triggerRef.current;
@@ -70,12 +71,12 @@ export function Dialog({ title, children, confirmLabel, cancelLabel, onConfirm, 
     const root = ref.current;
     // Keep focus a child already took (`autoFocus`); otherwise start on the first control of the
     // body, so the close button in the header is not the first stop.
-    if (!root || !root.contains(document.activeElement)) {
+    openFocus(root, autoRef, () => {
       const body = root?.querySelector?.(".dialog-body") as HTMLElement | null | undefined;
       const first = body ? focusableIn(body)[0] : undefined;
       if (first) first.focus();
       else focusFirst(root);
-    }
+    });
     return () => {
       release();
       restoreFocus(trigger);

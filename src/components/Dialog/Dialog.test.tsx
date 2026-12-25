@@ -172,6 +172,15 @@ describe("Dialog", () => {
       });
       expect(trigger.focus).toHaveBeenCalledOnce();
     });
+    it("gives the focus back to an autoFocus control when React runs the effect twice (StrictMode)", () => {
+      const auto = fake("auto");
+      const { first } = setup({ trigger: fake("trigger"), inside: true });
+      withDocument(auto, () => (h.effects[0]!() as () => void)());
+      (h.refs[0]!.current as { contains: (n: unknown) => boolean }).contains = (n) => n === auto;
+      withDocument(fake("trigger"), () => void h.effects[0]!());
+      expect(auto.focus).toHaveBeenCalledOnce();
+      expect(first.focus).not.toHaveBeenCalled();
+    });
     it("starts on the first control of the body, not the close button in the header", () => {
       const field = fake("field");
       const { first } = setup({ body: { querySelectorAll: () => [field] } });

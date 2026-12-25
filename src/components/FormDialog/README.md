@@ -14,7 +14,7 @@ Modal dialog that holds a short form (create or rename one thing), with Cancel, 
 - Validate on submit and show each field's message on its `Field` (`error`); put only errors that belong to no field (a conflict, a network failure) in `error`.
 - While `busy` both buttons are off, the submit button says `labels.saving` and keeps the focus, and Esc, Cancel and the backdrop do nothing.
 - Close it (unmount) only after the save succeeded, then confirm with a `Toast`.
-- Mount it to open it; focus, Tab trap and `inert` work as in `Dialog`.
+- Mount it to open it; focus, Tab trap and `inert` work as in `Dialog`: focus starts on the first field, or on the one with `autoFocus`, and returns to the button that opened the dialog.
 - With `modal` it renders into `document.body` once mounted, like `Dialog` and `Drawer`, so a scrolling `AppShell` main or a transformed parent never clips it; `portal={false}` keeps it in place. The server render and `modal={false}` previews are always inline.
 
 ## Responsive
