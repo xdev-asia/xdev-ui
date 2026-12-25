@@ -58,6 +58,14 @@ describe("accessibility CSS", () => {
     expect(css).toMatch(/\.ws-tick\[data-disabled\] input \{[^}]*opacity: 0\.6;/);
     expect(css).toMatch(/\.ws-tick\[data-disabled\] \.ws-tick-text \{[^}]*color: color-mix\(in srgb, var\(--x-color-ink\) 60%, transparent\);/);
   });
+  it("keeps the hint of a disabled RadioGroup option readable, in the card variant too", () => {
+    const css = read("inputs.css");
+    expect(css).not.toMatch(/\.term-radio\[data-disabled\] \{[^}]*opacity/);
+    expect(css).toMatch(/\.term-radio\[data-disabled\] :is\(input, \.term-radio-icon, \.term-radio-badge\) \{ opacity: 0\.6; \}/);
+    expect(css).toMatch(/\.term-radio\[data-disabled\] \.term-radio-text \{ color: color-mix\(in srgb, var\(--x-color-ink\) 60%, transparent\); \}/);
+    // The hint has a colour of its own, so the dimmed colour of the text around it does not reach it.
+    expect(css).toMatch(/\.term-radio-hint \{[^}]*color: var\(--x-color-muted\);/);
+  });
   it("draws the count of a Segmented at the full colour of its segment", () => {
     expect(read("inputs.css")).toMatch(/\.segmented-count \{(?![^}]*opacity)[^}]*\}/);
   });

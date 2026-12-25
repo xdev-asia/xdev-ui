@@ -170,7 +170,10 @@
 .term-radio input { margin: 2px 0 0; accent-color: var(--accent); flex: none; cursor: inherit; }
 .term-radio-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .term-radio-hint { font-size: 12px; color: var(--x-color-muted); }
-.term-radio[data-disabled] { opacity: 0.6; cursor: default; }
+/* As on Checkbox: the option dims, its hint does not. */
+.term-radio[data-disabled] { cursor: default; }
+.term-radio[data-disabled] :is(input, .term-radio-icon, .term-radio-badge) { opacity: 0.6; }
+.term-radio[data-disabled] .term-radio-text { color: color-mix(in srgb, var(--x-color-ink) 60%, transparent); }
 .term-radio-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--x-space-1) var(--x-space-2); min-width: 0; }
 .term-radio-icon { display: inline-flex; flex: none; color: var(--text-2); }
 .term-radio-title { min-width: 0; overflow-wrap: anywhere; }
@@ -198,6 +201,7 @@
 .term-radios[data-variant="card"] .term-radio:not([data-disabled]):hover { border-color: var(--x-color-line-strong); background: var(--x-color-surface-2); }
 .term-radios[data-variant="card"] .term-radio:has(input:checked) { border-color: var(--x-color-accent); background: var(--x-color-accent-soft); }
 .term-radios[data-variant="card"] .term-radio:has(input:checked) .term-radio-icon { color: var(--x-color-accent); }
+.term-radios[data-variant="card"] .term-radio[data-disabled]:has(input:checked) { border-color: color-mix(in srgb, var(--x-color-accent) 60%, transparent); }
 /* The whole card shows the focus ring, not the small radio inside it. */
 .term-radios[data-variant="card"] .term-radio input:focus-visible { outline: none; }
 .term-radios[data-variant="card"] .term-radio:has(input:focus-visible) { outline: 2px solid var(--x-color-signal); outline-offset: 2px; }
