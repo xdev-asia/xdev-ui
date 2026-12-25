@@ -160,7 +160,7 @@ describe("AppShell", () => {
       const refs = h.refs; // in order: menu, side, backdrop, col, close
       const [menu, side, backdrop, col] = refs;
       menu!.current = { focus: vi.fn(), getClientRects: () => [{}] };
-      side!.current = { focus: vi.fn(), querySelectorAll: () => [first, last] };
+      side!.current = { focus: vi.fn(), querySelectorAll: () => [first, last], contains: () => false };
       backdrop!.current = { focus: vi.fn() };
       col!.current = { inert: false };
       vi.stubGlobal("document", {
@@ -191,8 +191,10 @@ describe("AppShell", () => {
       AppShell({ ...base, navOpen: true });
       h.refs[0]!.current = { focus: vi.fn(), getClientRects: () => [] };
       h.refs[3]!.current = { inert: false };
-      expect(h.effects[0]!()).toBeUndefined();
+      const cleanup = h.effects[0]!() as undefined | (() => void);
       expect(h.refs[3]!.current.inert).toBe(false);
+      cleanup?.();
+      expect(h.refs[0]!.current.focus).not.toHaveBeenCalled();
       h.effects.length = 0;
       AppShell({ ...base, navOpen: false });
       expect(h.effects[0]!()).toBeUndefined();
@@ -234,6 +236,81 @@ describe("AppShell", () => {
         done();
       }
     });
+  });
+
+  describe("a window that crosses the drawer width while navOpen is true", () => {
+    const setup = (wide: boolean, inSide = false) => {
+      h.effects.length = 0;
+      h.refs.length = 0;
+      const onNavOpenChange = vi.fn();
+      AppShell({ ...base, navOpen: true, onNavOpenChange });
+      const [menu, side, backdrop, col] = h.refs;
+      const state = { wide };
+      const first = { focus: vi.fn() };
+      menu!.current = { focus: vi.fn(), getClientRects: () => (state.wide ? [] : [{}]) };
+      side!.current = { focus: vi.fn(), querySelectorAll: () => [first], contains: () => inSide };
+      backdrop!.current = { focus: vi.fn() };
+      col!.current = { inert: false };
+      const keys = new Set<(e: any) => void>();
+      const doc = { body: {}, activeElement: null as unknown, addEventListener: (_: string, fn: (e: any) => void) => keys.add(fn), removeEventListener: (_: string, fn: (e: any) => void) => keys.delete(fn) };
+      const seen = { fire: () => {}, targets: [] as unknown[], off: vi.fn() };
+      vi.stubGlobal("document", doc);
+      vi.stubGlobal("ResizeObserver", class {
+        constructor(fn: () => void) { seen.fire = fn; }
+        observe(el: unknown) { seen.targets.push(el); }
+        disconnect = seen.off;
+      });
+      const cleanup = (h.effects[0]!() ?? (() => {})) as () => void;
+      return { cleanup, col: col!.current, menu: menu!.current, backdrop: backdrop!.current, first, doc, keys, seen, onNavOpenChange, resize: (to: boolean) => { state.wide = to; seen.fire(); } };
+    };
+    const run = (fn: () => void) => () => { try { fn(); } finally { vi.unstubAllGlobals(); } };
+
+    it("frees the page when it widens past the drawer width, and holds it again when it narrows", run(() => {
+      const t = setup(false);
+      expect(t.seen.targets).toEqual([t.menu, t.col]);
+      expect(t.col.inert).toBe(true);
+      t.resize(true);
+      expect(t.col.inert).toBe(false);
+      expect(t.keys.size).toBe(0);
+      t.resize(false);
+      expect(t.col.inert).toBe(true);
+      expect(t.keys.size).toBe(1);
+      expect(t.onNavOpenChange).not.toHaveBeenCalled();
+    }));
+    it("turns into a drawer when navOpen was already true on the wide window", run(() => {
+      const t = setup(true);
+      expect(t.col.inert).toBe(false);
+      expect(t.first.focus).not.toHaveBeenCalled();
+      t.resize(false);
+      expect(t.col.inert).toBe(true);
+      expect(t.first.focus).toHaveBeenCalledOnce();
+      for (const key of t.keys) key({ key: "Escape" });
+      expect(t.onNavOpenChange).toHaveBeenCalledExactlyOnceWith(false);
+    }));
+    it("leaves focus on the link that has it, in both directions", run(() => {
+      const t = setup(false, true);
+      t.doc.activeElement = {};
+      t.resize(true);
+      t.resize(false);
+      expect(t.first.focus).not.toHaveBeenCalled();
+      expect(t.menu.focus).not.toHaveBeenCalled();
+    }));
+    it("moves focus off the backdrop, which is gone on the wide window", run(() => {
+      // Some browsers have already dropped it to the body by then.
+      for (const where of ["backdrop", "body"] as const) {
+        const t = setup(false, true);
+        t.doc.activeElement = where === "backdrop" ? t.backdrop : t.doc.body;
+        t.resize(true);
+        expect(t.first.focus).toHaveBeenCalledOnce();
+      }
+    }));
+    it("closing on the wide window does not pull focus to the hidden menu button", run(() => {
+      const t = setup(false);
+      t.resize(true);
+      t.cleanup();
+      expect(t.menu.focus).not.toHaveBeenCalled();
+      expect(t.seen.off).toHaveBeenCalledOnce();
+    }));
   });
 
   describe("fold motion", () => {
