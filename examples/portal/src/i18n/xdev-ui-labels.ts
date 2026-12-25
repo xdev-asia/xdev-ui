@@ -66,6 +66,6 @@ export const uiLabels = {
     combobox: { noResults: "Không có kết quả", create: (text: string) => `Tạo “${text}”`, remove: (label: string) => `Bỏ ${label}`, clear: "Xóa", loading: "Đang tải…" },
     numberField: { invalid: "Nhập một số", whole: "Nhập số nguyên", decimals: (most: number) => `Nhiều nhất ${most} số lẻ`, digits: "Quá nhiều chữ số", range: (min: string | null, max: string | null) => (min && max ? `Từ ${min} đến ${max}` : min ? `Ít nhất ${min}` : `Nhiều nhất ${max ?? ""}`), choose: "Nhập giá trị" },
     datePicker: { openCalendar: "Mở lịch", calendar: "Lịch", previousMonth: "Tháng trước", nextMonth: "Tháng sau", today: "Hôm nay", clear: "Xóa", invalid: "Nhập ngày" },
-    formDialog: { submit: "Lưu", cancel: "Hủy", saving: "Đang lưu…" },
+    formDialog: { submit: "Lưu", cancel: "Quay lại", saving: "Đang lưu…" },
   },
 };

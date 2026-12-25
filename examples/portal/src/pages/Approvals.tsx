@@ -120,7 +120,7 @@ export function Approvals({ onClose }: Pick<ScreenProps, "onClose">): JSX.Elemen
         title={t("approvals.undoTitle", { name })}
         message={t("approvals.undoBody", { id: x?.id ?? "" })}
         confirmLabel={t("approvals.undo")}
-        labels={{ cancel: t("app.cancel") }}
+        labels={{ cancel: t("approvals.undoCancel") }}
         onCancel={() => setDialog(null)}
         onConfirm={() => {
           if (!x) return;

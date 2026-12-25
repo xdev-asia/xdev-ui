@@ -128,7 +128,7 @@ export function BillingScreen({ active, ticket: id, onClose }: ScreenProps): JSX
         title={t("billing.collectTitle", { amount: num(sums.toPay), name })}
         message={t("billing.collectBody", { id: x.id, method: t(`methods.${method}`) })}
         confirmLabel={t("billing.collect")}
-        labels={{ cancel: t("app.cancel") }}
+        labels={{ cancel: t("billing.collectCancel") }}
         onCancel={() => setDialog(null)}
         onConfirm={() => {
           if (act(x.id, (d) => {
