@@ -22,6 +22,7 @@ export * from "./components/Kbd/Kbd";
 export * from "./components/Avatar/Avatar";
 export * from "./components/Identity/Identity";
 export * from "./components/List/List";
+export * from "./components/List/useRowTravel";
 export * from "./components/Prose/Prose";
 export * from "./components/Badge/Badge";
 export * from "./components/Tag/Tag";

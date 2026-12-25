@@ -116,7 +116,7 @@ MEDIUM. Motion confirms; it never carries meaning on its own.
 
 | ID | do | why | check |
 |---|---|---|---|
-| `mot-short` | only short positional transitions (about 0.12s); other state changes are instant | the tool feels immediate | read transitions |
+| `mot-short` | `--x-motion-small` (120ms) for what arrives over the page, `--x-motion-panel` (180ms) for drawers and rows that travel; other state changes are instant | the tool feels immediate | read transitions |
 | `mot-transform-only` | animate `transform` and `opacity`; never `width`, `height`, `top`, `left`, `margin`, `padding` or `transition: all` | layout every frame janks | (audit `layout-motion`) |
 | `mot-will-change` | `will-change` only under the state that animates (a `[data-*]` set during the gesture) | a layer kept for good holds memory and blurs scaled text | (audit `will-change`) |
 | `mot-no-blur-motion` | never animate `filter: blur()` or `backdrop-filter`; a static backdrop blur stays at 2px, except the glass material's own `--x-glass-blur` in `glass.css` (never in app CSS) | blur repaints the whole layer each frame | read animated properties |

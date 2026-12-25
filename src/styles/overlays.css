@@ -45,7 +45,7 @@ a.x-menu-item { text-decoration: none; }
 /* Avatar trigger (AccountMenu): the 24px minimum target around a 20px avatar */
 .x-menubutton-avatar { width: auto; height: auto; min-width: 24px; min-height: 24px; padding: 2px; border-radius: 50%; }
 .x-menubutton-avatar[aria-expanded="true"] { background: var(--bg-3); }
-.x-menubutton-pop { position: absolute; top: calc(100% + var(--x-space-1)); left: 0; z-index: var(--x-z-dropdown); animation: x-pop-in 120ms ease-out; }
+.x-menubutton-pop { position: absolute; top: calc(100% + var(--x-space-1)); left: 0; z-index: var(--x-z-dropdown); animation: x-pop-in var(--x-motion-small) ease-out; }
 .x-menubutton-pop[data-align="end"] { left: auto; right: 0; }
 .x-menubutton-pop[data-portal] { position: fixed; top: 0; left: 0; right: auto; }
 
@@ -166,7 +166,7 @@ a.x-menu-item { text-decoration: none; }
   color: var(--text-1);
   font-size: 13px;
   box-shadow: var(--shadow-menu);
-  animation: x-pop-in 120ms ease-out;
+  animation: x-pop-in var(--x-motion-small) ease-out;
 }
 .x-popover[data-placement="bottom-start"] { top: calc(100% + var(--x-space-1)); left: 0; }
 .x-popover[data-placement="bottom-end"] { top: calc(100% + var(--x-space-1)); right: 0; }
@@ -213,7 +213,7 @@ a.x-menu-item { text-decoration: none; }
   color: var(--x-color-ink);
   font-size: 13px;
   box-shadow: var(--shadow-dialog);
-  animation: x-pop-in 120ms ease-out;
+  animation: x-pop-in var(--x-motion-small) ease-out;
 }
 .x-coachmark-arrow {
   position: absolute;
@@ -259,7 +259,7 @@ a.x-menu-item { text-decoration: none; }
   border-left: 1px solid var(--x-color-line);
   box-shadow: var(--shadow-dialog);
   color: var(--x-color-ink);
-  animation: x-drawer-in 180ms ease-out;
+  animation: x-drawer-in var(--x-motion-panel) ease-out;
 }
 .x-drawer:focus { outline: none; }
 .x-drawer[data-size="wide"] { width: min(640px, 100vw); }

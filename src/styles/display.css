@@ -327,7 +327,7 @@ button.x-list-row-main:disabled { cursor: default; }
   border-radius: var(--radius-m);
   background: var(--x-color-signal-soft);
   pointer-events: none;
-  animation: x-setting-flash 1.6s ease-out forwards;
+  animation: x-setting-flash var(--x-motion-mark) ease-out forwards;
 }
 @keyframes x-setting-flash { 0%, 40% { opacity: 1; } 100% { opacity: 0; } }
 
@@ -729,7 +729,7 @@ button.x-list-row-main:disabled { cursor: default; }
   border: 1.5px solid var(--x-color-line-strong);
   border-radius: 50%;
   background: var(--x-color-surface);
-  transition: transform 120ms ease, border-color 120ms ease, background-color 120ms ease;
+  transition: transform var(--x-motion-small) ease, border-color var(--x-motion-small) ease, background-color var(--x-motion-small) ease;
 }
 span.x-nodeeditor-port { cursor: inherit; }
 button.x-nodeeditor-port:hover::after,
@@ -973,7 +973,7 @@ button.x-nodeeditor-port:hover::after,
   cursor: pointer;
 }
 .x-agent-row-toggle:hover { background: var(--bg-2); }
-.x-agent-row-chevron { flex: none; color: var(--text-2); transition: transform 0.12s ease; }
+.x-agent-row-chevron { flex: none; color: var(--text-2); transition: transform var(--x-motion-small) ease; }
 .x-agent-row-toggle[aria-expanded="false"] .x-agent-row-chevron { transform: rotate(-90deg); }
 .x-agent-row-name { font-weight: 600; overflow-wrap: anywhere; }
 .x-agent-row-cli { padding: 1px var(--x-space-2); border: 1px solid var(--line); border-radius: var(--radius-s); background: var(--x-color-code-bg); font: var(--type-mono); color: var(--text-2); overflow-wrap: anywhere; }

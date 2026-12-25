@@ -58,7 +58,15 @@ const onPointerUp = (e: PointerEvent<HTMLDivElement>) => e.currentTarget.removeA
 
 ## FLIP for a layout change
 
-When an item must change place (a reordered card, a row that moves to another group), measure once, change the layout, then animate the difference with `transform`:
+For the rows of a list, use the hook; it handles interruption, new rows, a resized window and reduced motion:
+
+```tsx
+const list = useRef<HTMLElement>(null);
+useRowTravel(list);
+return <List ref={list}>{rows.map((r) => <ListRow key={r.id} as="li" title={r.name} />)}</List>;
+```
+
+For one element that changes place elsewhere (a card that moves to another group), measure once, change the layout, then animate the difference with `transform`:
 
 ```ts
 function flip(el: HTMLElement, change: () => void): void {
@@ -68,7 +76,7 @@ function flip(el: HTMLElement, change: () => void): void {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   el.animate(
     [{ transform: `translate(${first.left - last.left}px, ${first.top - last.top}px)` }, { transform: "none" }],
-    { duration: 160, easing: "ease-out" },
+    { duration: 180, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" }, // --x-motion-panel, --x-motion-ease
   );
 }
 ```
@@ -105,7 +113,7 @@ io.observe(el);
 Enter with `opacity` and a short `translate` (4 to 24px) and `ease-out`; leave at once, or with a shorter fade. Never animate an element out while focus or a screen reader is still on it.
 
 ```css
-.app-sheet { animation: app-sheet-in 180ms ease-out; }
+.app-sheet { animation: app-sheet-in var(--x-motion-panel) ease-out; }
 @keyframes app-sheet-in { from { opacity: 0; transform: translateY(1.5rem); } }
 @media (prefers-reduced-motion: reduce) { .app-sheet { animation: none; } }
 ```

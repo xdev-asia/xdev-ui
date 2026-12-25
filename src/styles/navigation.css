@@ -358,7 +358,7 @@ button.ws-crumb:hover, a.ws-crumb:hover { color: var(--text-1); text-decoration:
   cursor: pointer;
 }
 .ws-group-head:hover { color: var(--text-1); }
-.ws-chevron { flex: none; transition: transform 120ms ease; }
+.ws-chevron { flex: none; transition: transform var(--x-motion-small) ease; }
 .ws-group-head[aria-expanded="false"] .ws-chevron { transform: rotate(-90deg); }
 .ws-group-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ws-group-count { font: 400 12px var(--font-mono); letter-spacing: 0; text-transform: none; color: var(--text-3); }

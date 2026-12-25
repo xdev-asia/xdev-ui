@@ -125,7 +125,7 @@
   height: 10px;
   border-radius: 50%;
   background: var(--text-3);
-  transition: transform 0.12s ease-out;
+  transition: transform var(--x-motion-small) ease-out;
 }
 .agent-switch:checked { background: var(--accent); border-color: var(--accent); }
 .agent-switch:checked::after { transform: translateX(14px); background: var(--x-color-on-accent); }
