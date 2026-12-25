@@ -31,6 +31,17 @@ describe("responsive.css", () => {
     expect(phone).toMatch(/\.dialog-backdrop\[data-modal\] \{ place-items: end stretch;/);
     expect(phone).toMatch(/\.x-drawer, \.x-drawer\[data-size="wide"\] \{ width: 100%;/);
   });
+  it("moves the toasts off the buttons of an open modal", () => {
+    // Dialog and FormDialog are bottom sheets on a phone, and toasts sit at the bottom above them.
+    const phone = css.slice(css.indexOf("@media (max-width: 639.98px)"), css.indexOf("@media (pointer: coarse)"));
+    expect(phone).toMatch(/body:has\(\.dialog-backdrop\[data-modal\]\) :is\(\.x-toaster, \.x-shell-toasts\) \{ top: [^;]+; bottom: auto; \}/);
+    // A sheet nearly as tall as the screen makes room while a toast is up.
+    expect(phone).toMatch(/body:has\(\.x-toast-live:not\(:empty\)\) \.dialog-backdrop\[data-modal\] \.dialog(?:\[data-size="wide"\])? /);
+    // Drawers pin their buttons to the bottom at every width.
+    const all = css.slice(0, css.indexOf("@media"));
+    expect(all).toMatch(/:has\(\.x-drawer-root\[data-modal\] [^{]*\.x-drawer-foot\) :is\(\.x-toaster, \.x-shell-toasts\) \{ bottom: /);
+    expect(all).toMatch(/body:has\(\.x-drawer-root\[data-modal\] > \.x-drawer\[data-side="bottom"\]\) :is\(\.x-toaster, \.x-shell-toasts\) \{ top: [^;]+; bottom: auto; \}/);
+  });
   it("breaks long mono text and keeps toolbars wrapping", () => {
     expect(css).toContain(".ws-mono { overflow-wrap: anywhere; }");
     expect(css).toMatch(/\.pane-head \{ flex-wrap: wrap;/);
