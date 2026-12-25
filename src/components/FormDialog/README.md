@@ -18,4 +18,4 @@ Modal dialog that holds a short form (create or rename one thing), with Cancel, 
 - With `modal` it renders into `document.body` once mounted, like `Dialog` and `Drawer`, so a scrolling `AppShell` main or a transformed parent never clips it; `portal={false}` keeps it in place. The server render and `modal={false}` previews are always inline.
 
 ## Responsive
-- Below 640px it opens as a full-width bottom sheet like `Dialog`; the form scrolls inside it and the actions stack, primary on top.
+- Below 640px it opens as a full-width bottom sheet like `Dialog`; the form scrolls inside it and the actions stack, primary on top, and Tab follows that order.

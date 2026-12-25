@@ -4,6 +4,7 @@ export const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled])
 interface FocusRoot {
   querySelectorAll: (selector: string) => ArrayLike<HTMLElement>;
   focus?: () => void;
+  contains?: (other: Node | null) => boolean;
 }
 
 /** Tabbable descendants of `root`, in DOM order. */
@@ -12,10 +13,16 @@ export function focusableIn(root: FocusRoot | null | undefined): HTMLElement[] {
   return root ? Array.from(root.querySelectorAll(FOCUSABLE)).filter((el) => typeof el.getClientRects !== "function" || el.getClientRects().length > 0) : [];
 }
 
-/** Moves focus to the first tabbable descendant, or to `root` itself when there is none. */
+/**
+ * Moves focus to the first tabbable descendant, or to `root` itself when there is none. In the action row of a dialog on
+ * a phone the primary button comes first (`data-reversed`): there it starts on the last one, Cancel, as on a wide screen.
+ */
 export function focusFirst(root: (FocusRoot & { focus: () => void }) | null | undefined): void {
   if (!root) return;
-  (focusableIn(root)[0] ?? root).focus();
+  const items = focusableIn(root);
+  const row = items[0]?.closest?.("[data-reversed]");
+  const start = row && root.contains?.(row) ? items.filter((el) => row.contains(el)).pop() : items[0];
+  (start ?? root).focus();
 }
 
 /**

@@ -17,4 +17,4 @@ A `Dialog` with `alert` (`role="alertdialog"`) > `div.x-confirm-body` > `div.x-c
 - `labels` (`ConfirmDialogLabels`: `cancel`, `error`, `typeToConfirm(text)`) overrides the English defaults; pass translated strings from the app. `confirmErrorText(caught, fallback)` is the exported pure helper that picks the message.
 
 ## Responsive
-- Below 640px it opens as a bottom sheet like `Dialog`; the actions stack, confirm on top.
+- Below 640px it opens as a bottom sheet like `Dialog`; the actions stack, confirm on top, and Tab follows that order. The focus still starts on the type-to-confirm box or on Cancel.

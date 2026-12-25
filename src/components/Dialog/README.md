@@ -21,5 +21,5 @@ Modal confirmation over a dimmed backdrop, for decisions that cannot be undone.
 - `dismissible` adds a close button (×) beside the title that calls `onCancel`; use it when the dialog has no Cancel of its own (a details or share dialog). `labels.close` names it. It is disabled while `busy`.
 
 ## Responsive
-- Below 640px a modal dialog opens as a bottom sheet: full width, rounded top corners, safe-area padding. The actions stack, primary on top.
+- Below 640px a modal dialog opens as a bottom sheet: full width, rounded top corners, safe-area padding. The actions stack, primary on top, and Tab follows that order. Where the focus would start in the row, it still starts on Cancel. In a row of your own (`actions`, `secondaryActions`) this needs `Button`s or plain elements, in fragments or not: with a component of yours in it the row looks the same, but Tab goes from the bottom up.
 - A tall dialog scrolls inside itself; its height stays under the window.

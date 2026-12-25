@@ -171,6 +171,7 @@ body:has(.x-drawer-root[data-modal] > .x-drawer[data-side="bottom"]) :is(.x-toas
   }
   .dialog-backdrop:not([data-modal]) { padding: var(--x-space-3); }
   .dialog-actions { flex-direction: column-reverse; align-items: stretch; }
+  .dialog-actions[data-reversed] { flex-direction: column; } /* written in the order it is seen (DialogActions) */
   .dialog-actions > * { justify-content: center; }
 
   /* Drawer takes the full width; tighter padding. */

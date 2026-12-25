@@ -31,6 +31,14 @@ describe("responsive.css", () => {
     expect(phone).toMatch(/\.dialog-backdrop\[data-modal\] \{ place-items: end stretch;/);
     expect(phone).toMatch(/\.x-drawer, \.x-drawer\[data-size="wide"\] \{ width: 100%;/);
   });
+  it("draws the primary action of a dialog on top below sm, whichever way the row is written", () => {
+    const phone = css.slice(css.indexOf("@media (max-width: 639.98px)"), css.indexOf("@media (pointer: coarse)"));
+    // A row Dialog has not turned round (an app's own markup) is only drawn the other way.
+    expect(phone).toContain(".dialog-actions { flex-direction: column-reverse; align-items: stretch; }");
+    expect(phone).toContain(".dialog-actions[data-reversed] { flex-direction: column; }");
+    const source = readFileSync(join(root, "src/components/Dialog/DialogActions.tsx"), "utf8");
+    expect(source).toContain(`"(max-width: ${bp("x-bp-sm") - 0.02}px)"`);
+  });
   it("moves the toasts off the buttons of an open modal", () => {
     // Dialog and FormDialog are bottom sheets on a phone, and toasts sit at the bottom above them.
     const phone = css.slice(css.indexOf("@media (max-width: 639.98px)"), css.indexOf("@media (pointer: coarse)"));

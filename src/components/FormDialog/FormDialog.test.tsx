@@ -27,6 +27,17 @@ describe("FormDialog", () => {
     expect(html).toContain('aria-describedby="x-fdialog-d-id"');
     expect(html).toMatch(/Cancel<\/button><button type="submit" class="btn">Save<\/button>/);
   });
+  it("puts the submit button first below 640px, where it is drawn on top", () => {
+    h.client = true;
+    vi.stubGlobal("window", { matchMedia: () => ({ matches: true }) });
+    try {
+      const html = renderToStaticMarkup(<FormDialog title="New user" onSubmit={noop} onCancel={noop} />);
+      expect(html).toMatch(/<div class="dialog-actions" data-reversed=""><button type="submit" class="btn">Save<\/button><button[^>]*>Cancel<\/button><\/div>/);
+    } finally {
+      h.client = false;
+      vi.unstubAllGlobals();
+    }
+  });
   it("submitLabel names the action", () => {
     expect(renderToStaticMarkup(<FormDialog title="x" submitLabel="Create user" onSubmit={noop} onCancel={noop} />)).toContain(">Create user</button>");
   });

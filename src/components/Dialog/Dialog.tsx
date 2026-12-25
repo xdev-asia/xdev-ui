@@ -3,6 +3,7 @@ import { focusFirst, focusableIn, inertOutside, openFocus, restoreFocus, trapTar
 import { usePortal } from "../../internal/portal";
 import { Button } from "../Button/Button";
 import { IconButton } from "../IconButton/IconButton";
+import { DialogActions } from "./DialogActions";
 
 export interface DialogLabels {
   confirm: string;
@@ -130,9 +131,9 @@ export function Dialog({ title, children, confirmLabel, cancelLabel, onConfirm, 
         )}
         {!children ? null : asText ? <p className="dialog-body" id={alert ? bodyId : undefined}>{children}</p> : <div className="dialog-body" id={alert ? bodyId : undefined}>{children}</div>}
         {actions !== undefined ? (
-          actions === null ? null : <div className="dialog-actions">{actions}</div>
+          actions === null ? null : <DialogActions>{actions}</DialogActions>
         ) : (
-        <div className="dialog-actions">
+        <DialogActions>
           {cancelText !== null ? (
             <Button variant="secondary" onClick={onCancel} disabled={busy || undefined}>
               {cancelText}
@@ -142,7 +143,7 @@ export function Dialog({ title, children, confirmLabel, cancelLabel, onConfirm, 
           <Button onClick={onConfirm} disabled={confirmDisabled} busy={busy} variant={tone === "danger" ? "danger" : "primary"}>
             {confirmLabel ?? l.confirm}
           </Button>
-        </div>
+        </DialogActions>
         )}
       </div>
     </div>,

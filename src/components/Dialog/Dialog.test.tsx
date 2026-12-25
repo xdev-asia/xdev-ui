@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { createElement } from "react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { findAll } from "../../test-utils";
 import { Button } from "../Button/Button";
 import { IconButton } from "../IconButton/IconButton";
@@ -259,6 +259,56 @@ describe("Dialog", () => {
     expect(html).toContain('<div class="dialog-actions"><button type="button">Close</button></div>');
     expect(html).not.toContain("Cancel");
     expect(html).not.toContain(">OK<");
+  });
+  describe("below 640px, where the actions stack with the last one on top", () => {
+    beforeEach(() => {
+      h.client = true;
+      vi.stubGlobal("window", { matchMedia: (q: string) => ({ matches: q === "(max-width: 639.98px)" }) });
+    });
+    afterEach(() => {
+      h.client = false;
+      vi.unstubAllGlobals();
+    });
+    /** The texts of the action row in the order of the markup, which Tab and a screen reader follow. */
+    const row = (props: Partial<Parameters<typeof Dialog>[0]>) => {
+      const html = renderToStaticMarkup(<Dialog title="x" {...props} />);
+      const [, attrs, inner] = /<div class="dialog-actions"([^>]*)>(.*?)<\/div>/.exec(html)!;
+      return { reversed: attrs!.includes("data-reversed"), order: inner!.replace(/<[^>]+>/g, "|").split("|").filter(Boolean) };
+    };
+    const Own = () => (
+      <>
+        <button type="button">Back</button>
+        <button type="button">Next</button>
+      </>
+    );
+    it("writes them in the order they are seen", () => {
+      expect(row({})).toEqual({ reversed: true, order: ["OK", "Cancel"] });
+      const secondaryActions = (
+        <>
+          <Button>This one</Button>
+          {null}
+          <Button>Those after</Button>
+        </>
+      );
+      expect(row({ confirmLabel: "All", secondaryActions }).order).toEqual(["All", "Those after", "This one", "Cancel"]);
+      const actions = (
+        <>
+          <Button>Stay</Button>
+          <Button variant="primary">Save</Button>
+        </>
+      );
+      expect(row({ actions })).toEqual({ reversed: true, order: ["Save", "Stay"] });
+    });
+    it("leaves a row with a component of the app in it alone: it may draw several buttons", () => {
+      expect(row({ actions: <Own /> })).toEqual({ reversed: false, order: ["Back", "Next"] });
+      expect(row({ secondaryActions: <Own /> })).toEqual({ reversed: false, order: ["Cancel", "Back", "Next", "OK"] });
+    });
+    it("keeps the usual order on a wider screen and on the server", () => {
+      vi.stubGlobal("window", { matchMedia: () => ({ matches: false }) });
+      expect(row({})).toEqual({ reversed: false, order: ["Cancel", "OK"] });
+      vi.stubGlobal("window", undefined);
+      expect(row({})).toEqual({ reversed: false, order: ["Cancel", "OK"] });
+    });
   });
   it("actions={null} renders no action row", () => {
     expect(renderToStaticMarkup(<Dialog title="x" actions={null} />)).not.toContain("dialog-actions");
