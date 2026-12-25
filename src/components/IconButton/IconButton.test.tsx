@@ -24,14 +24,17 @@ describe("IconButton", () => {
     const ref = { current: null };
     expect(IconButton({ icon: "search", label: "x", ref }).props.ref).toBe(ref);
   });
-  it("busy: aria-busy, disabled, clicks ignored, spinner replaces the icon, label stays the name", () => {
+  it("busy: aria-busy, aria-disabled but still focusable, clicks ignored, spinner replaces the icon, label stays the name", () => {
     const onClick = vi.fn();
     const el = IconButton({ icon: "trash", label: "Delete row", busy: true, onClick });
-    expect(el.props.disabled).toBe(true);
-    expect(el.props.onClick).toBeUndefined();
+    const e = { preventDefault: vi.fn(), stopPropagation: vi.fn() };
+    el.props.onClick(e);
+    expect(e.preventDefault).toHaveBeenCalledOnce();
+    expect(e.stopPropagation).toHaveBeenCalledOnce();
     const html = renderToStaticMarkup(<IconButton icon="trash" label="Delete row" busy onClick={onClick} />);
     expect(html).toContain('aria-busy="true"');
-    expect(html).toMatch(/ disabled=""/);
+    expect(html).toContain('aria-disabled="true"');
+    expect(html).not.toContain(" disabled=");
     expect(html).toContain('aria-label="Delete row"');
     expect(html).toContain("x-spinner");
     expect(html).not.toContain("x-icon");

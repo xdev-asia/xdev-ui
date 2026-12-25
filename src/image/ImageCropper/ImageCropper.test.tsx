@@ -88,13 +88,15 @@ describe("ImageCropper", () => {
     expect(onCancel).toHaveBeenCalledTimes(2);
   });
 
-  it("busy disables every control and ignores cancel and confirm", () => {
+  it("busy stops every control and ignores cancel and confirm", () => {
     state = [undefined, undefined, undefined, area];
     const onCancel = vi.fn();
     const onConfirm = vi.fn();
     const html = renderToStaticMarkup(<ImageCropper src="blob:a" aspect={1} busy onCancel={onCancel} onConfirm={onConfirm} />);
     expect(html).toContain('aria-busy="true"');
-    expect(html.match(/disabled=""/g)).toHaveLength(5);
+    // The confirm button was just pressed: it keeps the focus.
+    expect(html.match(/ disabled=""/g)).toHaveLength(4);
+    expect(html.match(/ aria-disabled="true" aria-busy="true"/g)).toHaveLength(1);
     expect(html).toContain('class="x-spinner"');
     const tree = ImageCropper({ src: "blob:a", aspect: 1, busy: true, onCancel, onConfirm });
     tree.props.onKeyDown({ key: "Escape", stopPropagation: noop });

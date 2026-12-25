@@ -78,22 +78,36 @@ describe("Button", () => {
   });
 
   describe("busy", () => {
-    it("button: sets aria-busy, disables, ignores clicks, shows a spinner in place of the icon and keeps the label", () => {
+    it("button: sets aria-busy, ignores clicks, shows a spinner in place of the icon and keeps the label", () => {
       const onClick = vi.fn();
-      const el = Button({ busy: true, icon: "save", onClick, children: "Save" });
-      expect(el.props.disabled).toBe(true);
-      expect(el.props.onClick).toBeUndefined();
       const html = renderToStaticMarkup(
         <Button busy icon="save" onClick={onClick}>
           Save
         </Button>,
       );
       expect(html).toContain('aria-busy="true"');
-      expect(html).toMatch(/<button[^>]* disabled=""/);
       expect(html).toContain("x-spinner");
       expect(html).not.toContain("x-icon");
       expect(html).toContain("Save");
       expect(onClick).not.toHaveBeenCalled();
+    });
+    it("button: is aria-disabled, never `disabled`, which would drop the focus of the button just pressed", () => {
+      for (const props of [{ busy: true }, { busy: true, disabled: true }]) {
+        const html = renderToStaticMarkup(<Button {...props}>Save</Button>);
+        expect(html).toContain('aria-disabled="true"');
+        expect(html).not.toContain(" disabled=");
+      }
+      // The attribute of the caller stands while nothing is running.
+      expect(renderToStaticMarkup(<Button aria-disabled>Save</Button>)).toContain('aria-disabled="true"');
+      expect(renderToStaticMarkup(<Button>Save</Button>)).not.toContain("aria-disabled");
+    });
+    it("button: a click while busy goes nowhere: no handler, no submit (Enter in a field clicks it too), no parent", () => {
+      const onClick = vi.fn();
+      const e = { preventDefault: vi.fn(), stopPropagation: vi.fn() };
+      Button({ busy: true, type: "submit", onClick, children: "Save" }).props.onClick(e);
+      expect(onClick).not.toHaveBeenCalled();
+      expect(e.preventDefault).toHaveBeenCalledOnce();
+      expect(e.stopPropagation).toHaveBeenCalledOnce();
     });
     it("button: the spinner is hidden from assistive tech, so the label stays the accessible name", () => {
       const html = renderToStaticMarkup(<Button busy>Save</Button>);

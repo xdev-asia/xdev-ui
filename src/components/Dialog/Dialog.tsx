@@ -37,7 +37,7 @@ export interface DialogProps {
   description?: ReactNode;
   /** "danger" gives the confirm button the danger variant (destructive confirms). */
   tone?: "default" | "danger";
-  /** Working: both actions are disabled, the confirm button shows a spinner and Esc is ignored. */
+  /** Working: both actions are off, the confirm button shows a spinner and keeps its focus, and Esc is ignored. */
   busy?: boolean;
   /** With `modal`, render into `document.body` once mounted, so no parent's overflow, transform or z-index clips it. Default true. */
   portal?: boolean;
@@ -138,12 +138,7 @@ export function Dialog({ title, children, confirmLabel, cancelLabel, onConfirm, 
             </Button>
           ) : null}
           {secondaryActions}
-          <Button onClick={onConfirm} disabled={confirmDisabled || busy || undefined} variant={tone === "danger" ? "danger" : "primary"}>
-            {busy ? (
-              <span className="x-spinner" data-size="sm" aria-hidden="true">
-                <span className="x-spinner-ring" />
-              </span>
-            ) : null}
+          <Button onClick={onConfirm} disabled={confirmDisabled} busy={busy} variant={tone === "danger" ? "danger" : "primary"}>
             {confirmLabel ?? l.confirm}
           </Button>
         </div>

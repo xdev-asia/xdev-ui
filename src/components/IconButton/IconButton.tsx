@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes, JSX, Ref } from "react";
+import { swallowClick } from "../../internal/busy";
 import { cx } from "../../internal/cx";
 import type { IconName } from "../../icons";
 import { Icon } from "../Icon/Icon";
@@ -13,8 +14,8 @@ export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>
   size?: "sm" | "md" | "lg";
   /** "danger" marks a destructive action (delete row): danger glyph, danger-soft hover. Default "default". */
   tone?: "default" | "danger";
-  /** Async work in flight: a spinner replaces the icon, `aria-busy="true"` is set and the button is disabled.
-   *  `label` stays the accessible name. */
+  /** Async work in flight: a spinner replaces the icon, `aria-busy="true"` is set and clicks are ignored.
+   *  The button keeps its focus (`aria-disabled`, not `disabled`). `label` stays the accessible name. */
   busy?: boolean;
 }
 
@@ -39,9 +40,10 @@ export function IconButton({
       data-size={size === "md" ? undefined : size}
       data-tone={tone === "danger" ? "danger" : undefined}
       {...rest}
-      disabled={disabled || busy}
+      disabled={disabled && !busy}
+      aria-disabled={busy ? true : rest["aria-disabled"]}
       aria-busy={busy ? true : undefined}
-      onClick={busy ? undefined : onClick}
+      onClick={busy ? swallowClick : onClick}
     >
       {busy ? (
         <span className="x-btn-busy" aria-hidden="true">

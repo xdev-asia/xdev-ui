@@ -30,12 +30,14 @@ describe("FormDialog", () => {
   it("submitLabel names the action", () => {
     expect(renderToStaticMarkup(<FormDialog title="x" submitLabel="Create user" onSubmit={noop} onCancel={noop} />)).toContain(">Create user</button>");
   });
-  it("busy disables both buttons, shows saving and ignores cancel and submit", () => {
+  it("busy stops both buttons, shows saving and ignores cancel and submit", () => {
     const onSubmit = vi.fn();
     const onCancel = vi.fn();
     const html = renderToStaticMarkup(<FormDialog title="x" busy onSubmit={onSubmit} onCancel={onCancel} />);
     expect(html).toContain('aria-busy="true"');
-    expect(html.match(/disabled=""/g)).toHaveLength(2);
+    // Cancel is disabled; the submit button was just pressed and keeps the focus.
+    expect(html.match(/ disabled=""/g)).toHaveLength(1);
+    expect(html).toMatch(/<button type="submit"[^>]* aria-disabled="true" aria-busy="true">/);
     expect(html).toContain("Saving");
     const tree = FormDialog({ title: "x", busy: true, onSubmit, onCancel });
     tree.props.onKeyDown({ key: "Escape", stopPropagation: noop });

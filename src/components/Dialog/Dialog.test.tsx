@@ -101,15 +101,17 @@ describe("Dialog", () => {
     const buttons = findAll(Dialog({ title: "x", tone: "danger" }), (e) => e.type === Button);
     expect(buttons[1]!.props.variant).toBe("danger");
   });
-  it("busy disables both actions, shows a spinner, sets aria-busy and ignores Escape", () => {
+  it("busy stops both actions, shows a spinner, sets aria-busy and ignores Escape", () => {
     const onCancel = vi.fn();
     const tree = Dialog({ title: "x", modal: true, busy: true, onCancel });
     const buttons = findAll(tree, (e) => e.type === Button);
     expect(buttons[0]!.props.disabled).toBe(true);
-    expect(buttons[1]!.props.disabled).toBe(true);
+    // Not `disabled`: the confirm button was just pressed and keeps the focus.
+    expect(buttons[1]!.props.busy).toBe(true);
+    expect(buttons[1]!.props.disabled).toBeFalsy();
     const html = renderToStaticMarkup(<Dialog title="x" busy confirmLabel="Delete" />);
     expect(html).toContain('aria-busy="true"');
-    expect(html).toMatch(/<span class="x-spinner" data-size="sm" aria-hidden="true"><span class="x-spinner-ring"><\/span><\/span>Delete<\/button>/);
+    expect(html).toMatch(/aria-disabled="true" aria-busy="true"><span class="x-btn-busy" aria-hidden="true">.*<\/span>Delete<\/button>/);
     tree.props.onKeyDown({ key: "Escape", stopPropagation: vi.fn() });
     expect(onCancel).not.toHaveBeenCalled();
   });

@@ -1,4 +1,5 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, JSX, ReactNode, Ref } from "react";
+import { swallowClick } from "../../internal/busy";
 import { cx } from "../../internal/cx";
 import type { IconName } from "../../icons";
 import { Icon } from "../Icon/Icon";
@@ -16,7 +17,7 @@ export interface ButtonCommon {
   /** Trailing icon, after the label: a navigation or disclosure cue (chevron, external), never a second action. */
   iconEnd?: IconName;
   /** Async work in flight: a spinner takes the leading icon's place, `aria-busy="true"` is set and clicks are ignored.
-   *  The label stays, so the width holds when the button has an `icon`. */
+   *  The button keeps its focus (`aria-disabled`, not `disabled`). The label stays, so the width holds when the button has an `icon`. */
   busy?: boolean;
   children?: ReactNode;
 }
@@ -128,10 +129,11 @@ export function Button(props: ButtonProps | ButtonLinkProps): JSX.Element {
       className={cls}
       data-size={dataSize}
       {...rest}
-      // A busy button with `aria-disabled` stays focusable, so the keyboard keeps its place (ActionBar).
-      disabled={disabled || (busy && rest["aria-disabled"] !== true)}
+      // Busy wins over `disabled`: the button was just pressed, and a disabled one loses the focus.
+      disabled={disabled && !busy}
+      aria-disabled={busy ? true : rest["aria-disabled"]}
       aria-busy={busy ? true : undefined}
-      onClick={busy ? undefined : onClick}
+      onClick={busy ? swallowClick : onClick}
     >
       {content}
     </button>

@@ -21,7 +21,8 @@ and every other anchor prop (`target`, `rel`, `aria-*`). While the link is `disa
 called: the plain `<a>` without `href` renders instead. `ref` is a plain prop (React 19), typed to the rendered element.
 
 `busy` marks async work in flight: a small `Spinner` takes the leading icon's place, `aria-busy="true"` is set and the
-control stops taking clicks (`disabled` on a `<button>`, the disabled-link behaviour on an `href`). The label stays, and
+control stops taking clicks and submits no form. A `<button>` gets `aria-disabled="true"` and not `disabled`, even when
+`disabled` is passed too, so it keeps the focus until the work settles; an `href` gets the disabled-link behaviour. The label stays, and
 the spinner is hidden from assistive tech, so the accessible name does not change. `iconEnd` puts an icon after the label.
 
 ## Rules
