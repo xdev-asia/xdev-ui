@@ -36,4 +36,11 @@ describe("AppShell on the glass material", () => {
     // As specific as `.x-shell[data-drawer="lg"] .x-shell-backdrop` in layout.css, which comes first.
     expect(everyWidth).toContain('[data-material="glass"] .x-shell .x-shell-backdrop');
   });
+  it("lowers the top bar by the sidebar's inset, only where a sidebar floats beside it", () => {
+    const drop = /padding-block-start: var\(--x-space-2\);/;
+    // Padding, not a margin: a bar with its own surface still reaches the top of the window.
+    expect(body(media("min-width: 48rem"), /\.x-shell:not\(\[data-nav-hidden\], \[data-drawer="lg"\]\) \.x-shell-top/)).toMatch(drop);
+    expect(body(media("min-width: 64rem"), /\.x-shell\[data-drawer="lg"\]:not\(\[data-nav-hidden\]\) \.x-shell-top/)).toMatch(drop);
+    expect(body(everyWidth, /\.x-shell-top/)).toBe("");
+  });
 });

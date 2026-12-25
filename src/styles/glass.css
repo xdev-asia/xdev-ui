@@ -75,6 +75,13 @@
     box-shadow: inset 0 1px 0 var(--x-glass-highlight);
     overflow: hidden;
   }
+  /* The inset lowers the brand, so the top bar beside it comes down by as much. Padding, not a margin: a bar with its own
+     surface still reaches the top of the window. content-box adds the padding to whatever height the bar has. Not with
+     navHidden or while the sidebar is a drawer: nothing is beside the bar then. */
+  [data-material="glass"] .x-shell:not([data-nav-hidden], [data-drawer="lg"]) .x-shell-top { box-sizing: content-box; padding-block-start: var(--x-space-2); }
+}
+@media (min-width: 64rem) /* --x-bp-lg */ {
+  [data-material="glass"] .x-shell[data-drawer="lg"]:not([data-nav-hidden]) .x-shell-top { box-sizing: content-box; padding-block-start: var(--x-space-2); }
 }
 
 /* Top bar: one surface with the page (owner's notes), so the bar itself stays clear; its icon buttons sit on ONE
