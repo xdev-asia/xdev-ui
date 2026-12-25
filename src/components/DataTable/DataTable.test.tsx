@@ -118,6 +118,18 @@ describe("DataTable", () => {
     expect(html.match(/data-label="Actions"/g)).toHaveLength(2);
     expect(html.match(/data-label=/g)).toHaveLength(6);
   });
+  it("stack names a sortable column on the header cell, because its button is hidden while the rows are stacked", () => {
+    const cols: DataTableColumn<Row>[] = [
+      ...columns,
+      { key: "joined", header: <b>J</b>, label: "Joined", cell: () => "x", sortable: true },
+      { key: "at", header: <b>At</b>, cell: () => "y", sortable: true },
+    ];
+    const names = (stack: boolean) =>
+      findAll(DataTable({ ...base, columns: cols, stack }), (e) => e.type === "th").map((e) => e.props["aria-label"]);
+    // Without a text to use, the cell keeps the name its content gives it.
+    expect(names(true)).toEqual(["Name", undefined, "Joined", undefined]);
+    expect(names(false)).toEqual([undefined, undefined, undefined, undefined]);
+  });
   describe("stack sort select", () => {
     it("replaces the sort headers in stack mode with a select of every sortable column and direction", () => {
       const html = renderToStaticMarkup(<DataTable {...base} stack sort={{ key: "name", dir: "desc" }} onSortChange={() => {}} />);

@@ -88,6 +88,8 @@
     clip-path: inset(50%);
     white-space: nowrap;
   }
+  /* Clipped is still in the tab order: the focus went to buttons nobody sees. "Sort by" sorts here. */
+  .x-table-wrap[data-stack] thead th:not(.x-table-check) :is(a, button, input, select, textarea, [tabindex]) { visibility: hidden; }
   .x-table-wrap[data-stack] thead th.x-table-check { flex: 1; padding: var(--x-space-2) var(--x-space-3); }
   .x-table-wrap[data-stack] tbody tr { position: relative; padding: var(--x-space-2) var(--x-space-3); border-bottom: 1px solid var(--line); }
   .x-table-wrap[data-stack] tbody tr:last-child { border-bottom: 0; }

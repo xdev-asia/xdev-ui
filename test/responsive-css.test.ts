@@ -75,6 +75,14 @@ describe("responsive.css", () => {
     expect(label).toContain("width: var(--x-stack-label);");
     expect(label).toContain("margin-inline: calc(-1 * (var(--x-stack-label) + var(--x-space-3))) var(--x-space-3);");
   });
+  it("takes what a stacked table clips out of the tab order: the focus never goes where nobody sees it", () => {
+    const stack = css.slice(css.indexOf("@container (max-width: 480px)"), css.indexOf("@media"));
+    // The header cells are only clipped, so that a screen reader still finds the columns; a clipped button takes Tab.
+    const rule = /\.x-table-wrap\[data-stack\] thead th:not\(\.x-table-check\) :is\(([^)]*)\) \{ visibility: hidden; \}/.exec(stack);
+    expect(rule).not.toBeNull();
+    // The sort buttons, the column resizers ([tabindex]) and whatever else an app puts in a header.
+    for (const s of ["a", "button", "input", "select", "textarea", "[tabindex]"]) expect(rule![1]!.split(", ")).toContain(s);
+  });
   it("DataTable stack mode is a container query on [data-stack]", () => {
     expect(css).toMatch(/@container \(max-width: 480px\) \{\s*\.x-table-wrap\[data-stack\]/);
     expect(css).toContain("content: attr(data-label)");
