@@ -41,6 +41,13 @@ describe("AppShell on the glass material", () => {
     // Padding, not a margin: a bar with its own surface still reaches the top of the window.
     expect(body(media("min-width: 48rem"), /\.x-shell:not\(\[data-nav-hidden\], \[data-drawer="lg"\]\) \.x-shell-top/)).toMatch(drop);
     expect(body(media("min-width: 64rem"), /\.x-shell\[data-drawer="lg"\]:not\(\[data-nav-hidden\]\) \.x-shell-top/)).toMatch(drop);
-    expect(body(everyWidth, /\.x-shell-top/)).toBe("");
+    expect(body(everyWidth, /\.x-shell-top/)).not.toMatch(drop);
+  });
+  it("fits the capsule in a bar without a title: 38px high, it cut a 46px one, and a 54px one on touch", () => {
+    // The bar grows with its contents; the capsule is as high as the bar, with no padding of its own above and below.
+    expect(body(everyWidth, /\.x-shell:not\(\[data-titled\]\) \.x-shell-top$/)).toMatch(/height: auto; min-height: var\(--h-header\);/);
+    const capsule = body(everyWidth, /\.x-shell:not\(\[data-titled\]\) \.x-shell-actions$/);
+    expect(capsule).toContain("align-self: stretch;");
+    expect(capsule).toContain("padding-block: 0;");
   });
 });

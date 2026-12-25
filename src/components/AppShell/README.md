@@ -3,7 +3,7 @@
 Page frame for a generic app or an admin console: a sidebar for navigation, a top bar and the main area, with a drawer on narrow screens.
 
 ## Anatomy
-`div.x-shell` > `a.x-skip-link`, `aside.x-shell-side` (`.x-shell-brand`, `.x-shell-nav`, `.x-shell-side-foot`), `.x-shell-col` > `header.x-shell-top` (`button.x-shell-menu`, optional `.x-shell-heading`, `.x-shell-crumbs`, `.x-shell-actions`) + `main.x-shell-main`, `div.x-shell-bottom` (the `bottomNav` slot, below `main`), optional `button.x-shell-backdrop` and `.x-shell-toasts`. The sidebar is `--w-side` wide and the top bar `--h-header` high.
+`div.x-shell` > `a.x-skip-link`, `aside.x-shell-side` (`.x-shell-brand`, `.x-shell-nav`, `.x-shell-side-foot`), `.x-shell-col` > `header.x-shell-top` (`button.x-shell-menu`, optional `.x-shell-heading`, `.x-shell-crumbs`, `.x-shell-actions`) + `main.x-shell-main`, `div.x-shell-bottom` (the `bottomNav` slot, below `main`), optional `button.x-shell-backdrop` and `.x-shell-toasts`. The sidebar is `--w-side` wide and the top bar `--h-header` high. On `data-material="glass"` a bar without a `title` grows with a taller control, such as a 44px button on a touch screen.
 
 ## Rules
 - Navigation is `NavList` (with `icon`) in `nav`. `ActivityBar` belongs to the workspace app, not to a generic app; a `TabStrip` is only for the pages or functions open in this session, above the page inside `children`.

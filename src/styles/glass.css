@@ -92,6 +92,10 @@
   border-radius: 999px;
   box-shadow: inset 0 1px 0 var(--x-glass-highlight);
 }
+/* A bar without a title is one control high, with no room for a padded capsule in it: the window cut its top edge and the
+ * page began over its bottom one. The capsule takes the height of the bar, and the bar grows with a taller control. */
+[data-material="glass"] .x-shell:not([data-titled]) .x-shell-top { height: auto; min-height: var(--h-header); }
+[data-material="glass"] .x-shell:not([data-titled]) .x-shell-actions { align-self: stretch; padding-block: 0; }
 [data-material="glass"] .x-shell-actions .ws-icon-btn { border-color: transparent; background: transparent; }
 /* Search in that capsule (PaletteTrigger): HIG toolbars give the search field the same capsule shape as the controls
  * around it. It sits INSIDE a glass group, so it takes a fill (--bg-2), not glass and not a stroke ("no glass on glass";
