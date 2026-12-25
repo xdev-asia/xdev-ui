@@ -62,6 +62,19 @@ describe("responsive.css", () => {
     expect(stack).toMatch(/\.x-table-wrap\[data-stack\] tbody td :has\(> :is\(\.btn, [^{]*\) \{ flex-wrap: wrap; \}/);
     expect(stack).toMatch(/\.x-table-wrap\[data-stack\] tbody td :is\(\.badge, \.ws-tag\) \{ white-space: normal; \}/);
   });
+  it("keeps every part of a stacked cell in the value column, not only the first", () => {
+    const stack = css.slice(css.indexOf("@container (max-width: 480px)"), css.indexOf("@media"));
+    const cell = /\.x-table-wrap\[data-stack\] tbody td\[data-label\] \{([^}]*)\}/.exec(stack)?.[1] ?? "";
+    const label = /\.x-table-wrap\[data-stack\] tbody td\[data-label\]::before \{([^}]*)\}/.exec(stack)?.[1] ?? "";
+    // In a grid each part of the cell is an item of its own: the second one, or the text after an icon, went under the label.
+    expect(cell).not.toMatch(/display: (?:inline-)?(?:grid|flex)/);
+    // The label hangs in the padding: taller than the value, it still holds the cell open (flow-root).
+    expect(cell).toContain("display: flow-root;");
+    expect(cell).toContain("padding-inline-start: calc(var(--x-stack-label) + var(--x-space-3));");
+    expect(label).toContain("float: inline-start;");
+    expect(label).toContain("width: var(--x-stack-label);");
+    expect(label).toContain("margin-inline: calc(-1 * (var(--x-stack-label) + var(--x-space-3))) var(--x-space-3);");
+  });
   it("DataTable stack mode is a container query on [data-stack]", () => {
     expect(css).toMatch(/@container \(max-width: 480px\) \{\s*\.x-table-wrap\[data-stack\]/);
     expect(css).toContain("content: attr(data-label)");

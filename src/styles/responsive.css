@@ -97,9 +97,21 @@
   .x-table-wrap[data-stack] tbody td > * { max-width: 100%; }
   .x-table-wrap[data-stack] tbody td :has(> :is(.btn, .btn-secondary, .btn-danger, .btn-ghost, .badge, .ws-tag)) { flex-wrap: wrap; }
   .x-table-wrap[data-stack] tbody td :is(.badge, .ws-tag) { white-space: normal; }
-  /* justify-items: start keeps a Tag, Button or Badge at its own width instead of stretching across the value column. */
-  .x-table-wrap[data-stack] tbody td[data-label] { display: grid; grid-template-columns: minmax(6rem, 35%) minmax(0, 1fr); justify-items: start; gap: var(--x-space-3); }
-  .x-table-wrap[data-stack] tbody td[data-label]::before { content: attr(data-label); font: var(--type-label); color: var(--text-2); }
+  /* The value keeps the flow it has in the table, in a column beside its label: 35% of the card. The label hangs in the
+     padding of the cell and takes no room in a line, so an icon with text after it, or two lines, stay together. */
+  .x-table-wrap[data-stack] tbody td[data-label] {
+    --x-stack-label: max(6rem, calc((100cqi - 2 * var(--x-space-3)) * 0.35));
+    display: flow-root;
+    padding-inline-start: calc(var(--x-stack-label) + var(--x-space-3));
+  }
+  .x-table-wrap[data-stack] tbody td[data-label]::before {
+    content: attr(data-label);
+    float: inline-start;
+    width: var(--x-stack-label);
+    margin-inline: calc(-1 * (var(--x-stack-label) + var(--x-space-3))) var(--x-space-3);
+    font: var(--type-label);
+    color: var(--text-2);
+  }
   .x-table-wrap[data-stack] tbody td[data-width="min"] { width: auto; }
   .x-table-wrap[data-stack] :is(.x-table-check, [data-sticky]) { position: static; background: transparent; box-shadow: none; }
   .x-table-wrap[data-stack] tbody tr:hover > :is(.x-table-check, [data-sticky]) { background: transparent; }
