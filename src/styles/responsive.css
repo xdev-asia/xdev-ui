@@ -188,7 +188,6 @@ body:has(.x-drawer-root[data-modal] > .x-drawer[data-side="bottom"]) :is(.x-toas
   .x-field-control { height: auto; min-height: 44px; }
   .ws-field .x-field-control input { min-height: 0; }
   .lang-select[data-size="sm"] { height: auto; min-height: 44px; }
-  .btn { box-sizing: border-box; }
   /* Seven 40px day cells still fit a 320px window inside the popover. */
   .x-calendar-day { min-width: 40px; min-height: 40px; }
   .ws-tick, .term-radios:not([data-variant="card"]) .term-radio { align-items: center; }

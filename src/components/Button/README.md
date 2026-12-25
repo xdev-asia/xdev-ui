@@ -11,7 +11,7 @@ Text button for the one or two decisive actions in a dialog, banner or toolbar.
 | `ghost` | `.btn-ghost` | low-weight actions in toolbars and table rows: no border until hover |
 | `link` | `.btn-link` | an action that reads as inline text: accent colour, underlined |
 
-`size="sm"` (`data-size="sm"`) is the compact size for tables and toolbars; `md` is the default.
+`size="sm"` (`data-size="sm"`) is the compact size for tables and toolbars; `md` is the default. Every variant with a box is 32px high, 26px when small, so a primary lines up with the button beside it.
 
 `href` renders an `<a>` with the same classes (pass any anchor prop: `target`, `rel`, `download`). A disabled link drops
 `href`, sets `aria-disabled="true"` and ignores clicks. For client-side routing wrap the router's link instead

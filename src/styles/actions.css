@@ -4,11 +4,13 @@
   align-items: center;
   justify-content: center;
   gap: var(--x-space-2);
+  box-sizing: border-box;
+  min-height: 32px;
   background: var(--x-color-accent);
   color: var(--x-color-on-accent);
   border: 0;
   border-radius: var(--x-radius-md);
-  padding: var(--x-space-2) var(--x-space-4);
+  padding: 0 var(--x-space-4);
   font: inherit;
   font-weight: 600;
   font-size: 13px;
@@ -81,8 +83,8 @@
   cursor: pointer;
 }
 a.btn, a.btn-secondary, a.btn-danger, a.btn-ghost { text-decoration: none; }
-.btn[data-size="sm"] { padding: var(--x-space-1) var(--x-space-3); font-size: 12px; }
-:where(.btn-secondary, .btn-danger, .btn-ghost)[data-size="sm"] { min-height: 26px; padding: 0 var(--x-space-2); font-size: 12px; }
+:where(.btn, .btn-secondary, .btn-danger, .btn-ghost)[data-size="sm"] { min-height: 26px; padding: 0 var(--x-space-2); font-size: 12px; }
+.btn[data-size="sm"] { padding-inline: var(--x-space-3); }
 .btn-link[data-size="sm"] { font-size: 12px; }
 :is(.btn, .btn-secondary, .btn-danger, .btn-ghost, .btn-link):is(:disabled, [aria-disabled="true"]) { opacity: 0.6; cursor: default; }
 .btn svg, .btn-secondary svg, .btn-danger svg, .btn-ghost svg, .btn-link svg { width: 16px; height: 16px; }

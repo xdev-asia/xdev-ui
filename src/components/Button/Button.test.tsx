@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { Button, type ButtonRouterLinkProps } from "./Button";
@@ -13,6 +14,19 @@ describe("Button", () => {
   });
   it("secondary variant uses btn-secondary", () => {
     expect(renderToStaticMarkup(<Button variant="secondary">Go</Button>)).toContain("btn-secondary");
+  });
+  it("gives primary the height of the other variants, whatever line height it inherits", () => {
+    const css = readFileSync(new URL("../../styles/actions.css", import.meta.url), "utf8");
+    // Vertical padding around an inherited line made it 36.8px in an AppShell and 31px outside one, beside 32px.
+    for (const v of ["btn", "btn-secondary", "btn-danger", "btn-ghost"]) {
+      const rule = new RegExp(String.raw`^\.${v} \{([^}]*)\}`, "m").exec(css)?.[1];
+      expect(rule, v).toMatch(/box-sizing: border-box;/);
+      expect(rule, v).toMatch(/min-height: 32px;/);
+      expect(rule, v).toMatch(/padding: 0 var\(/);
+    }
+    // :where keeps the small size as weak as `.btn`, so the 44px of touch screens (responsive.css) still wins.
+    expect(css).toMatch(/^:where\(\.btn, \.btn-secondary, \.btn-danger, \.btn-ghost\)\[data-size="sm"\] \{ min-height: 26px;/m);
+    expect(css).not.toMatch(/\.btn\[data-size="sm"\] \{[^}]*min-height/);
   });
   it("allows type=submit and renders the icon", () => {
     const html = renderToStaticMarkup(
