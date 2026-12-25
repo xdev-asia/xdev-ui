@@ -45,6 +45,16 @@ describe("accessibility CSS", () => {
     expect(near).not.toBeNull();
     for (const s of [".agent-switch + .agent-switch::before", ".x-switch-row + .x-switch-row > .agent-switch::before", "li:has(> .x-switch-row) + li > .x-switch-row > .agent-switch::before"]) expect(near![1]).toContain(s);
   });
+  it("lets a tap anywhere in a sortable header cell sort on touch screens, 44px down from the top of the table", () => {
+    const touch = media(responsive, "@media (pointer: coarse) {");
+    // The table cuts what sticks out above it, so an area centred on the 14px button got 37px. This one starts at the
+    // top of the cell, which is what it is placed in. No specificity there: a pinned column stays `sticky`.
+    expect(touch).toContain(":where(.x-table thead th) { position: relative; }");
+    expect(touch).toContain(".x-table-sort { position: static; }");
+    expect(touch).toContain(".x-table-sort::before { inset: 0 0 auto; width: auto; height: max(100%, 44px); transform: none; }");
+    // A filter field, or a row that opens on a tap, starts right under the header and keeps its own taps.
+    expect(touch).toContain(".x-table thead:has(.x-table-filters, + tbody > tr[data-clickable]) .x-table-sort::before { height: 100%; }");
+  });
   it("wraps a long AppShell title to two lines below md instead of an ellipsis", () => {
     const md = media(responsive, "@media (max-width: 767.98px)");
     expect(md).toMatch(/\.x-shell-title-text \{[^}]*white-space: normal;[^}]*-webkit-line-clamp: 2;/);

@@ -222,4 +222,10 @@ body:has(.x-drawer-root[data-modal] > .x-drawer[data-side="bottom"]) :is(.x-toas
   .agent-switch + .agent-switch::before,
   .x-switch-row + .x-switch-row > .agent-switch::before,
   li:has(> .x-switch-row) + li > .x-switch-row > .agent-switch::before { top: calc(50% - var(--x-space-3)); height: calc(var(--x-space-3) + 22px); transform: translateX(-50%); }
+  /* DataTable sort button: its whole header cell, 44px down from the top. The table cuts what sticks out above it. */
+  :where(.x-table thead th) { position: relative; }
+  .x-table-sort { position: static; }
+  .x-table-sort::before { inset: 0 0 auto; width: auto; height: max(100%, 44px); transform: none; }
+  /* A filter field, or a row that opens on a tap, starts right under the header and keeps its own taps. */
+  .x-table thead:has(.x-table-filters, + tbody > tr[data-clickable]) .x-table-sort::before { height: 100%; }
 }
