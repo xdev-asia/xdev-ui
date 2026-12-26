@@ -255,6 +255,69 @@
   .x-shell-side { transition: none; }
 }
 
+/* frame="sheet": the page is one raised sheet and the sidebar lies on the ground around it, while the sidebar can stand
+   beside the page; under a drawer a phone has no room for a margin, so the sheet is the whole window. --bg-0 is the page's
+   surface: pointing it at the sheet takes the top bar and sticky cells along. The two blocks differ in width only. */
+.x-shell[data-frame="sheet"] > .x-shell-col { --bg-0: var(--sheet); background: var(--bg-0); }
+@media (min-width: 48rem) /* --x-bp-md */ {
+  .x-shell[data-frame="sheet"]:not([data-drawer="lg"]):not([data-chrome-hidden]) { background: color-mix(in oklab, var(--accent) 10%, var(--bg-0)); }
+  .x-shell[data-frame="sheet"]:not([data-drawer="lg"]):not([data-chrome-hidden]) > .x-shell-side:not([data-theme]) {
+    margin: 0;
+    padding-block-start: var(--x-space-2);
+    border: 0;
+    border-radius: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+  .x-shell[data-frame="sheet"]:not([data-drawer="lg"]):not([data-chrome-hidden]) > .x-shell-side:not([data-theme]) :is(.x-shell-brand, .x-shell-side-foot) { border-color: transparent; }
+  .x-shell[data-frame="sheet"]:not([data-drawer="lg"]):not([data-chrome-hidden]) > .x-shell-side:not([data-theme]) .settings-nav { background: none; }
+  .x-shell[data-frame="sheet"]:not([data-drawer="lg"]):not([data-chrome-hidden]) > .x-shell-side:not([data-theme]) :is(.settings-nav-item, .settings-nav-title) { color: var(--text-1); }
+  .x-shell[data-frame="sheet"]:not([data-drawer="lg"]):not([data-chrome-hidden]) > .x-shell-side:not([data-theme]) .settings-nav-item[aria-current="page"] { border-color: var(--line); background: var(--sheet); }
+  .x-shell[data-frame="sheet"]:not([data-drawer="lg"]):not([data-chrome-hidden]) > .x-shell-side:not([data-theme]) .settings-nav-item[aria-current="page"] .settings-nav-icon { color: var(--accent); }
+  .x-shell[data-frame="sheet"]:not([data-drawer="lg"]):not([data-chrome-hidden]) > .x-shell-col {
+    margin: var(--x-space-2) var(--x-space-2) var(--x-space-2) 0;
+    border: 1px solid var(--line);
+    border-radius: var(--x-space-4);
+    box-shadow: 0 12px 32px -16px color-mix(in srgb, var(--accent) 40%, transparent);
+    overflow: clip;
+  }
+  .x-shell[data-frame="sheet"]:not([data-drawer="lg"]):not([data-chrome-hidden])[data-nav-hidden] > .x-shell-col { margin-inline-start: var(--x-space-2); }
+  /* Air above the title: it stood against the round edge. On glass the sheet is solid, so the bar needs no capsule. */
+  .x-shell[data-frame="sheet"]:not([data-drawer="lg"]):not([data-chrome-hidden]) > .x-shell-col > .x-shell-top { box-sizing: content-box; padding-block-start: var(--x-space-2); }
+  .x-shell[data-frame="sheet"]:not([data-drawer="lg"]):not([data-chrome-hidden]) > .x-shell-col > .x-shell-top > .x-shell-actions { padding: 0; border: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+}
+@media (min-width: 64rem) /* --x-bp-lg */ {
+  .x-shell[data-frame="sheet"][data-drawer="lg"]:not([data-chrome-hidden]) { background: color-mix(in oklab, var(--accent) 10%, var(--bg-0)); }
+  .x-shell[data-frame="sheet"][data-drawer="lg"]:not([data-chrome-hidden]) > .x-shell-side:not([data-theme]) {
+    margin: 0;
+    padding-block-start: var(--x-space-2);
+    border: 0;
+    border-radius: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+  .x-shell[data-frame="sheet"][data-drawer="lg"]:not([data-chrome-hidden]) > .x-shell-side:not([data-theme]) :is(.x-shell-brand, .x-shell-side-foot) { border-color: transparent; }
+  .x-shell[data-frame="sheet"][data-drawer="lg"]:not([data-chrome-hidden]) > .x-shell-side:not([data-theme]) .settings-nav { background: none; }
+  .x-shell[data-frame="sheet"][data-drawer="lg"]:not([data-chrome-hidden]) > .x-shell-side:not([data-theme]) :is(.settings-nav-item, .settings-nav-title) { color: var(--text-1); }
+  .x-shell[data-frame="sheet"][data-drawer="lg"]:not([data-chrome-hidden]) > .x-shell-side:not([data-theme]) .settings-nav-item[aria-current="page"] { border-color: var(--line); background: var(--sheet); }
+  .x-shell[data-frame="sheet"][data-drawer="lg"]:not([data-chrome-hidden]) > .x-shell-side:not([data-theme]) .settings-nav-item[aria-current="page"] .settings-nav-icon { color: var(--accent); }
+  .x-shell[data-frame="sheet"][data-drawer="lg"]:not([data-chrome-hidden]) > .x-shell-col {
+    margin: var(--x-space-2) var(--x-space-2) var(--x-space-2) 0;
+    border: 1px solid var(--line);
+    border-radius: var(--x-space-4);
+    box-shadow: 0 12px 32px -16px color-mix(in srgb, var(--accent) 40%, transparent);
+    overflow: clip;
+  }
+  .x-shell[data-frame="sheet"][data-drawer="lg"]:not([data-chrome-hidden])[data-nav-hidden] > .x-shell-col { margin-inline-start: var(--x-space-2); }
+  /* Air above the title: it stood against the round edge. On glass the sheet is solid, so the bar needs no capsule. */
+  .x-shell[data-frame="sheet"][data-drawer="lg"]:not([data-chrome-hidden]) > .x-shell-col > .x-shell-top { box-sizing: content-box; padding-block-start: var(--x-space-2); }
+  .x-shell[data-frame="sheet"][data-drawer="lg"]:not([data-chrome-hidden]) > .x-shell-col > .x-shell-top > .x-shell-actions { padding: 0; border: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+}
+
 /* PageHeader (.x-page-header) */
 .x-page-header { margin: 0 0 var(--x-space-6); container-type: inline-size; }
 .x-page-crumb { margin: 0 0 var(--x-space-2); }
@@ -358,7 +421,7 @@ fieldset.x-form-section-fields { min-width: 0; margin: 0; padding: 0; border: 0;
 .x-form-section-head-actions { display: flex; flex-wrap: wrap; gap: var(--x-space-2); margin-top: var(--x-space-3); }
 /* layout="aside": the section is only the query container; the fields box carries the frame and is the container for
    `columns`, so two columns follow the width of the fields, not of the whole row. */
-.x-form-section[data-layout="aside"] { padding: 0; border: 0; border-radius: 0; background: none; }
+.x-form-section[data-layout="aside"] { max-inline-size: var(--x-container-lg); padding: 0; border: 0; border-radius: 0; background: none; }
 .x-form-section[data-layout="aside"] + .x-form-section[data-layout="aside"] { margin-top: var(--x-space-6); }
 .x-form-section-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--x-space-3); }
 .x-form-section[data-layout="aside"] .x-form-section-head { margin: 0; }
@@ -370,6 +433,14 @@ fieldset.x-form-section-fields { min-width: 0; margin: 0; padding: 0; border: 0;
   /* Sticky so a tall fields box (a form plus its table) keeps its heading in view. */
   .x-form-section[data-layout="aside"] .x-form-section-head { position: sticky; top: var(--x-space-4); align-self: start; padding-top: var(--x-space-2); }
 }
+
+/* layout="plain": the heading and the rows lie on the page; the rows' own hairlines divide them. */
+.x-form-section[data-layout="plain"] { padding: 0; border: 0; border-radius: 0; background: none; }
+.x-form-section[data-layout="plain"] + .x-form-section { margin-top: var(--x-space-8); }
+.x-form-section[data-layout="plain"] > .x-form-section-head { margin-bottom: var(--x-space-2); }
+.x-form-section[data-layout="plain"] > .x-form-section-head > .x-form-section-title { font: var(--type-heading); }
+.x-form-section[data-layout="plain"] .settings-item { padding-inline: 0; }
+.x-form-section[data-layout="plain"] > .x-form-section-fields:has(> .settings-item) { gap: 0; }
 
 /* Board (.x-board), BoardColumn (.x-board-col), BoardCard (.x-board-card) */
 .x-board { display: flex; align-items: stretch; gap: var(--x-space-3); min-width: 0; max-width: 100%; height: 100%; overflow-x: auto; padding-bottom: var(--x-space-2); }
@@ -603,6 +674,43 @@ fieldset.x-form-section-fields { min-width: 0; margin: 0; padding: 0; border: 0;
 .x-launch-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: var(--x-space-3); }
 .x-launch-chips { display: flex; flex-wrap: wrap; gap: var(--x-space-2); }
 .x-launch-foot { display: flex; justify-content: flex-end; }
+/* SettingsLayout (.x-settings-layout): settings in a column people can read, an example of their effect beside them. */
+.x-settings-layout { container-type: inline-size; min-height: 100%; display: grid; }
+.x-settings-layout-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--x-space-8); min-width: 0; }
+.x-settings-layout-main { max-inline-size: 51.25rem; min-width: 0; }
+.x-settings-layout .settings-item { padding-block: var(--x-space-4); }
+.x-settings-layout .settings-label { font-size: 15px; font-weight: 600; }
+.x-settings-layout .settings-hint { max-inline-size: 60ch; font-size: 13px; }
+.x-settings-layout-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--x-space-4);
+  min-width: 0;
+  margin: 0;
+  padding: var(--x-space-4) 0 0 var(--x-space-6);
+  border-radius: var(--x-space-4);
+  background: linear-gradient(200deg in oklab, var(--accent), color-mix(in oklab, var(--accent) 65%, black));
+  color: var(--x-color-on-accent);
+  overflow: clip;
+}
+.x-settings-layout-caption { padding-inline-end: var(--x-space-6); font: var(--type-body); font-weight: 600; }
+.x-settings-layout-sample { flex: 1; padding: var(--x-space-6); border-start-start-radius: var(--x-space-3); background: var(--sheet); color: var(--text-1); }
+/* Straight in the shell's main, the example runs off the page at the end and at the bottom. */
+.x-shell-main > .x-settings-layout > .x-settings-layout-grid > .x-settings-layout-preview {
+  margin-inline-end: calc(-1 * var(--x-shell-pad, var(--x-space-6)));
+  margin-block-end: calc(-1 * var(--x-shell-pad, var(--x-space-6)));
+  border-radius: var(--x-space-4) 0 0 0;
+}
+@media (max-width: 767.98px) /* below --x-bp-md */ {
+  .x-shell-main > .x-settings-layout > .x-settings-layout-grid > .x-settings-layout-preview {
+    margin-inline-end: calc(-1 * var(--x-shell-pad, var(--x-space-4)));
+    margin-block-end: calc(-1 * var(--x-shell-pad, var(--x-space-4)));
+  }
+}
+@container (min-width: 60rem) {
+  .x-settings-layout[data-preview] > .x-settings-layout-grid { grid-template-columns: minmax(0, 51.25rem) minmax(24rem, 1fr); }
+}
+
 /* SettingsShell (.x-settings-shell) */
 .x-settings-shell { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 0; height: 100%; }
 .x-settings-shell-side { display: flex; flex-direction: column; gap: var(--x-space-3); min-height: 0; padding: var(--x-space-3); overflow-y: auto; border-right: 1px solid var(--line); background: var(--bg-1); }

@@ -91,6 +91,12 @@ export const previews: Record<string, { style: React.CSSProperties; render: (X: 
     style: {"padding": "16px", "maxWidth": "420px"},
     render: (X, h) => h(X.ReviewComment, { file: "src/session.ts", line: 42, author: "Maya Chen", time: "2h ago", body: "This retry never gives up. Cap it.", suggestion: "for (let i = 0; i < MAX_RETRIES; i++) {", onResolve: function () {} }),
   },
+  "SettingsLayout": {
+    style: {"padding": "16px", "maxWidth": "720px"},
+    render: (X, h) => h(X.SettingsLayout, { previewLabel: "Example: asks before it invites someone", preview: "That changes the workspace, so please confirm." },
+      h(X.FormSection, { layout: "plain", title: "Assistant" },
+        h(X.SettingRow, { controlId: "sl-on", label: "Turn on the assistant", description: "Shows its button in the top bar.", control: h(X.Switch, { id: "sl-on", "aria-describedby": "sl-on-hint", defaultChecked: true }) }))),
+  },
   "SettingsShell": {
     style: {"padding": "16px", "height": "320px", "maxWidth": "720px"},
     render: (X, h) => h(X.SettingsShell, {

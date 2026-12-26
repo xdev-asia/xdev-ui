@@ -16,6 +16,8 @@ Titled group of fields on a page, with an optional description and end-aligned S
 - Put the primary `Button` last in `actions`, after the secondary Cancel. Disable Save until the form has changes; do not hide it.
 - Validate on submit, then on change for fields already marked invalid. Per-field errors go in the field's `error` prop; a failure of the whole save goes in a `Banner` above the section.
 - Success is a `Toast` in past tense ("Profile saved.").
+- `layout="plain"` has no box: the heading and the rows sit on the page and hairlines divide the rows. Use it for `SettingRow`s in a `SettingsLayout`.
+- `layout="aside"` is at most 1024px wide (`--x-container-lg`), so on a wide window a control stays near its label.
 - Settings pages and other long pages of short sections use `layout="aside"`: the heading and description take a narrow left column, so fields are not stretched across the whole row and a one-button section does not take a full-width box. Keep one layout per page. A wide table or list stays in a full-width `Card`, not in an aside section.
 - `headActions` is for buttons that act on the whole section ("Add IdP", "Open allow list"); Save and Cancel stay in `actions`.
 

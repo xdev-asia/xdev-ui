@@ -29,6 +29,11 @@ describe("AppShell", () => {
     expect(html).toContain("Acme");
     expect(html).toContain("Foot");
   });
+  it("draws the page as a sheet on a tinted ground only when asked", () => {
+    expect(renderToStaticMarkup(<AppShell {...base} />)).not.toContain("data-frame");
+    expect(renderToStaticMarkup(<AppShell {...base} frame="flush" />)).not.toContain("data-frame");
+    expect(renderToStaticMarkup(<AppShell {...base} frame="sheet" />)).toContain('data-frame="sheet"');
+  });
   it("uses mainId for the skip target", () => {
     const html = renderToStaticMarkup(<AppShell {...base} mainId="page" />);
     expect(html).toContain('href="#page"');
