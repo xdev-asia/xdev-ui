@@ -67,7 +67,7 @@ for (const d of t.density ?? []) css += `[data-density="${d.id}"] {\n${d.tokens.
 // material's own tokens. Selectors and order mirror the grounds, emitted after them so a material wins over a ground.
 // The same selectors come back opaque under prefers-reduced-transparency and where backdrop-filter is missing: a
 // translucent menu over text with no blur behind it is unreadable, so those users get the flat look. So do users
-// who ask for more contrast.
+// who ask for more contrast, and forced colours: the browser swaps the colour of a background but keeps its alpha.
 const baseTok = Object.fromEntries(t.color.tokens.map((x) => [x.name, x.value]));
 const literal = (name, id, depth = 0) => {
   const v = baseTok[name];
@@ -111,6 +111,7 @@ for (const m of t.color.materials ?? []) {
   css += `@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {\n${indent(block(solid))}}\n`;
   // Increase Contrast (HIG): solid surfaces with a contrasting edge; the edge comes from contrastMore below.
   css += `@media (prefers-contrast: more) {\n${indent(block(solid))}}\n`;
+  css += `@media (forced-colors: active) {\n${indent(block(solid))}}\n`;
 }
 
 // prefers-contrast: more strengthens hairlines and secondary text. Values reference tokens only; :root[data-theme] outranks the theme blocks above.

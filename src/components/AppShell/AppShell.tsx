@@ -80,12 +80,9 @@ export function AppShell({ brand, nav, navFooter, title, crumbs, drawerBelow = "
   // Sidebar width when the fold button was pressed; only a press animates, not the state restored on load.
   const foldFrom = useRef<number | null>(null);
   useEffect(() => {
-    // The drawer only exists below 768px, where the menu button is shown.
-    if (!navOpen || !isShown(menuRef.current)) return;
     const menu = menuRef.current;
+    if (!navOpen || !menu) return;
     const col = colRef.current as (HTMLDivElement & { inert: boolean }) | null;
-    if (col) col.inert = true;
-    focusFirst(sideRef.current);
     const onKey = (e: globalThis.KeyboardEvent): void => {
       if (e.key === "Escape") {
         close.current?.(false);
@@ -98,10 +95,38 @@ export function AppShell({ brand, nav, navFooter, title, crumbs, drawerBelow = "
         }
       }
     };
-    document.addEventListener("keydown", onKey);
-    return () => {
+    // `navOpen` can be true while the sidebar stands beside the page: the window was widened, or the app set it there.
+    // Only a drawer covers the page and holds the focus, and it is a drawer exactly while the menu button is shown.
+    let drawer = false;
+    const release = (): void => {
+      drawer = false;
       document.removeEventListener("keydown", onKey);
       if (col) col.inert = false;
+    };
+    const sync = (): void => {
+      if (isShown(menu) === drawer) return;
+      if (drawer) {
+        // The sidebar stays, and so does focus in it. The backdrop goes, and focus on it would fall to the body.
+        const at = document.activeElement;
+        if (!at || at === document.body || at === backdropRef.current) focusFirst(sideRef.current);
+        release();
+      } else {
+        drawer = true;
+        if (!sideRef.current?.contains(document.activeElement)) focusFirst(sideRef.current);
+        if (col) col.inert = true;
+        document.addEventListener("keydown", onKey);
+      }
+    };
+    sync();
+    // Fires when the button appears or goes, whatever the reason: a turned tablet, a resized window, `chromeHidden`.
+    // The column too: a button that goes before the first frame has no size to report, and would be missed.
+    const seen = typeof ResizeObserver === "function" ? new ResizeObserver(sync) : null;
+    seen?.observe(menu);
+    if (col) seen?.observe(col);
+    return () => {
+      seen?.disconnect();
+      if (!drawer) return;
+      release();
       restoreFocus(menu);
     };
   }, [navOpen]);

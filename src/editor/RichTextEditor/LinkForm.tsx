@@ -1,6 +1,7 @@
 import type { Editor } from "@tiptap/core";
 import { useEffect, useId, useRef, useState, type JSX } from "react";
 import { Button } from "../../components/Button/Button";
+import { DialogActions } from "../../components/Dialog/DialogActions";
 import { isSafeUrl } from "./extensions";
 import type { RichTextEditorLabels } from "./labels";
 
@@ -81,14 +82,14 @@ export function LinkForm({ editor, labels, onDone }: LinkFormProps): JSX.Element
           </small>
         ) : null}
       </label>
-      <div className="dialog-actions">
+      <DialogActions>
         {inLink ? (
           <Button variant="secondary" onClick={remove}>
             {labels.linkRemove}
           </Button>
         ) : null}
         <Button variant="primary" type="submit">{labels.linkApply}</Button>
-      </div>
+      </DialogActions>
     </form>
   );
 }

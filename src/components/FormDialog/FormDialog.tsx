@@ -2,6 +2,7 @@ import { useId, useRef, type FormEvent, type JSX, type ReactNode, type RefObject
 import { useModal } from "../../internal/modal";
 import { usePortal } from "../../internal/portal";
 import { Button } from "../Button/Button";
+import { DialogActions } from "../Dialog/DialogActions";
 
 export interface FormDialogLabels {
   submit: string;
@@ -88,19 +89,14 @@ export function FormDialog({ title, description, children, onSubmit, formId, onC
             {error}
           </p>
         ) : null}
-        <div className="dialog-actions">
+        <DialogActions>
           <Button variant="secondary" onClick={cancel} disabled={busy}>
             {l.cancel}
           </Button>
-          <Button variant="primary" type="submit" form={formId} disabled={submitDisabled || busy}>
-            {busy ? (
-              <span className="x-spinner" data-size="sm" aria-hidden="true">
-                <span className="x-spinner-ring" />
-              </span>
-            ) : null}
+          <Button variant="primary" type="submit" form={formId} disabled={submitDisabled} busy={busy}>
             {busy ? l.saving : (submitLabel ?? l.submit)}
           </Button>
-        </div>
+        </DialogActions>
     </>
   );
   return inPortal(

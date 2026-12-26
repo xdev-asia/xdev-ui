@@ -1,4 +1,6 @@
-import type { JSX } from "react";
+import { useState, type JSX } from "react";
+import type { IconName } from "../../icons";
+import { swallowClick } from "../../internal/busy";
 import { cx } from "../../internal/cx";
 import { IconButton } from "../IconButton/IconButton";
 import { Select } from "../Select/Select";
@@ -40,6 +42,28 @@ export interface PaginationProps {
   className?: string;
 }
 
+/**
+ * A step button. `disabled` on the button that has the focus drops the focus to the body, and pressing "next" up to the
+ * last page does just that: while it has the focus it is `aria-disabled` instead, as a busy button is.
+ */
+function Step({ disabled, onClick, ...rest }: { icon: IconName; label: string; disabled: boolean; onClick: () => void }): JSX.Element {
+  const [focused, setFocused] = useState(false);
+  const held = disabled && focused;
+  return (
+    <IconButton
+      {...rest}
+      disabled={disabled && !held}
+      aria-disabled={held || undefined}
+      onClick={held ? swallowClick : onClick}
+      onFocus={() => setFocused(true)}
+      // Leaving the window blurs the button too, but it is still the one with the focus on coming back.
+      onBlur={(e) => {
+        if (document.activeElement !== e.currentTarget) setFocused(false);
+      }}
+    />
+  );
+}
+
 export function Pagination({ page, pageSize, total, hasNext = false, onPageChange, pageSizeOptions, onPageSizeChange, labels, className }: PaginationProps): JSX.Element {
   const l = { ...DEFAULT_LABELS, ...labels };
   const known = total != null;
@@ -60,8 +84,8 @@ export function Pagination({ page, pageSize, total, hasNext = false, onPageChang
         {known ? l.range(from, to, total) : l.page(page)}
       </span>
       <span className="x-pagination-step">
-        <IconButton icon="chevron-left" label={l.previous} disabled={page <= 1} onClick={() => onPageChange(page - 1)} />
-        <IconButton icon="chevron-right" label={l.next} disabled={known ? page >= pages : !hasNext} onClick={() => onPageChange(page + 1)} />
+        <Step icon="chevron-left" label={l.previous} disabled={page <= 1} onClick={() => onPageChange(page - 1)} />
+        <Step icon="chevron-right" label={l.next} disabled={known ? page >= pages : !hasNext} onClick={() => onPageChange(page + 1)} />
       </span>
     </nav>
   );

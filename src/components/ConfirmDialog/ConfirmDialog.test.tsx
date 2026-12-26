@@ -51,6 +51,20 @@ describe("ConfirmDialog", () => {
     expect(html).toMatch(/class="btn-danger"[^>]*>.*Delete<\/button>/);
   });
 
+  it("starts on Cancel, or on the type-to-confirm box, even when the message holds a link", () => {
+    h.live = true;
+    const auto = (props: Partial<Props>) => {
+      const { cancel, confirm, body } = render({ message: <a href="#docs">Read more</a>, ...props });
+      const field = findAll(body, (e) => e.type === Field)[0];
+      return { cancel: Boolean(cancel.props.autoFocus), confirm: Boolean(confirm.props.autoFocus), field: Boolean(field?.props.autoFocus) };
+    };
+    expect(auto({})).toEqual({ cancel: true, confirm: false, field: false });
+    expect(auto({ requireText: "Ward 4" })).toEqual({ cancel: false, confirm: false, field: true });
+    // A preview in a page takes no focus.
+    expect(auto({ modal: false })).toEqual({ cancel: false, confirm: false, field: false });
+    expect(auto({ modal: false, requireText: "Ward 4" })).toEqual({ cancel: false, confirm: false, field: false });
+  });
+
   it("renders nothing while closed", () => {
     expect(ConfirmDialog({ ...base, open: false })).toBeNull();
     expect(renderToStaticMarkup(<ConfirmDialog {...base} open={false} />)).toBe("");

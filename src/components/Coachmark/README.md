@@ -12,4 +12,5 @@ A small card that points at one part of the screen with an arrow, used for the s
 - One primary button: Next, or Done on the last step. Back shows from step 2 on, when `onBack` is given. Skip tour is always there.
 - Short copy: a title of a few words and one or two sentences of body. No images.
 - Mount it at the root of the app, not inside a transformed parent, so `position: fixed` uses the viewport.
+- On the glass material the card and its arrow are one frosted shape, drawn by `::before` behind the content; the card then has no fade-in, which would switch the blur off while it runs. Do not give the card or the arrow a background there: two translucent layers show where they overlap.
 - At 360px the card is the viewport width minus the margin, and the buttons wrap under the dots.

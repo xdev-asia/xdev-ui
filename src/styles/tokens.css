@@ -596,6 +596,43 @@
     --x-glass-radius-sheet: var(--radius-l);
   }
 }
+@media (forced-colors: active) {
+  [data-material="glass"],
+  [data-material="glass"] [data-theme="dark"] {
+    --bg-0: #0d0e11;
+    --bg-1: #15161a;
+    --bg-2: #1c1d22;
+    --bg-3: #25262c;
+    --term: #111215;
+    --side-tint: #161a26;
+    --x-color-bg: #0a0f1e;
+    --x-color-panel: #0f1629;
+    --x-color-surface: #141d33;
+    --x-color-surface-2: #1b2642;
+    --line: #2a2b31;
+    --x-glass-fill: var(--bg-2);
+    --x-glass-radius: var(--radius-l);
+    --x-glass-radius-sheet: var(--radius-l);
+  }
+  [data-theme="light"][data-material="glass"],
+  [data-theme="light"] [data-material="glass"]:not([data-theme]:not([data-theme="light"])),
+  [data-material="glass"] [data-theme="light"] {
+    --bg-0: #eceef2;
+    --bg-1: #f6f7f9;
+    --bg-2: #ffffff;
+    --bg-3: #e8eaee;
+    --term: #ffffff;
+    --side-tint: #f1f4fb;
+    --x-color-bg: #eef2f9;
+    --x-color-panel: #ffffff;
+    --x-color-surface: #ffffff;
+    --x-color-surface-2: #e9eef8;
+    --line: #dcdfe5;
+    --x-glass-fill: var(--bg-2);
+    --x-glass-radius: var(--radius-l);
+    --x-glass-radius-sheet: var(--radius-l);
+  }
+}
 @media (prefers-contrast: more) {
   :root,
   :root[data-theme] {

@@ -10,6 +10,8 @@
   }
   [data-density="compact"] .btn:not([data-size="sm"]) { padding-inline: var(--x-space-3); }
   [data-density="compact"] .ws-icon-btn:not([data-size], .x-combobox-clear, .ws-tag-remove) { width: var(--x-control-h); height: var(--x-control-h); }
+  [data-density="compact"] .x-menubutton-avatar { padding: 0; }
+  [data-density="compact"] .x-menubutton-avatar .x-avatar { --x-avatar-size: var(--x-control-h); }
   [data-density="compact"] .ws-field input:not([type="checkbox"], [type="radio"], [type="file"]) { height: var(--x-control-h); box-sizing: border-box; }
   [data-density="compact"] .x-field-control { height: var(--x-control-h); box-sizing: border-box; }
   [data-density="compact"] .ws-field .x-field-control input { height: auto; }
@@ -41,7 +43,6 @@
 [data-density="compact"] .x-form-section + .x-form-section { margin-top: var(--x-shell-pad); }
 [data-density="compact"] :is(.x-stack, .x-grid) > .x-form-section + .x-form-section { margin-top: 0; } /* the gap spaces them */
 [data-density="compact"] .x-form-section-head { margin-bottom: var(--x-form-gap); }
-[data-density="compact"] .x-form-section-title { font-size: 14px; }
 [data-density="compact"] .x-form-section-fields { gap: var(--x-form-gap) var(--x-space-4); }
 [data-density="compact"] .x-card-head { padding: var(--x-space-2) var(--x-panel-pad); }
 [data-density="compact"] .x-card-body:not([data-flush]) { padding: var(--x-panel-pad); }

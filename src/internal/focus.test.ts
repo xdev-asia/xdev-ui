@@ -36,6 +36,25 @@ describe("focusFirst / focusableIn / restoreFocus", () => {
     expect(focusableIn(null)).toEqual([]);
     focusFirst(null);
   });
+  it("starts on Cancel, not on the primary button, when an action row is written the other way round", () => {
+    const inRow: unknown[] = [];
+    const row = { contains: (x: unknown) => inRow.includes(x) };
+    const [remove, only, cancel] = ["remove", "only", "cancel"].map((n) => ({ ...el(n), closest: (s: string) => (s === "[data-reversed]" ? row : null) }));
+    inRow.push(remove, only, cancel);
+    const after = { ...el("after"), closest: () => null };
+    const start = (items: object[], hasRow = true) => focusFirst({ ...el("root"), querySelectorAll: () => items, contains: (x: unknown) => hasRow && x === row } as never);
+    start([remove!, only!, cancel!, after]);
+    expect(cancel!.focus).toHaveBeenCalledOnce();
+    expect(remove!.focus).not.toHaveBeenCalled();
+    // A control before the row is still the first one.
+    const close = { ...el("close"), closest: () => null };
+    start([close, remove!, cancel!]);
+    expect(close.focus).toHaveBeenCalledOnce();
+    // A popup opened from inside such a row starts at its own first control: the row is around it, not in it.
+    start([remove!, cancel!], false);
+    expect(remove!.focus).toHaveBeenCalledOnce();
+    expect(cancel!.focus).toHaveBeenCalledOnce();
+  });
   it("restoreFocus tolerates a missing trigger", () => {
     const t = el("t");
     restoreFocus(t);

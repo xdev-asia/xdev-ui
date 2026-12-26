@@ -15,4 +15,5 @@ Row of tabs that switches between views of one surface, such as the panels of a 
 
 ## Responsive
 - Below 768px the tab row scrolls sideways inside itself instead of widening the page; the selected underline stays visible.
+- The selected tab is scrolled into view when the row mounts, when the selection moves (keyboard, click or `value`) and when the row changes width. Only the row scrolls, never the page, and someone who scrolled it by hand is left there.
 - While it scrolls, the edge that hides more tabs fades (`data-scroll-fade="start" | "end" | "both"`, kept current on scroll and resize; right-to-left aware). The fade is decorative: no motion, and none in forced colors.

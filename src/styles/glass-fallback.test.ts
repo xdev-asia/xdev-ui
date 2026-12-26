@@ -30,7 +30,9 @@ describe("glass material falls back to solid surfaces", () => {
   });
 
   it("the solid fill under the fallbacks points at a surface token", () => {
-    for (const q of ["prefers-reduced-transparency: reduce", "prefers-contrast: more"]) {
+    // Forced colours too: the browser swaps the colour of a background but keeps its alpha, so a dialog, with its blur
+    // off, stayed half see-through over the page.
+    for (const q of ["prefers-reduced-transparency: reduce", "prefers-contrast: more", "forced-colors: active"]) {
       const fills = mediaBlocks(css("tokens.css"), q).flatMap((b) => [...b.matchAll(/--x-glass-fill:\s*([^;]+);/g)].map((m) => m[1]));
       expect(fills.length, q).toBeGreaterThan(0);
       for (const f of fills) expect(f, q).toBe("var(--bg-2)");

@@ -14,4 +14,4 @@ Read-only snippet of a command or config with a language label and a copy button
 - `wrap` soft-wraps long lines (`white-space: pre-wrap`, breaking anywhere). Use it for prose, such as a prompt that was sent, never for a command: a wrapped command looks like two, and readers paste the line breaks.
 - `scroll` caps the block at 256px high and scrolls the rest inside it, so one long value does not push the rest of a panel off the screen.
 - `CodeBlockLabels`: `copy`, `copied`.
-- The copy button (`.connect-copy`) has a hit area of at least 24 x 24 px (an invisible `::before`; WCAG 2.5.8) without growing.
+- The copy button (`.connect-copy`) has a hit area of at least 24 x 24 px, 44 x 44 px on a touch screen (an invisible `::before`; WCAG 2.5.8), without growing.

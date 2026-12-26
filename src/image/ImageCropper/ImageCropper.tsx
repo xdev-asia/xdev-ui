@@ -1,6 +1,7 @@
 import { useId, useRef, useState, type JSX, type KeyboardEvent, type ReactNode } from "react";
 import Cropper from "react-easy-crop";
 import { Button } from "../../components/Button/Button";
+import { DialogActions } from "../../components/Dialog/DialogActions";
 import { useModal } from "../../internal/modal";
 import type { CropArea } from "../crop";
 
@@ -147,19 +148,14 @@ export function ImageCropper({ src, aspect, onCancel, onConfirm, title, busy, mo
             {l.reset}
           </Button>
         </div>
-        <div className="dialog-actions">
+        <DialogActions>
           <Button variant="secondary" onClick={cancel} disabled={busy}>
             {l.cancel}
           </Button>
-          <Button variant="primary" onClick={confirm} disabled={!area || busy}>
-            {busy ? (
-              <span className="x-spinner" data-size="sm" aria-hidden="true">
-                <span className="x-spinner-ring" />
-              </span>
-            ) : null}
+          <Button variant="primary" onClick={confirm} disabled={!area} busy={busy}>
             {l.confirm}
           </Button>
-        </div>
+        </DialogActions>
       </div>
     </div>
   );

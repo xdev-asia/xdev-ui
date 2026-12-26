@@ -1,8 +1,9 @@
 import { useEffect, useId, useRef, type JSX, type KeyboardEvent, type ReactNode } from "react";
-import { focusFirst, focusableIn, inertOutside, restoreFocus, trapTarget } from "../../internal/focus";
+import { focusFirst, focusableIn, inertOutside, openFocus, restoreFocus, trapTarget } from "../../internal/focus";
 import { usePortal } from "../../internal/portal";
 import { Button } from "../Button/Button";
 import { IconButton } from "../IconButton/IconButton";
+import { DialogActions } from "./DialogActions";
 
 export interface DialogLabels {
   confirm: string;
@@ -37,7 +38,7 @@ export interface DialogProps {
   description?: ReactNode;
   /** "danger" gives the confirm button the danger variant (destructive confirms). */
   tone?: "default" | "danger";
-  /** Working: both actions are disabled, the confirm button shows a spinner and Esc is ignored. */
+  /** Working: both actions are off, the confirm button shows a spinner and keeps its focus, and Esc is ignored. */
   busy?: boolean;
   /** With `modal`, render into `document.body` once mounted, so no parent's overflow, transform or z-index clips it. Default true. */
   portal?: boolean;
@@ -63,6 +64,7 @@ export function Dialog({ title, children, confirmLabel, cancelLabel, onConfirm, 
   // has already taken focus by the time an effect runs, and reading it there would "restore" focus
   // into the closed dialog.
   const triggerRef = useRef<HTMLElement | null>(typeof document === "undefined" ? null : (document.activeElement as HTMLElement | null));
+  const autoRef = useRef<HTMLElement | null>(null);
   useEffect(() => {
     if (!modal) return;
     const trigger = triggerRef.current;
@@ -70,12 +72,12 @@ export function Dialog({ title, children, confirmLabel, cancelLabel, onConfirm, 
     const root = ref.current;
     // Keep focus a child already took (`autoFocus`); otherwise start on the first control of the
     // body, so the close button in the header is not the first stop.
-    if (!root || !root.contains(document.activeElement)) {
+    openFocus(root, autoRef, () => {
       const body = root?.querySelector?.(".dialog-body") as HTMLElement | null | undefined;
       const first = body ? focusableIn(body)[0] : undefined;
       if (first) first.focus();
       else focusFirst(root);
-    }
+    });
     return () => {
       release();
       restoreFocus(trigger);
@@ -87,6 +89,8 @@ export function Dialog({ title, children, confirmLabel, cancelLabel, onConfirm, 
           e.stopPropagation();
           if (!busy) onCancel?.();
         } else if (e.key === "Tab") {
+          // React bubbles the key to the Drawer or Dialog this one was opened from, whose trap would answer it too.
+          e.stopPropagation();
           const target = trapTarget(focusableIn(ref.current), document.activeElement, e.shiftKey);
           if (target) {
             e.preventDefault();
@@ -127,24 +131,19 @@ export function Dialog({ title, children, confirmLabel, cancelLabel, onConfirm, 
         )}
         {!children ? null : asText ? <p className="dialog-body" id={alert ? bodyId : undefined}>{children}</p> : <div className="dialog-body" id={alert ? bodyId : undefined}>{children}</div>}
         {actions !== undefined ? (
-          actions === null ? null : <div className="dialog-actions">{actions}</div>
+          actions === null ? null : <DialogActions>{actions}</DialogActions>
         ) : (
-        <div className="dialog-actions">
+        <DialogActions>
           {cancelText !== null ? (
             <Button variant="secondary" onClick={onCancel} disabled={busy || undefined}>
               {cancelText}
             </Button>
           ) : null}
           {secondaryActions}
-          <Button onClick={onConfirm} disabled={confirmDisabled || busy || undefined} variant={tone === "danger" ? "danger" : "primary"}>
-            {busy ? (
-              <span className="x-spinner" data-size="sm" aria-hidden="true">
-                <span className="x-spinner-ring" />
-              </span>
-            ) : null}
+          <Button onClick={onConfirm} disabled={confirmDisabled} busy={busy} variant={tone === "danger" ? "danger" : "primary"}>
             {confirmLabel ?? l.confirm}
           </Button>
-        </div>
+        </DialogActions>
         )}
       </div>
     </div>,

@@ -286,6 +286,8 @@ function renderTable<Row>({
                   data-col={onWidthsChange ? c.key : undefined}
                   data-resizable={onWidthsChange && c.resizable ? "" : undefined}
                   {...cellAttrs(c)}
+                  // While the rows are stacked the button is hidden, and the column would lose its name with it.
+                  aria-label={c.sortable ? labelOf(c) : undefined}
                   aria-sort={c.sortable ? (dir === "asc" ? "ascending" : dir === "desc" ? "descending" : "none") : undefined}
                 >
                   {c.sortable ? (

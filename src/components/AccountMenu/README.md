@@ -4,7 +4,7 @@ The signed-in person in the app's top bar: an avatar button that opens a menu he
 
 ## Anatomy
 
-`span.x-menubutton.x-account-menu` > `button.ws-icon-btn.x-menubutton-avatar[aria-haspopup="menu"]` > `Avatar` (size `sm`, hidden from screen readers), then, when open, `.x-menubutton-pop` > `.x-menu` > `div.x-menu-head[role="presentation"]` > `Identity` (size `md`), then the items.
+`span.x-menubutton.x-account-menu` > `button.ws-icon-btn.x-menubutton-avatar[aria-haspopup="menu"]` > `Avatar` (size `md`, 28px with `data-density="compact"`, hidden from screen readers), then, when open, `.x-menubutton-pop` > `.x-menu` > `div.x-menu-head[role="presentation"]` > `Identity` (size `md`), then the items.
 
 ## Rules
 

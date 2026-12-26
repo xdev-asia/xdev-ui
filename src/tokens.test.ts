@@ -55,10 +55,10 @@ describe("tokens.css", () => {
 describe("appearance tokens", () => {
   it("emits the tinted sidebar ground once per theme, and once per theme for each opt-in ground", () => {
     const grounds = (tokens.color.grounds ?? []).filter((g: { tokens: { name: string }[] }) => g.tokens.some((t) => t.name === "side-tint")).length;
-    // A material that makes the tint translucent declares it per theme in four blocks: glass, then opaque under
-    // reduced transparency, without backdrop-filter, and under more contrast.
+    // A material that makes the tint translucent declares it per theme in five blocks: glass, then opaque under
+    // reduced transparency, without backdrop-filter, under more contrast, and in forced colours.
     const materials = (tokens.color.materials ?? []).filter((m: { alpha?: Record<string, unknown> }) => m.alpha?.["side-tint"]).length;
-    expect(tokensCss.match(/--side-tint:/g)).toHaveLength(2 + grounds * 2 + materials * 8);
+    expect(tokensCss.match(/--side-tint:/g)).toHaveLength(2 + grounds * 2 + materials * 10);
   });
   it("keeps a ground's values in a pane that sets its own theme inside it", () => {
     for (const g of tokens.color.grounds ?? []) {
@@ -193,9 +193,9 @@ describe("glass material", () => {
     }
   });
 
-  it("turns every translucent step opaque again under reduced transparency, more contrast and without backdrop-filter", () => {
+  it("turns every translucent step opaque again under reduced transparency, more contrast, forced colours and without backdrop-filter", () => {
     for (const m of materials) {
-      for (const guard of ["@media (prefers-reduced-transparency: reduce) {", "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {", "@media (prefers-contrast: more) {"]) {
+      for (const guard of ["@media (prefers-reduced-transparency: reduce) {", "@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {", "@media (prefers-contrast: more) {", "@media (forced-colors: active) {"]) {
         const at = tokensCss.indexOf(guard);
         expect(at, guard).toBeGreaterThan(-1);
         const inner = tokensCss.slice(at, tokensCss.indexOf("\n}\n", at));

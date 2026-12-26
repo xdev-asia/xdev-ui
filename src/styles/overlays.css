@@ -42,8 +42,8 @@ a.x-menu-item { text-decoration: none; }
 /* MenuButton (.x-menubutton) */
 .x-menubutton { position: relative; display: inline-flex; }
 .x-menubutton-caret { margin-inline-start: var(--x-space-1); color: var(--text-2); }
-/* Avatar trigger (AccountMenu): the 24px minimum target around a 20px avatar */
-.x-menubutton-avatar { width: auto; height: auto; min-width: 24px; min-height: 24px; padding: 2px; border-radius: 50%; }
+/* Avatar trigger (AccountMenu): the hover ring around a 32px avatar, 36px in all, inside the 38px top bar */
+.x-menubutton-avatar { width: auto; height: auto; padding: 2px; border-radius: 50%; }
 .x-menubutton-avatar[aria-expanded="true"] { background: var(--bg-3); }
 .x-menubutton-pop { position: absolute; top: calc(100% + var(--x-space-1)); left: 0; z-index: var(--x-z-dropdown); animation: x-pop-in var(--x-motion-small) ease-out; }
 .x-menubutton-pop[data-align="end"] { left: auto; right: 0; }
@@ -103,6 +103,10 @@ a.x-menu-item { text-decoration: none; }
   padding: 12vh var(--x-space-3) var(--x-space-3);
   background: color-mix(in srgb, var(--x-color-bg) 70%, transparent);
 }
+/* Rows taller than the window scroll between the input and the footer. An inline palette grows with the page. */
+.pal-backdrop > .palette { display: flex; flex-direction: column; max-height: 100%; }
+.pal-backdrop > .palette > :not(.pal-list) { flex: none; }
+.pal-backdrop > .palette > .pal-list { min-height: 0; overflow-y: auto; }
 .pal-scopes { padding: 8px 14px 0; overflow-x: auto; }
 .pal-hint { margin-left: auto; font-size: 12px; color: var(--text-3); }
 .pal-detail ~ .pal-hint { margin-left: 0; }

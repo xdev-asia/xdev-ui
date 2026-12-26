@@ -156,7 +156,7 @@
   .x-shell[data-titled] .x-shell-top { animation: x-shell-top-rule linear both; animation-timeline: --x-shell-scroll; animation-range: 0 var(--x-space-6); }
 }
 @keyframes x-shell-top-rule { to { border-bottom-color: var(--line); } }
-.x-shell-heading { flex: 1; min-width: 0; }
+.x-shell-heading { flex: 1; min-width: 0; container-type: inline-size; }
 .x-shell[data-titled] .x-shell-crumbs { flex: none; }
 .x-shell[data-titled] .x-shell-crumbs:empty { display: none; }
 
@@ -169,12 +169,26 @@
 .x-shell-title-icon > img, .x-shell-title-icon > svg:only-child:not(.x-icon) { width: 100%; height: 100%; object-fit: contain; }
 .x-shell-title-text { margin: 0; font: var(--type-shell-title); color: var(--text-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .x-shell-title-desc { display: none; margin: 0; font: var(--type-body); color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.x-shell-title-parent { flex: none; font: var(--type-heading); color: var(--text-2); text-decoration: none; }
+/* The page's own name has the first claim on the room: the parent is cut before it, down to 4rem. */
+.x-shell-title-parent { flex: 0 9999 auto; min-width: 0; font: var(--type-heading); color: var(--text-2); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.x-shell-title-parent ~ .x-shell-title-body { max-width: calc(100% - 4rem - var(--x-space-4) - 2 * var(--x-space-3)); } /* 4rem, the chevron and its gaps */
 .x-shell-title-parent:hover { color: var(--text-1); }
 .x-shell-title-parent:focus-visible { outline: 2px solid var(--x-color-signal); outline-offset: 2px; border-radius: var(--radius-s); }
 .x-shell-title-sep { flex: none; color: var(--text-3); }
 @media (min-width: 64rem) /* --x-bp-lg */ {
   .x-shell-title-desc { display: block; }
+  /* The parent stands on the line of the title (32px), not halfway between the title and its description. */
+  .x-shell-title:has(.x-shell-title-desc) > .x-shell-title-parent { align-self: flex-start; line-height: var(--x-space-8); }
+  .x-shell-title:has(.x-shell-title-desc) > .x-shell-title-sep { align-self: flex-start; margin-block: var(--x-space-2); }
+}
+/* Short of room (a phone, or a bar full of actions) the parent moves to a line of its own above the title, in small type;
+   the title takes the whole width and the description leaves, so both still fit the 64px bar. */
+@container (max-width: 22rem) {
+  .x-shell-title:has(> .x-shell-title-parent) { flex-wrap: wrap; gap: 0 var(--x-space-1); }
+  .x-shell-title:has(> .x-shell-title-parent) > .x-shell-title-parent { flex: none; max-width: calc(100% - var(--x-space-4) - var(--x-space-1)); font: var(--type-status); line-height: var(--x-space-6); }
+  .x-shell-title:has(> .x-shell-title-parent) > .x-shell-title-sep { align-self: center; margin-block: 0; }
+  .x-shell-title-parent ~ .x-shell-title-body { flex: 1 0 100%; max-width: 100%; }
+  .x-shell-title-parent ~ .x-shell-title-body .x-shell-title-desc { display: none; }
 }
 /* On a phone a 24px title fits a few characters beside the menu button: it takes two 18px lines, still inside the 64px bar. */
 @media (max-width: 639.98px) /* below --x-bp-sm */ {
@@ -184,7 +198,7 @@
 /* drawerBelow="lg": the same drawer as below, from 1024px down. */
 @media (max-width: 1023.98px) /* below --x-bp-lg */ {
   .x-shell[data-drawer="lg"] { grid-template-columns: minmax(0, 1fr); }
-  .x-shell[data-drawer="lg"] .x-shell-menu { display: inline-flex; }
+  .x-shell[data-drawer="lg"] .x-shell-menu { display: grid; } /* what centres the icon of an IconButton */
   .x-shell[data-drawer="lg"] .x-shell-side {
     position: fixed;
     inset-block: 0;
@@ -210,7 +224,7 @@
 @media (max-width: 767.98px) /* below --x-bp-md */ {
   .x-shell[data-titled] .x-shell-top { padding: 0 var(--x-space-4); }
   .x-shell { grid-template-columns: minmax(0, 1fr); }
-  .x-shell-menu { display: inline-flex; }
+  .x-shell-menu { display: grid; }
   .x-shell-side {
     position: fixed;
     inset-block: 0;
@@ -313,7 +327,7 @@
 .x-form-section { container-type: inline-size; padding: var(--x-space-4); border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--bg-1); }
 .x-form-section + .x-form-section { margin-top: var(--x-space-4); }
 .x-form-section-head { margin: 0 0 var(--x-space-4); }
-.x-form-section-title { margin: 0; font: var(--type-label); color: var(--text-1); }
+.x-form-section-title { margin: 0; font: 600 14px var(--font-body); color: var(--text-1); } /* as a Card title: it heads the field labels, which are 12px */
 .x-form-section-desc { margin: var(--x-space-1) 0 0; font: var(--type-status); color: var(--text-2); }
 .x-form-section-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--x-space-4); }
 /* `disabled`: the fields sit in a native fieldset; drop its default frame so the layout does not change. */
