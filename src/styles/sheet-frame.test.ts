@@ -52,6 +52,10 @@ describe("settings pages on a wide window", () => {
   it("caps an aside section too", () => {
     expect(body(everyWidth, /^\.x-form-section\[data-layout="aside"\]$/)).toContain("max-inline-size: var(--x-container-lg);");
   });
+  it("keeps short settings at their own height above the example: the room left on a tall page goes to the example", () => {
+    expect(body(everyWidth, /^\.x-settings-layout\[data-preview\] > \.x-settings-layout-grid$/)).toContain("grid-template-rows: auto 1fr;");
+    expect(body(at("min-width: 60rem"), /\.x-settings-layout\[data-preview\] > \.x-settings-layout-grid$/)).toContain("grid-template-rows: 1fr;");
+  });
   it("puts the preview beside the settings by the width of the page, not of the window", () => {
     expect(body(at("min-width: 60rem"), /\.x-settings-layout\[data-preview\] > \.x-settings-layout-grid$/)).toMatch(/grid-template-columns: minmax\(0, 51\.25rem\) minmax\(24rem, 1fr\);/);
   });
