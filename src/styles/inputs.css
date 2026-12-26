@@ -270,7 +270,8 @@
   border-radius: var(--radius-m);
 }
 .x-search-picker-list[hidden] { display: none; }
-.x-search-picker-option { cursor: pointer; }
+/* The list is a flex column with a height cap: a row keeps its height and the list scrolls, or two lines are squeezed into 36px. */
+.x-search-picker-option { flex: none; cursor: pointer; }
 .x-search-picker-option[data-disabled] { cursor: default; }
 .x-search-picker-status { min-height: 0; font-size: 12px; color: var(--text-2); }
 .x-search-picker-status:empty { display: none; }
@@ -325,13 +326,16 @@
   box-shadow: var(--shadow-menu);
 }
 .x-combobox-list[hidden] { display: none; }
-.x-combobox-option { cursor: pointer; }
+/* A dialog scrolls, so it would clip a floating list and leave it over the actions. There the list takes room and the dialog grows. */
+.dialog .x-combobox-list { position: static; box-shadow: none; }
+.x-combobox-option { flex: none; cursor: pointer; }
 .x-combobox-option[data-disabled] { cursor: default; }
 .x-combobox-check { width: 14px; }
 .x-combobox-check svg { width: 14px; height: 14px; }
 /* `columns`: the list is a table on one grid; the check mark has the first track. */
 .x-combobox-list[data-columns]:not([hidden]) { display: grid; grid-template-columns: 14px var(--x-combobox-cols, minmax(0, 1fr)); align-content: start; column-gap: var(--x-space-3); inset-inline-end: auto; width: max-content; min-width: 100%; max-width: min(720px, calc(100vw - var(--x-space-8))); max-height: 300px; box-sizing: border-box; padding-block-start: 0; }
 .x-combobox-list[data-columns][data-align="end"] { inset-inline: auto 0; }
+.dialog .x-combobox-list[data-columns] { max-width: 100%; }
 /* One gap on every level: a subgrid with its own gap moves the lines of its columns. */
 .x-combobox-list[data-columns] :is(.x-combobox-head, .x-combobox-option, .x-combobox-option > .x-list-row-main) { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; column-gap: var(--x-space-3); }
 .x-combobox-list[data-columns] .x-combobox-option[data-create] .x-list-row-text { grid-column: 2 / -1; }

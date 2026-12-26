@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
+import { reveal } from "../../internal/reveal";
 import { findAll } from "../../test-utils";
 import { Tag } from "../Tag/Tag";
 
@@ -275,5 +276,14 @@ describe("columns", () => {
     const html = renderToStaticMarkup(<Combobox label="Part" options={parts} value={null} onChange={() => {}} defaultOpen />);
     expect(html).not.toContain("x-combobox-head");
     expect(html).toContain('<span class="x-list-row-title">Cable</span>');
+  });
+});
+
+describe("scrolling", () => {
+  const refs = (open: boolean) =>
+    findAll(Combobox({ label: "City", options, value: "dn", onChange: () => {}, defaultOpen: open }), (e) => e.props.role === "option").map((e) => e.props.ref);
+  it("keeps the active option in view while the list is open, and leaves a closed list alone", () => {
+    expect(refs(true)).toEqual([undefined, undefined, reveal]);
+    expect(refs(false)).toEqual([undefined, undefined, undefined]);
   });
 });

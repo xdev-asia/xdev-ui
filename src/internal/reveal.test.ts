@@ -23,4 +23,16 @@ describe("reveal", () => {
       vi.unstubAllGlobals();
     }
   });
+  it("stops a row under a sticky header, not behind it", () => {
+    const head = { getBoundingClientRect: () => ({ height: 30 }) };
+    vi.stubGlobal("document", { scrollingElement: null, body: {}, documentElement: {} });
+    vi.stubGlobal("getComputedStyle", () => ({ position: "sticky" }));
+    try {
+      const list = { scrollHeight: 400, clientHeight: 200, scrollTop: 100, parentElement: null, firstElementChild: head, getBoundingClientRect: () => rect(100, 300) };
+      reveal({ parentElement: list, getBoundingClientRect: () => rect(90, 120) } as unknown as HTMLElement);
+      expect(list.scrollTop).toBe(60);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
 });
