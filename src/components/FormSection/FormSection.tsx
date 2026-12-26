@@ -16,9 +16,10 @@ export interface FormSectionProps extends Omit<HTMLAttributes<HTMLElement>, "tit
   /**
    * "stacked" (default): heading above the fields, all in one framed box.
    * "aside": heading and description in a left column, the fields in a framed box on the right, once the section is
-   * at least 720px wide; stacked below that. For settings pages, where full-width fields leave most of the row empty.
+   * at least 720px wide; stacked below that. No wider than 1024px, so a field stays near its heading.
+   * "plain": no box at all, the heading and the rows sit on the page. For `SettingRow`s in a `SettingsLayout`.
    */
-  layout?: "stacked" | "aside";
+  layout?: "stacked" | "aside" | "plain";
   /** Buttons for the whole section (an "Add" or "Open" link), under the description. Save and Cancel go in `actions`. */
   headActions?: ReactNode;
   /** Save / Cancel, end-aligned, primary last. */
@@ -78,7 +79,7 @@ export function FormSection({
     <section
       {...rest}
       className={cx("x-form-section", className)}
-      data-layout={layout === "aside" ? "aside" : undefined}
+      data-layout={layout === "stacked" ? undefined : layout}
       data-disabled={disabled ? "" : undefined}
       aria-labelledby={title ? titleId : undefined}
     >

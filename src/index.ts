@@ -150,6 +150,7 @@ export * from "./components/RunTimeline/RunTimeline";
 export * from "./components/ServiceGraph/ServiceGraph";
 export * from "./components/TraceWaterfall/TraceWaterfall";
 export * from "./components/ReviewComment/ReviewComment";
+export * from "./components/SettingsLayout/SettingsLayout";
 export * from "./components/SettingsShell/SettingsShell";
 export * from "./components/AgentRow/AgentRow";
 export * from "./components/BottomNav/BottomNav";

@@ -7,6 +7,7 @@ Decisions the product owner made while reviewing xDev screens. They win over the
 - Top bar
 - Sidebar and brand
 - Cards and rows
+- Settings pages
 - Usage overview and topology
 - Responsive
 - How to check before you say "done"
@@ -33,6 +34,10 @@ Decisions the product owner made while reviewing xDev screens. They win over the
 
 ## Cards and rows
 - Never a rounded card or row with a coloured left stripe (`border-left` or an inset `box-shadow`). Show state with a background tint, a full 1px border, or a status dot with words.
+
+## Settings pages
+- Of three looks shown for a settings page the owner chose the sheet: a tinted ground that carries the sidebar, one white sheet with the page, settings in a capped column without cards, and an example of the effect on a brand-coloured panel that runs off the sheet. Build it with `AppShell frame="sheet"` and `SettingsLayout`.
+- An earlier round of three options, which differed only in layout, was refused as ugly: pale wash, white cards floating in empty space, small text of one weight, nothing that leads. Change what leads the page before moving boxes around.
 
 ## Usage overview and topology
 - A usage overview of a gateway or router shows its topology: the reference's map of the connected providers around the product. Do not drop it because the totals are already there; the owner reads its absence as a missing part.

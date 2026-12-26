@@ -153,6 +153,9 @@ body:has(.x-drawer-root[data-modal] > .x-drawer[data-side="bottom"]) :is(.x-toas
 
 /* ---- Below sm (639.98px): phones ---- */
 @media (max-width: 639.98px) /* below --x-bp-sm */ {
+  /* The search button is its icon: at any width that shows the word it lay over the page title. */
+  .x-shell-actions > .x-palette-trigger { position: relative; flex: none; justify-content: center; width: 44px; min-height: 44px; padding: 0; }
+  .x-shell-actions > .x-palette-trigger > .x-palette-trigger-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   /* AppShell top bar: an empty search collapses to its 44px icon and opens while it has focus. */
   .x-shell-actions > .search:not(:focus-within):has(.search-input:placeholder-shown) { flex: 0 0 calc(var(--x-space-8) + var(--x-space-3)); }
   .x-shell-actions > .search:not(:focus-within):has(.search-input:placeholder-shown) .search-input { padding-inline-end: 0; cursor: pointer; }

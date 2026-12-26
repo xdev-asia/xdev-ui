@@ -33,6 +33,16 @@ describe("FormSection", () => {
     expect(html).not.toContain("x-form-section-actions");
     expect(renderToStaticMarkup(<FormSection title="R"><input aria-label="x" /></FormSection>)).not.toContain("fieldset");
   });
+  it("plain keeps the heading and fields and marks the section, so it can lose its box", () => {
+    const html = renderToStaticMarkup(
+      <FormSection title="Name" layout="plain">
+        <input />
+      </FormSection>,
+    );
+    expect(html).toContain('data-layout="plain"');
+    expect(html).not.toContain("x-form-section-body");
+    expect(html).toMatch(/<h2[^>]*>Name<\/h2>/);
+  });
   it("aside puts the head beside a framed body that holds fields and actions", () => {
     const html = renderToStaticMarkup(
       <FormSection title="Name" description="Shown in the sidebar." layout="aside" headActions={<a href="#x">Open</a>} actions={<button type="button">Save</button>}>

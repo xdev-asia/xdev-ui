@@ -56,6 +56,12 @@ export interface AppShellProps {
    * Below the drawer width the sidebar is the drawer as usual, so phones keep the whole menu.
    */
   navHidden?: boolean;
+  /**
+   * "flush" (default): the sidebar, the top bar and the page meet at a line. "sheet": the page and its top bar are one
+   * raised sheet with round corners, and the sidebar lies directly on a ground tinted with the accent. Below the drawer
+   * width and with `chromeHidden` the page is flush either way.
+   */
+  frame?: "flush" | "sheet";
   /** Draws the sidebar in this theme whatever the page's theme (a dark sidebar on a light page). */
   sideTheme?: "dark" | "light";
   /** Draws the top bar in this theme whatever the page's theme (a dark bar on a light portal). */
@@ -67,7 +73,7 @@ export interface AppShellProps {
   className?: string;
 }
 
-export function AppShell({ brand, nav, navFooter, title, crumbs, drawerBelow = "md", actions, bottomNav, children, toasts, navOpen = false, onNavOpenChange, navCollapsed = false, onNavCollapsedChange, chromeHidden = false, navHidden = false, sideTheme, topTheme, mainId = "main", labels, className }: AppShellProps): JSX.Element {
+export function AppShell({ brand, nav, navFooter, title, crumbs, drawerBelow = "md", actions, bottomNav, children, toasts, navOpen = false, onNavOpenChange, navCollapsed = false, onNavCollapsedChange, chromeHidden = false, navHidden = false, frame = "flush", sideTheme, topTheme, mainId = "main", labels, className }: AppShellProps): JSX.Element {
   const l = { ...DEFAULT_LABELS, ...labels };
   const sideId = `x-shell-side-${useId()}`;
   const menuRef = useRef<HTMLButtonElement | null>(null);
@@ -151,7 +157,7 @@ export function AppShell({ brand, nav, navFooter, title, crumbs, drawerBelow = "
     }
   });
   return (
-    <div className={cx("x-shell x-ws", className)} ref={shellRef} data-nav-open={navOpen ? "true" : undefined} data-bottom-nav={bottomNav ? "" : undefined} data-titled={title ? "" : undefined} data-drawer={drawerBelow === "lg" ? "lg" : undefined} data-nav-collapsed={navCollapsed ? "" : undefined} data-chrome-hidden={chromeHidden ? "" : undefined} data-nav-hidden={navHidden ? "" : undefined}>
+    <div className={cx("x-shell x-ws", className)} ref={shellRef} data-nav-open={navOpen ? "true" : undefined} data-bottom-nav={bottomNav ? "" : undefined} data-titled={title ? "" : undefined} data-drawer={drawerBelow === "lg" ? "lg" : undefined} data-nav-collapsed={navCollapsed ? "" : undefined} data-chrome-hidden={chromeHidden ? "" : undefined} data-nav-hidden={navHidden ? "" : undefined} data-frame={frame === "sheet" ? "sheet" : undefined}>
       <a
         className="x-skip-link"
         href={`#${mainId}`}
