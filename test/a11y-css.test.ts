@@ -168,4 +168,11 @@ describe("accessibility CSS", () => {
     expect(mouse).toMatch(/\[data-density="compact"\] \.x-menubutton-avatar \{ padding: 0; \}/);
     expect(mouse).toMatch(/\[data-density="compact"\] \.x-menubutton-avatar \.x-avatar \{ --x-avatar-size: var\(--x-control-h\); \}/);
   });
+  it("keeps the rows of a picker list at full height, and gives the list of a combobox its own room in a dialog", () => {
+    const inputs = read("inputs.css");
+    expect(inputs).toMatch(/\.x-search-picker-option \{ flex: none;/);
+    expect(inputs).toMatch(/\.x-combobox-option \{ flex: none;/);
+    // A dialog scrolls: a floating list is clipped by it and covers its actions.
+    expect(inputs).toContain(".dialog .x-combobox-list { position: static;");
+  });
 });

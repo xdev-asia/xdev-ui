@@ -1,6 +1,7 @@
 import { useId, useState, type JSX, type KeyboardEvent, type ReactNode } from "react";
 import { cx } from "../../internal/cx";
 import { isComposingKey } from "../../internal/keys";
+import { reveal } from "../../internal/reveal";
 import { SearchInput } from "../SearchInput/SearchInput";
 
 export interface SearchPickerItem {
@@ -120,6 +121,7 @@ export function SearchPicker({ value, onValueChange, items, onPick, status, plac
           <div
             key={item.id}
             id={optionId(item.id)}
+            ref={item.id === active ? reveal : undefined}
             className="x-list-row x-search-picker-option"
             role="option"
             aria-selected={item.id === active}

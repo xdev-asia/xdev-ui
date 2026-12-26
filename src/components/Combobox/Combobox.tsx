@@ -1,6 +1,7 @@
 import { useId, useState, type CSSProperties, type JSX, type KeyboardEvent, type ReactNode } from "react";
 import { cx } from "../../internal/cx";
 import { isComposingKey, rovingIndex } from "../../internal/keys";
+import { reveal } from "../../internal/reveal";
 import { FieldMessage } from "../FieldMessage/FieldMessage";
 import { Icon } from "../Icon/Icon";
 import { IconButton } from "../IconButton/IconButton";
@@ -361,6 +362,7 @@ export function Combobox<T extends string = string>(props: ComboboxProps<T>): JS
               <div
                 key={row.kind === "create" ? COMBOBOX_CREATE : row.id}
                 id={`${base}-opt-${i}`}
+                ref={showList && isActive ? reveal : undefined}
                 className="x-list-row x-combobox-option"
                 role="option"
                 aria-selected={props.multiple ? isChosen : isActive}
