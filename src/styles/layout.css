@@ -677,6 +677,7 @@ fieldset.x-form-section-fields { min-width: 0; margin: 0; padding: 0; border: 0;
 /* SettingsLayout (.x-settings-layout): settings in a column people can read, an example of their effect beside them. */
 .x-settings-layout { container-type: inline-size; min-height: 100%; display: grid; }
 .x-settings-layout-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--x-space-8); min-width: 0; }
+.x-settings-layout[data-preview] > .x-settings-layout-grid { grid-template-rows: auto 1fr; } /* one above the other: short settings keep their height */
 .x-settings-layout-main { max-inline-size: 51.25rem; min-width: 0; }
 .x-settings-layout .settings-item { padding-block: var(--x-space-4); }
 .x-settings-layout .settings-label { font-size: 15px; font-weight: 600; }
@@ -708,7 +709,7 @@ fieldset.x-form-section-fields { min-width: 0; margin: 0; padding: 0; border: 0;
   }
 }
 @container (min-width: 60rem) {
-  .x-settings-layout[data-preview] > .x-settings-layout-grid { grid-template-columns: minmax(0, 51.25rem) minmax(24rem, 1fr); }
+  .x-settings-layout[data-preview] > .x-settings-layout-grid { grid-template-columns: minmax(0, 51.25rem) minmax(24rem, 1fr); grid-template-rows: 1fr; }
 }
 
 /* SettingsShell (.x-settings-shell) */
