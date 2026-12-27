@@ -1,0 +1,53 @@
+/* Đổi màu và nền ở đây. Mọi phần khác chỉ dùng các tên này. */
+:root{
+  color-scheme:light;
+  --ground:#f2f3f5;
+  --sheet:#fbfbfc;
+  --card:#fff;
+  --line:#e8e9ed;
+  --ctl:#d5d8df;
+  --ink:#17191e;
+  --ink2:#575d69;
+  --ink3:#5b616d;
+  --hover:#e9ebef;
+  --on:#e3e6eb;
+  --sub:#f7f8f9;
+  --accent:#2453d6;
+  --accent-ink:#2453d6;
+  --soft:#eaf0fe;
+  --ok:#12724a;
+  --warn:#8f5600;
+  --bad:#c02a2a;
+  --sh:0 1px 2px rgb(20 24 34/.05);
+  --sheet-sh:0 1px 3px rgb(20 24 34/.06);
+  --track:#c3c8d1;
+  --bar:#b9c8f3;
+  --grid:#eceef1;
+  --scrim:rgb(16 19 26/.35);
+  --pop:0 16px 48px rgb(10 14 24/.2)}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --ground:#0b0c0e;
+  --sheet:#121317;
+  --card:#191a1f;
+  --line:#272930;
+  --ctl:#373a43;
+  --ink:#eceef2;
+  --ink2:#a6acb8;
+  --ink3:#9197a4;
+  --hover:#1a1c21;
+  --on:#23262d;
+  --sub:#1e2025;
+  --accent:#3f68ea;
+  --accent-ink:#93aeff;
+  --soft:#1b2546;
+  --ok:#5cc795;
+  --warn:#e2ab4f;
+  --bad:#ff8a84;
+  --sh:none;
+  --sheet-sh:none;
+  --track:#4a4e59;
+  --bar:#33458a;
+  --grid:#24262d;
+  --scrim:rgb(0 0 0/.55);
+  --pop:0 16px 48px rgb(0 0 0/.5)}

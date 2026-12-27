@@ -127,6 +127,8 @@ Sign in with `admin@example.com` / `admin-demo` (owner) or `viewer@example.com` 
 
 `examples/portal` is a dense workstation app for people who work in it all day, in en and vi: a queue, a repair record, the payment and the approval of a discount, connected through one store, so completing a repair opens its payment and an approval unlocks it. Open functions are tabs that keep what was typed. Published at `/showcase/portal/`; no sign-in, and the sample clock stands still.
 
+`examples/studio` is a template, not an app built from the library: an AI studio in plain HTML, CSS and JavaScript, in Vietnamese, with made-up data. Open its `index.html`, no build. Published at `/showcase/studio/`; its [README](examples/studio/README.md) says which file to change.
+
 ## Release (automatic)
 
 Commits on `main` follow [Conventional Commits](https://www.conventionalcommits.org/). `release.yml` runs semantic-release:

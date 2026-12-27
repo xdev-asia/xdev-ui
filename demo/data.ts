@@ -11,6 +11,9 @@ export const SHOWCASES = [
   { id: "portal", name: "Service desk portal", href: "./showcase/portal/" },
 ];
 
+/** A static HTML template (examples/studio), not built from the library; Vietnamese only. Published the same way. */
+export const STUDIO_TEMPLATE = "./showcase/studio/";
+
 export interface Comp {
   name: string;
   group: string;

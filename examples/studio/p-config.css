@@ -1,0 +1,28 @@
+/* Cài đặt workspace và tài khoản. Chỉ dùng biến của tokens.css */
+.cf-us{display:grid;gap:10px;width:100%}.cf-u{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:13px;line-height:18px;color:var(--ink2)}.cf-u b{color:var(--ink);font-variant-numeric:tabular-nums}.cf-u .mt{grid-column:1/-1}
+.al .tap{position:relative;z-index:1}
+.cf-demo{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:40px;font-size:13px}.cf-demo .seg.nav{margin:0}
+.cf-ck{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:2px 16px}
+.inp[data-num]{width:120px}.card:not(.pad)>.fld{margin:0;padding:14px 16px}.card:not(.pad)>.fld+.fld,.row+.fld,.fld+.row,.fld+.foot,.card>.pick+*{border-top:1px solid var(--line)}.card>.pick{padding:0 16px 16px}
+.row small .lk{min-height:0;font-size:13px}
+/* xem trước thương hiệu: nền sáng hoặc tối độc lập với nền của trang */
+.cf-pv{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:264px;border-bottom:1px solid var(--line);background:var(--sheet);color:var(--ink)}
+.cf-pv[data-t=light]{--ground:#f2f3f5;--sheet:#fbfbfc;--card:#fff;--line:#e8e9ed;--ink:#17191e;--ink3:#5b616d;--on:#e3e6eb;--sub:#f7f8f9}
+.cf-pv[data-t=dark]{--ground:#0b0c0e;--sheet:#121317;--card:#191a1f;--line:#272930;--ink:#eceef2;--ink3:#9197a4;--on:#23262d;--sub:#1e2025}
+.cf-pv .cf-sd{padding:14px 12px;background:var(--ground);border-right:1px solid var(--line)}.cf-lk{display:flex;align-items:center;gap:8px;min-height:28px;margin-bottom:12px;font-weight:600}.cf-lk .logo{width:26px;height:26px;border-radius:7px;font-size:13px;background:var(--b)}.cf-sd i{display:block;height:8px;margin:0 0 14px;border-radius:4px;background:var(--on)}.cf-sd i:nth-of-type(2){width:70%}.cf-sd i:nth-of-type(3){width:84%}
+.cf-pv .pv{padding:20px 16px;background:none;border:0}
+img.logo{object-fit:contain;background:none!important}
+.cf-tab{display:flex;align-items:center;gap:8px;width:fit-content;max-width:200px;margin-bottom:14px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:12px}.cf-tab .logo{width:16px;height:16px;border-radius:4px;font-size:10px;background:var(--b)}
+/* thử che dữ liệu */
+.cf-out{padding:12px 14px;border-radius:10px;background:var(--sub);line-height:24px;white-space:pre-wrap;overflow-wrap:anywhere}.cf-out mark{padding:1px 5px;border-radius:5px;background:var(--soft);color:var(--accent-ink);font:12.5px "JetBrains Mono",monospace}.cf-out mark.wait{background:color-mix(in oklab,var(--warn) 13%,var(--card));color:var(--warn)}.cf-out mark.no{background:none;box-shadow:inset 0 0 0 1px var(--ctl);color:var(--ink2);font-family:inherit}
+/* xác thực hai bước */
+.cf-qr{display:block;width:176px;height:176px;margin:0 auto 16px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#17191e}
+.cf-codes{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin:16px 0;padding:14px 16px;border-radius:10px;background:var(--sub);list-style:none;font:13px/20px "JetBrains Mono",monospace}
+.cf-ok{display:grid;gap:6px;margin:-8px 0 16px;list-style:none;font-size:13px;color:var(--ink2)}.cf-ok li{display:flex;align-items:center;gap:8px}.cf-ok .y{color:var(--ok)}
+.cf-gr .sel{width:126px}.cf-gr .sel+.sel{width:192px}.cf-gr .sel select{width:100%}
+.cf-2 .pick{grid-template-columns:1fr 1fr}
+@media(max-width:640px){.cf-2 .pick{grid-template-columns:1fr}.cf-pv{grid-template-columns:1fr}.cf-pv .cf-sd{display:none}.inp[data-num]{width:100%}.cf-gr .sel,.cf-gr .sel+.sel{width:100%}.cf-demo .seg{width:auto}.row.k>.btn{width:100%}}
+.cf-n{margin:16px 0 0!important}.cf-out+.gap+.tags{gap:6px}#mem-st{margin:0}
+@media(max-width:640px){.cf-r1 .tr>:last-child{grid-area:1/2}.cf-k .tr .sub{padding-left:48px!important}.cf-ft>span{padding-block:8px}.cf-ft:has(.lk){gap:0 16px}.cf-gr{position:relative}.cf-gr .t{padding-right:44px}.cf-gr .ib{position:absolute;right:4px;top:4px}}
+.cf-g{height:18px}.cf-nt{display:block;margin-top:12px}.cf-sw button{border:1px solid var(--ctl)}.cf-sw [aria-pressed=true]{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--accent-ink)}
+@media(max-width:640px){.cf-f .tr>.sub{grid-area:2/1;align-self:center}.cf-f .tr>:last-child{grid-area:2/2;justify-self:end}}

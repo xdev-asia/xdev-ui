@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Acme Studio, bản mẫu admin portal</title>
+<meta name="description" content="A click-through template of an AI studio: apps, workflows, knowledge, integrations, operations, access and settings. Vietnamese, sample data.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="portal.css"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="p-admin.css"><link rel="stylesheet" href="p-config.css"><link rel="stylesheet" href="p-integrations.css"><link rel="stylesheet" href="p-knowledge.css"><link rel="stylesheet" href="p-mcp.css"><link rel="stylesheet" href="p-ops.css"><link rel="stylesheet" href="p-studio.css"><link rel="stylesheet" href="p-workflow.css"></head>
+<body><div class="app">
+<aside class="side"><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="162 162 700 700">
+  <path d="M185 232H335L575 512L335 792H185L425 512Z" fill="currentColor"/><path d="M839 232H689L449 512L689 792H839L599 512Z" fill="#ff7a3d"/><path d="M512 438.5L575 512L512 585.5L449 512Z" fill="#fff"/>
+</svg><span>Acme Studio</span></div>
+<span class="mn" id="ws"><button type="button" class="ws" data-act="menu" aria-haspopup="menu" aria-expanded="false" aria-label="Đổi workspace"><i>A</i><span>Acme Studio</span></button><span class="mn-l" role="menu" data-side="left" id="ws-l" hidden></span></span>
+<a class="back" id="back" href="#home" data-i="chevron-left" data-s="16" title="Về trang chủ"><span>Về trang chủ</span></a>
+<nav id="nav" aria-label="Menu"></nav>
+<div class="end"><a class="it" id="to-set" href="#workspace" data-i="settings" data-s="16" title="Cài đặt"><span>Cài đặt</span></a><p class="note">Bản mẫu, dữ liệu minh hoạ.</p></div></aside>
+<div class="scrim" id="scrim"></div>
+<main class="sheet"><div class="bar">
+<button class="ib burger" id="burger" aria-label="Mở menu" data-i="menu"></button><button class="ib fold" id="fold" aria-label="Thu gọn menu" data-i="sidebar"></button>
+<div class="crumb" id="crumb"></div>
+<button class="find" id="find" aria-label="Tìm trang, ứng dụng, kho" data-i="search" data-s="16"><span>Tìm kiếm</span><kbd>Ctrl K</kbd></button>
+<button class="ib" aria-label="Mở trợ lý" data-i="chat" data-act="helper"></button><button class="ib x" aria-label="Hướng dẫn trang này" data-i="help" data-act="tour"></button><button class="ib" aria-label="Đổi nền sáng hoặc tối" data-i="moon" data-act="theme"></button>
+<span class="mn"><button type="button" class="me-b" data-act="menu" aria-haspopup="menu" aria-expanded="false" aria-label="Tài khoản của tôi"><span class="av" aria-hidden="true">LP</span></button><span class="mn-l" role="menu" id="me-l" hidden></span></span></div>
+<div class="as" id="as" role="status" hidden><div id="as-t"></div><button class="btn" data-act="as-exit">Thoát xem thử</button></div><div class="scroll" id="main"></div></main></div>
+<div class="save" id="save" role="region" aria-label="Thay đổi chưa lưu" hidden><span id="s-t">Chưa lưu thay đổi</span><button class="btn g" id="no">Bỏ thay đổi</button><button class="btn p" id="yes">Lưu</button></div>
+<div class="toast" id="toast" role="status" hidden><span id="t-text"></span><button class="lk" id="t-undo">Hoàn tác</button></div>
+<dialog class="dr" id="drawer"></dialog><dialog id="ask" aria-label="Xác nhận"></dialog>
+<dialog class="pal" id="pal" aria-label="Tìm kiếm"><label data-i="search"><input id="p-in" placeholder="Tìm trang, ứng dụng, kho tri thức" aria-label="Tìm trang, ứng dụng, kho tri thức" autocomplete="off"></label><ul id="p-ls"></ul></dialog>
+<script src="icons.js"></script>
+<script src="data.js"></script>
+<script src="access-data.js"></script>
+<script src="kit.js"></script>
+<script src="core.js"></script>
+<script src="p-0-app.js"></script>
+<script src="p-access.js"></script>
+<script src="p-admin.js"></script>
+<script src="p-config.js"></script>
+<script src="p-home.js"></script>
+<script src="p-integrations.js"></script>
+<script src="p-knowledge.js"></script>
+<script src="p-mcp.js"></script>
+<script src="p-ops.js"></script>
+<script src="p-studio.js"></script>
+<script src="p-workflow.js"></script>
+<script src="shell.js"></script></body></html>

@@ -93,6 +93,7 @@
     "test:dist": "node scripts/smoke.mjs && node scripts/mcp-smoke.mjs && node scripts/peer-check.mjs",
     "check:layout": "node scripts/build-tokens.mjs && vite build --config examples/admin/vite.config.ts && node scripts/layout-check.mjs --dir dist-examples/admin --routes examples/admin/layout-routes.json",
     "check:layout:portal": "node scripts/build-tokens.mjs && vite build --config examples/portal/vite.config.ts && node scripts/layout-check.mjs --dir dist-examples/portal --routes examples/portal/layout-routes.json --devices all",
+    "check:layout:studio": "node scripts/layout-check.mjs --dir examples/studio --routes examples/studio/layout-routes.json --themes light --devices all",
     "check:devices": "node scripts/build-tokens.mjs && vite build --config examples/admin/vite.config.ts && node scripts/layout-check.mjs --dir dist-examples/admin --routes examples/admin/layout-routes.json --devices all",
     "storybook": "node scripts/build-tokens.mjs && storybook dev -p 6006 --no-open"
   },

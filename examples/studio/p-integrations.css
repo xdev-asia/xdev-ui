@@ -1,0 +1,14 @@
+/* Khu Tích hợp: phần kit chưa có. */
+.ig-more{margin:0 0 18px}.ig-more>summary{width:fit-content;padding:5px 0;color:var(--accent-ink);font-weight:500;cursor:pointer}.ig-more[open]>summary{margin-bottom:8px}.ig-more ol{display:grid;gap:8px;padding-left:20px;line-height:20px}
+.tr .cb,.tr .btn,.tr .lk,.tr label{position:relative;z-index:1}
+.ig-op{padding:0 16px 14px}.ig-op p{margin-bottom:10px;font-size:13px;line-height:19px;color:var(--ink2)}.pg .ig-ps{grid-template-columns:minmax(0,1fr)}.ig-ps li{flex-wrap:wrap;gap:2px 8px}.ig-ps small{flex:1 0 100%;font-size:13px;line-height:18px;color:var(--ink2)}
+.dr .pg{margin:0 0 8px}.dr .pg+.pg{margin-top:0}.dr .val.sm,.ig-n{font-size:13px;line-height:18px;color:var(--ink2)}.ig-n{margin:12px 0 0}
+.ig-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}.ig-h{display:flex;gap:6px;margin-bottom:8px}.ig-h .inp{flex:1;width:auto;min-width:0}
+.dr section>.stp{margin-bottom:20px}.dr section>.ck{margin-bottom:6px}.dr section>.sec{margin:24px 0 8px}
+@media(max-width:640px){.ig-more>summary{padding:12px 0}.ig-pair{grid-template-columns:minmax(0,1fr)}}
+.ig-mv{display:flex;justify-content:flex-end}
+.tr .ig-r{justify-self:end}
+.ig-links{padding:4px 0}.ig-links .tags{gap:4px 16px}.dr .dl .tags{gap:2px 12px}.dr .dl small{display:block;color:var(--ink2);font-size:13px}.dr .dl .lk{display:inline;min-height:0}
+.dr section>.gap{height:16px}.dr section>.dl+.btn{margin-top:12px}
+.dr #sc-e:empty{display:none}.dr #sc-e{margin-bottom:12px}
+@media(max-width:640px){.tr .ig-r{grid-column:1/-1;justify-self:start;margin-left:48px}.tr .ig-r:empty{display:none}}

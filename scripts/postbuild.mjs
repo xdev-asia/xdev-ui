@@ -1,6 +1,6 @@
 // Copies standalone CSS, tokens and the AI files next to the bundle; checks the outputs exist.
-// `--demo`: copies llms.txt, llms-full.txt and ai-manifest.json into dist-demo (GitHub Pages).
-import { chmodSync, copyFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
+// `--demo`: copies llms.txt, llms-full.txt, ai-manifest.json and the static studio template into dist-demo (GitHub Pages).
+import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { wrapInLayer } from "./css-layer.mjs";
@@ -11,6 +11,9 @@ const copy = (from, dir) => copyFileSync(resolve(root, from), resolve(root, dir,
 
 if (process.argv.includes("--demo")) {
   for (const f of ai) copy(`generated/${f}`, "dist-demo");
+  // examples/studio is plain HTML: nothing to build, its page files are served as they are.
+  mkdirSync(resolve(root, "dist-demo/showcase/studio"), { recursive: true });
+  for (const f of readdirSync(resolve(root, "examples/studio")).filter((n) => /\.(html|css|js)$/.test(n))) copy(`examples/studio/${f}`, "dist-demo/showcase/studio");
   console.log("dist-demo ai ok");
   process.exit(0);
 }
