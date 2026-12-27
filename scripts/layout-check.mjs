@@ -6,7 +6,7 @@
 //
 //   node scripts/layout-check.mjs --dir dist-examples/admin --routes examples/admin/layout-routes.json
 //   node scripts/layout-check.mjs --dir dist-examples/admin --routes examples/admin/layout-routes.json --devices all
-//   node scripts/layout-check.mjs --url https://ui.xdev.asia/showcase/admin/ --routes examples/admin/layout-routes.json --devices phone
+//   node scripts/layout-check.mjs --url https://xdev.asia/ui/showcase/admin/ --routes examples/admin/layout-routes.json --devices phone
 //
 // Options:
 //   --dir <built app> (served on a free port) or --url <running app>; --routes <json>; --out <folder> (default layout-report)

@@ -826,6 +826,7 @@ function Closing({ onSearch }: { onSearch: () => void }) {
             </nav>
             <nav aria-label="Project">
               <p className="hp-label">Project</p>
+              <a className="hp-link" href="https://xdev.asia/">xDev</a>
               <a className="hp-link" href={REPO}>GitHub</a>
               <a className="hp-link" href={`${REPO}/issues`}>Issues</a>
               <a className="hp-link" href={`${REPO}/releases`}>Releases</a>

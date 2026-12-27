@@ -106,7 +106,7 @@ export const DEFAULT_PREFS: Prefs = {
   footer: true,
   fixedFooter: true,
   company: "Acme",
-  companySite: "https://ui.xdev.asia/",
+  companySite: "https://xdev.asia/ui/",
   copyrightYear: "2026",
   icp: "",
   icpLink: "",

@@ -18,7 +18,7 @@ function storyTitles(): Record<string, string> {
   return out;
 }
 
-// Demo site (GitHub Pages). base comes from the Pages workflow.
+// Demo site. The xdev-asia/site repository builds it with DEMO_BASE=/ui/ and serves it at xdev.asia/ui/.
 export default defineConfig({
   root: "demo",
   base: process.env.DEMO_BASE ?? "/",

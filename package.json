@@ -87,6 +87,7 @@
     "mcp": "node dist/mcp.js",
     "test": "node scripts/build-tokens.mjs && node scripts/build-ai.mjs && vitest run",
     "example:admin": "node scripts/build-tokens.mjs && vite --config examples/admin/vite.config.ts",
+    "build:forward": "node scripts/build-tokens.mjs && node scripts/build-ai.mjs && node scripts/forward-site.mjs",
     "build:example:admin": "node scripts/build-tokens.mjs && vite build --config examples/admin/vite.config.ts",
     "example:portal": "node scripts/build-tokens.mjs && vite --config examples/portal/vite.config.ts",
     "build:example:portal": "node scripts/build-tokens.mjs && vite build --config examples/portal/vite.config.ts",
@@ -140,6 +141,9 @@
     }
   },
   "devDependencies": {
+    "@fontsource-variable/jetbrains-mono": "6.0.0",
+    "@fontsource-variable/roboto": "6.0.0",
+    "@fontsource/be-vietnam-pro": "6.0.0",
     "@modelcontextprotocol/client": "^2.4.0",
     "@modelcontextprotocol/server": "^2.4.0",
     "@storybook/addon-a11y": "^10.6.5",

@@ -1,7 +1,7 @@
 import type { StorybookConfig } from "@storybook/react-vite";
 
 // Showcase of every component. Built into dist-demo/storybook by `pnpm build:demo`
-// and served at ui.xdev.asia/storybook/.
+// and served at xdev.asia/ui/storybook/.
 const config: StorybookConfig = {
   stories: ["../src/**/*.mdx", "../src/**/*.stories.tsx"],
   addons: ["@storybook/addon-docs", "@storybook/addon-a11y", "@storybook/addon-themes"],

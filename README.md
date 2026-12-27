@@ -88,7 +88,7 @@ claude mcp add xdev-ui -- npx -y --package=@xdev-asia/ui xdev-ui-mcp
 | `xdevui_search_docs` | matching sections across all docs |
 | `xdevui_get_skill` | an agent skill: list, `SKILL.md` with its files, or one file |
 
-Resources: `xdev-ui://components/{name}`, `xdev-ui://guidelines/{topic}`, `xdev-ui://skills/{name}`, `xdev-ui://tokens`. Prompts: `xdevui_build_ui`, `xdevui_build_app`, `xdevui_build_admin`. Agent rules: [AGENTS.md](AGENTS.md). No MCP client: <https://ui.xdev.asia/llms-full.txt>.
+Resources: `xdev-ui://components/{name}`, `xdev-ui://guidelines/{topic}`, `xdev-ui://skills/{name}`, `xdev-ui://tokens`. Prompts: `xdevui_build_ui`, `xdevui_build_app`, `xdevui_build_admin`. Agent rules: [AGENTS.md](AGENTS.md). No MCP client: <https://xdev.asia/ui/llms-full.txt>.
 
 ## Agent skills
 
@@ -120,7 +120,7 @@ corepack pnpm test       # SSR smoke test + MCP smoke test over dist
 ```bash
 corepack pnpm example:admin        # http://localhost:5174
 corepack pnpm example:portal       # http://localhost:5175
-corepack pnpm build:demo           # dist-demo, with both in dist-demo/showcase/
+corepack pnpm build:demo           # dist-demo, with both in dist-demo/showcase/; DEMO_BASE=/ui/ for xdev.asia/ui/
 ```
 
 Sign in with `admin@example.com` / `admin-demo` (owner) or `viewer@example.com` / `viewer-demo`. `test/app-rules.test.ts` runs the rules audit on both.
@@ -140,7 +140,7 @@ Commits on `main` follow [Conventional Commits](https://www.conventionalcommits.
 | `feat!: …` / `BREAKING CHANGE:` | major |
 | `chore:`, `docs:`, `ci:` | none |
 
-It tags `vX.Y.Z`, publishes to GitHub Packages and writes the GitHub release. Then `npmjs.yml` builds that tag with its version and publishes it to npmjs.com with provenance, using the repo secret `NPMJS_TOKEN` (an npmjs.com granular access token with read and write on the `@xdev-asia` scope), or, without that secret, npm trusted publishing (OIDC) set up on npmjs.com for `release.yml`. To copy an older release, run *Actions → Publish to npmjs* with its version. `pages.yml` deploys the demo to GitHub Pages at <https://ui.xdev.asia>.
+It tags `vX.Y.Z`, publishes to GitHub Packages and writes the GitHub release. Then `npmjs.yml` builds that tag with its version and publishes it to npmjs.com with provenance, using the repo secret `NPMJS_TOKEN` (an npmjs.com granular access token with read and write on the `@xdev-asia` scope), or, without that secret, npm trusted publishing (OIDC) set up on npmjs.com for `release.yml`. To copy an older release, run *Actions → Publish to npmjs* with its version. The demo site is <https://xdev.asia/ui/>: the [`xdev-asia/site`](https://github.com/xdev-asia/site) repository builds it from `main` here, within about half an hour of a push (or at once: *Actions → pages → Run workflow* there). `pages.yml` here only keeps the first address, ui.xdev.asia, forwarding to it.
 
 ## License
 
