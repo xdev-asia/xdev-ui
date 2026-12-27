@@ -1,4 +1,6 @@
-name: Demo
+# The site itself is xdev.asia/ui/: the xdev-asia/site repository builds `main` of this one with DEMO_BASE=/ui/.
+# This repository's own Pages keep the first address, ui.xdev.asia, alive: it only forwards there.
+name: Forward ui.xdev.asia
 on:
   push:
     branches: [main]
@@ -11,7 +13,19 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
+  look:
+    runs-on: ubuntu-latest
+    outputs:
+      live: ${{ steps.look.outputs.live }}
+    steps:
+      # Only the real site has this file. Without it, forwarding would lead nowhere, or back here.
+      - id: look
+        run: |
+          if curl -fsS --retry 5 https://xdev.asia/ui/version.txt; then live=true; else live=false; echo "::notice::xdev.asia/ui is not live; ui.xdev.asia stays as it is"; fi
+          echo "live=$live" >> "$GITHUB_OUTPUT"
   build:
+    needs: look
+    if: needs.look.outputs.live == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -21,14 +35,10 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - id: pages
-        uses: actions/configure-pages@v5
-      - run: pnpm build:demo
-        env:
-          DEMO_BASE: ${{ steps.pages.outputs.base_path }}/
+      - run: pnpm build:forward
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: dist-demo
+          path: dist-forward
   deploy:
     needs: build
     runs-on: ubuntu-latest

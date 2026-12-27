@@ -166,6 +166,15 @@ importers:
 
   .:
     devDependencies:
+      '@fontsource-variable/jetbrains-mono':
+        specifier: 6.0.0
+        version: 6.0.0
+      '@fontsource-variable/roboto':
+        specifier: 6.0.0
+        version: 6.0.0
+      '@fontsource/be-vietnam-pro':
+        specifier: 6.0.0
+        version: 6.0.0
       '@modelcontextprotocol/client':
         specifier: ^2.4.0
         version: 2.4.0
@@ -509,6 +518,15 @@ packages:
 
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
+
+  '@fontsource-variable/jetbrains-mono@6.0.0':
+    resolution: {integrity: sha512-AT+eaG6UbSPcSRfaavnNI7qQMYWUW8lZEOM88VXM5LnTjCyIcLEkQvq8SK2/tvMpSUnBB3m40Ac6WoqhVR4eXg==}
+
+  '@fontsource-variable/roboto@6.0.0':
+    resolution: {integrity: sha512-KKscBNuX0itgSTeVntf+K6+3QdMtQxjkug11+aELafK9P4H/+XmuabRoegz4kv2SEPbMKAAiHO599yQfQi8Frg==}
+
+  '@fontsource/be-vietnam-pro@6.0.0':
+    resolution: {integrity: sha512-xPZyp1JShiYr+xbwc+L4aE0zr9k4WHPClP9FEknza/0vXQeziR0+Wi3COlNDKV8hqfHjMGFhGqUYvVhlDD7rjA==}
 
   '@joshwooding/vite-plugin-react-docgen-typescript@0.7.0':
     resolution: {integrity: sha512-qvsTEwEFefhdirGOPnu9Wp6ChfIwy2dBCRuETU3uE+4cC+PFoxMSiiEhxk4lOluA34eARHA0OxqsEUYDqRMgeQ==}
@@ -2370,6 +2388,12 @@ snapshots:
 
   '@floating-ui/utils@0.2.12':
     optional: true
+
+  '@fontsource-variable/jetbrains-mono@6.0.0': {}
+
+  '@fontsource-variable/roboto@6.0.0': {}
+
+  '@fontsource/be-vietnam-pro@6.0.0': {}
 
   '@joshwooding/vite-plugin-react-docgen-typescript@0.7.0(typescript@7.0.2)(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2))':
     dependencies:

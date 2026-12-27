@@ -30,7 +30,7 @@ export const NESTED = ["menu1-1", "menu1-2", "menu2"] as const;
 export const ACCESS_PAGES = ["mode", "pages", "buttons", "admin", "common"] as const;
 export type AccessPage = (typeof ACCESS_PAGES)[number];
 /** Sites shown inside the console (Outside pages, Embedded). */
-export const EMBEDS = { docs: "https://ui.xdev.asia/", storybook: "https://ui.xdev.asia/storybook/" } as const;
+export const EMBEDS = { docs: "https://xdev.asia/ui/", storybook: "https://xdev.asia/ui/storybook/" } as const;
 export type EmbedId = keyof typeof EMBEDS;
 /** Public pages, open without signing in. */
 export const LEGAL = ["privacy", "terms"] as const;

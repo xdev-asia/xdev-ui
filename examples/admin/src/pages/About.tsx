@@ -7,7 +7,7 @@ export const ABOUT = {
   version: "4.1.0",
   license: "Apache-2.0",
   built: "2026-11-24T06:00:00Z",
-  docs: "https://ui.xdev.asia",
+  docs: "https://xdev.asia/ui/",
   source: "https://github.com/xdev-asia/xdev-ui",
   dependencies: ["react 19", "react-dom 19", "@xdev-asia/ui"],
   devDependencies: ["vite 8", "typescript 7", "vitest 5", "@vitejs/plugin-react 6"],
@@ -29,7 +29,7 @@ export function AboutPage(): JSX.Element {
                 term: t("about.docs"),
                 value: (
                   <Button variant="link" href={ABOUT.docs} target="_blank" rel="noreferrer">
-                    ui.xdev.asia
+                    xdev.asia/ui
                   </Button>
                 ),
               },

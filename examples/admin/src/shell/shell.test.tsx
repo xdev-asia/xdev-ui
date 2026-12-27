@@ -191,7 +191,7 @@ describe("Shell layouts", () => {
     expect(html).toMatch(/draggable="true"/);
     expect(html).toMatch(/<aside[^>]*data-theme="light"/);
     expect(html).toContain('<footer class="app-footer" data-fixed="">');
-    expect(html).toContain('href="https://ui.xdev.asia/"');
+    expect(html).toContain('href="https://xdev.asia/ui/"');
     expect(html).toContain("ICP 1");
     expect(html).toContain("app-watermark");
     expect(html).not.toContain("data-transition");

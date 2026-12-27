@@ -1,9 +1,10 @@
 // Copies standalone CSS, tokens and the AI files next to the bundle; checks the outputs exist.
-// `--demo`: copies llms.txt, llms-full.txt, ai-manifest.json and the static studio template into dist-demo (GitHub Pages).
+// `--demo`: copies llms.txt, llms-full.txt, ai-manifest.json and the static studio template into dist-demo, and gives it its own fonts.
 import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { wrapInLayer } from "./css-layer.mjs";
+import { demoFonts } from "./demo-fonts.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const ai = ["ai-manifest.json", "llms.txt", "llms-full.txt"];
@@ -14,6 +15,7 @@ if (process.argv.includes("--demo")) {
   // examples/studio is plain HTML: nothing to build, its page files are served as they are.
   mkdirSync(resolve(root, "dist-demo/showcase/studio"), { recursive: true });
   for (const f of readdirSync(resolve(root, "examples/studio")).filter((n) => /\.(html|css|js)$/.test(n))) copy(`examples/studio/${f}`, "dist-demo/showcase/studio");
+  demoFonts(resolve(root, "dist-demo"));
   console.log("dist-demo ai ok");
   process.exit(0);
 }
