@@ -59,6 +59,7 @@ corepack pnpm check:devices # the same on all 7 device presets, as CI does (one 
 | skill or template | `skills/<name>/SKILL.md` (frontmatter `name`, `description`, `license`; body at most 150 lines), `references/`, `templates/`; every name it uses must exist (`test/skills-names.test.ts`); dotfiles in templates are `_npmrc`, `_gitignore`, `_mcp.json` |
 | admin example | `examples/admin`; `test/app-rules.test.ts` runs the audit on it, and `pnpm build:example:admin` runs in CI. A new route also goes in `examples/admin/layout-routes.json`; run `pnpm check:layout` (headless Chrome: `$CHROME_BIN`, or Playwright's shell) after layout changes and look at the screenshots |
 | portal example | `examples/portal`, a dense workstation app: worklist, record, payment and approval on one store. Same rules as the admin example; run `pnpm check:layout:portal` |
+| studio template | `examples/studio`, plain HTML/CSS/JS in Vietnamese, copied as it is by `build:demo`; sample data only (`test/studio-template.test.ts`); run `pnpm check:layout:studio` |
 | icon | `src/icons.ts` (24 grid, stroke 1.75, no fills) |
 | rule or voice | `docs/design-system.md`; the MCP `xdevui_get_guidelines` reads its `##` sections |
 

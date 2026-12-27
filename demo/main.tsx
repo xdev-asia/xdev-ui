@@ -10,7 +10,7 @@ import { createRoot } from "react-dom/client";
 import * as X from "../src";
 import "../src/styles/fonts.css";
 import "../src/styles/index.css";
-import { COMPONENTS, FEATURED, GROUPS, MCP_TOOLS, REPO, SHOWCASES, SKILLS, VERSION } from "./data";
+import { COMPONENTS, FEATURED, GROUPS, MCP_TOOLS, REPO, SHOWCASES, SKILLS, STUDIO_TEMPLATE, VERSION } from "./data";
 import { Palette } from "./palette";
 import { previews } from "./previews";
 import "./home.css";
@@ -84,6 +84,7 @@ const DOCS_MENU = [
       { href: SB, name: "Storybook", line: "Every story, prop and state" },
       { href: "./llms-full.txt", name: "llms-full.txt", line: "All docs in one text file" },
       { href: "./ai-manifest.json", name: "AI manifest", line: "Tokens and props as JSON" },
+      { href: STUDIO_TEMPLATE, name: "Studio template", line: "AI studio in plain HTML, in Vietnamese" },
     ],
   },
   {
@@ -819,6 +820,7 @@ function Closing({ onSearch }: { onSearch: () => void }) {
               <a className="hp-link" href={SB}>Storybook</a>
               <a className="hp-link" href={CONSOLE}>Admin demo</a>
               <a className="hp-link" href={PORTAL}>Portal demo</a>
+              <a className="hp-link" href={STUDIO_TEMPLATE} hrefLang="vi">Studio template</a>
               <a className="hp-link" href={DEVICE_PREVIEW}>Device preview</a>
               <button type="button" className="hp-link" onClick={onSearch}>Search components</button>
             </nav>
