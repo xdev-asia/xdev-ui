@@ -1,0 +1,19 @@
+# xdev.asia/ui/ is built by the xdev-asia/site repository from `main` here: ask it to build again when `main` moves.
+# Auth: the repo secret SITE_DEPLOY_TOKEN, a GitHub fine-grained token for xdev-asia/site only, with Actions: read and write.
+# Without the secret nothing is sent and this run only warns; with one that GitHub refuses (expired, revoked) it fails.
+name: Rebuild xdev.asia/ui
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.SITE_DEPLOY_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then echo "::warning::No SITE_DEPLOY_TOKEN secret: xdev-asia/site was not asked to rebuild xdev.asia/ui"; exit 0; fi
+          gh api --method POST repos/xdev-asia/site/actions/workflows/pages.yml/dispatches -f ref=main
+          echo "Asked xdev-asia/site to rebuild: https://github.com/xdev-asia/site/actions/workflows/pages.yml"
