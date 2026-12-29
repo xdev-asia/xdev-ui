@@ -70,6 +70,12 @@ describe("responsive.css", () => {
     expect(stack).toMatch(/\.x-table-wrap\[data-stack\] tbody td :has\(> :is\(\.btn, [^{]*\) \{ flex-wrap: wrap; \}/);
     expect(stack).toMatch(/\.x-table-wrap\[data-stack\] tbody td :is\(\.badge, \.ws-tag\) \{ white-space: normal; \}/);
   });
+  it("puts the drag handle of a stacked row on the line of its first cell", () => {
+    const stack = css.slice(css.indexOf("@container (max-width: 480px)"), css.indexOf("@media"));
+    expect(stack).toMatch(/\.x-table-wrap\[data-stack\] tbody td\.x-table-handle-cell \{ float: inline-end; padding: 0; \}/);
+    // A cell that is not a flow root would run under the float.
+    expect(stack).toMatch(/td\.x-table-handle-cell ~ td:not\(\.x-table-handle-cell\) \{ display: flow-root; \}/);
+  });
   it("keeps every part of a stacked cell in the value column, not only the first", () => {
     const stack = css.slice(css.indexOf("@container (max-width: 480px)"), css.indexOf("@media"));
     const cell = /\.x-table-wrap\[data-stack\] tbody td\[data-label\] \{([^}]*)\}/.exec(stack)?.[1] ?? "";
